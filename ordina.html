@@ -117,7 +117,7 @@ footer nav{display:flex;gap:18px;flex-wrap:wrap}
  <p class="note">L'ordine si apre in WhatsApp, già compilato con i dati e le caselle che hai spuntato: devi solo premere invia. Il contratto è concluso quando ti confermiamo l'ordine; con la conferma ricevi le condizioni in PDF.</p>
 </div>
 </form>
-<div class="done" id="done"><h2>Ordine pronto</h2><p>Abbiamo aperto WhatsApp con il tuo ordine: <b>premi invia</b> per mandarcelo. Se non si è aperto, <a data-cc-no id="waAgain" href="#" target="_blank" rel="noopener">tocca qui</a>.</p><p class="note" id="dNote">Ti rispondiamo con la conferma d'ordine e le istruzioni per il pagamento.</p></div>
+<div class="done" id="done"><h2>Ordine pronto</h2><p>Abbiamo aperto WhatsApp con il tuo ordine: <b>premi invia</b> per mandarcelo. Se non si è aperto, <a data-cc-no id="waAgain" href="#" target="_blank" rel="noopener">tocca qui</a>.</p><p class="note" id="dNote">Ti rispondiamo con la conferma d'ordine e le istruzioni per il pagamento.</p><p id="dPay" hidden style="margin-top:18px"><a class="go" id="payBtn" href="#" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none;padding:14px 26px;width:auto">Paga ora con carta o Satispay</a><small style="display:block;margin-top:8px;color:var(--soft)">Pagamento sicuro su Stripe. Puoi anche aspettare la nostra conferma e pagare dopo.</small></p></div>
 </article></div>
 <footer><div class="wrap"><span>© 2026 Central Court · Marco Abbundo · Via Leopardi 49, 84091 Battipaglia (SA) · Vendita occasionale, senza Partita IVA</span>
 <nav><a href="/condizioni-di-vendita.html">Condizioni di vendita e licenza</a><a href="/privacy.html">Privacy e cookie</a><a href="/ordina.html">Ordina</a></nav></div></footer>
@@ -151,6 +151,8 @@ $('#of').addEventListener('submit',e=>{e.preventDefault();if(!aperto)return;
   '✅ Accetto le Condizioni di vendita e la Licenza d\'uso (versione del 26/11/2026)','✅ Ho letto l\'informativa privacy','✅ Chiedo l\'avvio immediato e riconosco che perderò il diritto di recesso alla consegna','','Ordine compilato il '+ora].filter((x,i,a)=>x!==''||a[i-1]!=='').join('\n');
  const url='https://wa.me/'+WA+'?text='+encodeURIComponent(t);
  $('#waAgain').href=url;window.ccConta&&ccConta('ordine');window.open(url,'_blank','noopener');
+ const PAY={s:'https://buy.stripe.com/3cI9ATc48gKdbhW8eo83C00',g:'https://buy.stripe.com/7sY9ATecgdy13Pu3Y883C01'};
+ if(d==='c'){$('#payBtn').href=PAY[s]+'?prefilled_email='+encodeURIComponent($('#mail').value.trim())+'&locale=it';$('#dPay').hidden=false}else $('#dPay').hidden=true;
  $('#dNote').textContent=d==='c'?'Ti rispondiamo con la conferma d'ordine e il link per pagare con carta o Satispay.':'Ti rispondiamo con la conferma d'ordine e le coordinate per il bonifico.';
  $('#of').style.display='none';$('#done').classList.add('on');scrollTo({top:0,behavior:'smooth'})});
 }
