@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ordina Central Court · Central Court</title>
-<meta name="description" content="Scegli la soluzione, inserisci i dati del circolo e invia l'ordine su WhatsApp. Si paga con bonifico, in un'unica soluzione o in 12 rate. Consegna entro 15 giorni lavorativi, personalizzazione compresa.">
+<meta name="description" content="Scegli la soluzione, inserisci i dati del circolo e invia l'ordine su WhatsApp. Si paga con carta, Satispay o bonifico, anche in 12 rate. Consegna entro 15 giorni lavorativi, personalizzazione compresa.">
 <link rel="canonical" href="https://www.centralcourt.it/ordina.html">
-<meta property="og:title" content="Ordina Central Court · Central Court"><meta property="og:description" content="Scegli la soluzione, inserisci i dati del circolo e invia l'ordine su WhatsApp. Si paga con bonifico, in un'unica soluzione o in 12 rate. Consegna entro 15 giorni lavorativi, personalizzazione compresa."><meta property="og:image" content="https://www.centralcourt.it/img/og-central-court.jpg"><meta property="og:url" content="https://www.centralcourt.it/ordina.html"><meta property="og:type" content="website"><meta property="og:locale" content="it_IT">
+<meta property="og:title" content="Ordina Central Court · Central Court"><meta property="og:description" content="Scegli la soluzione, inserisci i dati del circolo e invia l'ordine su WhatsApp. Si paga con carta, Satispay o bonifico, anche in 12 rate. Consegna entro 15 giorni lavorativi, personalizzazione compresa."><meta property="og:image" content="https://www.centralcourt.it/img/og-central-court.jpg"><meta property="og:url" content="https://www.centralcourt.it/ordina.html"><meta property="og:type" content="website"><meta property="og:locale" content="it_IT">
 <link rel="icon" type="image/png" href="/img/favicon.png">
 <link href="/fonts/fonts.css" rel="stylesheet">
 <style>
@@ -51,6 +51,7 @@ footer nav{display:flex;gap:18px;flex-wrap:wrap}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:12px}
 .cards label{position:relative;display:block;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:16px 18px;cursor:pointer;transition:border-color .2s,box-shadow .2s}
 .cards input{position:absolute;opacity:0}.cards label:has(input:checked){border-color:var(--gold);box-shadow:0 0 0 3px rgba(184,149,90,.18)}
+.cards .pm{display:block;margin-top:8px;font-size:11.5px;color:var(--soft);letter-spacing:.01em}
 .cards b{display:block;font-size:16px}.cards small{color:var(--soft);font-size:13.5px}.cards .pr{font:500 26px/1.2 var(--serif);color:var(--navy);margin-top:6px;display:block}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}
 .f{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600}
@@ -73,7 +74,7 @@ footer nav{display:flex;gap:18px;flex-wrap:wrap}
 </head>
 <body>
 <header class="top"><div class="wrap"><a class="logo" href="/"><img src="/img/cc-logo-160.webp" alt="Logo Central Court" width="42" height="42"><span><b>Central <em>Court</em></b><small>Gestionale per circoli</small></span></a><a class="back" href="/">← Torna al sito</a></div></header>
-<section class="hero"><div class="wrap"><p class="kick">Vendite aperte dal 1° dicembre 2026</p><h1>Ordina Central Court</h1><p class="l">Scegli la soluzione, inserisci i dati del circolo e invia l'ordine su WhatsApp. Si paga con bonifico, in un'unica soluzione o in 12 rate. Consegna entro 15 giorni lavorativi, personalizzazione compresa.</p></div></section>
+<section class="hero"><div class="wrap"><p class="kick">Vendite aperte dal 1° dicembre 2026</p><h1>Ordina Central Court</h1><p class="l">Scegli la soluzione, inserisci i dati del circolo e invia l'ordine su WhatsApp. Si paga con carta, Satispay o bonifico, anche in 12 rate. Consegna entro 15 giorni lavorativi, personalizzazione compresa.</p></div></section>
 <div class="wrap lay one"><article class="doc">
 <div id="chiuso" class="closed" hidden><b>Gli ordini aprono il 1° dicembre 2026.</b> Puoi già compilare il modulo per vedere il riepilogo, oppure <a href="https://wa.me/393793202704?text=Ciao%2C%20vorrei%20una%20presentazione%20di%20Central%20Court">chiederci una presentazione su WhatsApp</a>.</div>
 <form class="oform" id="of" novalidate>
@@ -98,12 +99,13 @@ footer nav{display:flex;gap:18px;flex-wrap:wrap}
   <label class="f full">Note per la personalizzazione<textarea id="nota" rows="3" placeholder="Numero di campi, superfici, esigenze particolari…"></textarea></label>
  </div>
 </div>
-<div class="step"><h2><span class="n">3</span>Pagamento con bonifico</h2>
- <div class="cards" id="cDur">
-  <label><input type="radio" name="dur" value="u" checked><b>Unica soluzione</b><small id="dU">400 € con un solo bonifico</small></label>
-  <label><input type="radio" name="dur" value="r"><b>12 rate mensili</b><small id="dR">40 € al mese per 12 mesi (480 € in tutto)</small></label>
+<div class="step"><h2><span class="n">3</span>Pagamento</h2>
+ <div class="cards c3" id="cDur">
+  <label><input type="radio" name="dur" value="c" checked><b>Carta o Satispay</b><small id="dC">500 € in un'unica soluzione</small><span class="pm">Visa · Mastercard · Amex · Apple Pay · Google Pay · Satispay</span></label>
+  <label><input type="radio" name="dur" value="u"><b>Bonifico</b><small id="dU">500 € con un solo bonifico</small></label>
+  <label><input type="radio" name="dur" value="r"><b>12 rate mensili</b><small id="dR">50 € al mese con bonifico (600 € in tutto)</small></label>
  </div>
- <p class="note">Le coordinate bancarie arrivano su WhatsApp con la conferma d'ordine. Il pagamento vale per un anno di utilizzo; un mese prima della scadenza ti scriviamo e rinnovi solo se lo chiedi.</p>
+ <p class="note" id="nPag">Con la conferma d'ordine ricevi su WhatsApp il link di pagamento sicuro (Stripe) per la carta o Satispay, oppure le coordinate per il bonifico. Il pagamento vale per un anno di utilizzo; un mese prima della scadenza ti scriviamo e rinnovi solo se lo chiedi.</p>
 </div>
 <div class="step"><h2><span class="n">4</span>Riepilogo e conferma</h2>
  <div class="tot"><div><small id="tDesc">Sito + gestionale · 1 anno di utilizzo</small><b id="tPrezzo">500 €</b></div><div><small>Prezzo finale, tutto compreso</small><small>Operazione non soggetta a IVA</small></div></div>
@@ -115,7 +117,7 @@ footer nav{display:flex;gap:18px;flex-wrap:wrap}
  <p class="note">L'ordine si apre in WhatsApp, già compilato con i dati e le caselle che hai spuntato: devi solo premere invia. Il contratto è concluso quando ti confermiamo l'ordine; con la conferma ricevi le condizioni in PDF.</p>
 </div>
 </form>
-<div class="done" id="done"><h2>Ordine pronto</h2><p>Abbiamo aperto WhatsApp con il tuo ordine: <b>premi invia</b> per mandarcelo. Se non si è aperto, <a data-cc-no id="waAgain" href="#" target="_blank" rel="noopener">tocca qui</a>.</p><p class="note">Ti rispondiamo con la conferma d'ordine e le coordinate per il bonifico.</p></div>
+<div class="done" id="done"><h2>Ordine pronto</h2><p>Abbiamo aperto WhatsApp con il tuo ordine: <b>premi invia</b> per mandarcelo. Se non si è aperto, <a data-cc-no id="waAgain" href="#" target="_blank" rel="noopener">tocca qui</a>.</p><p class="note" id="dNote">Ti rispondiamo con la conferma d'ordine e le istruzioni per il pagamento.</p></div>
 </article></div>
 <footer><div class="wrap"><span>© 2026 Central Court · Marco Abbundo · Via Leopardi 49, 84091 Battipaglia (SA) · Vendita occasionale, senza Partita IVA</span>
 <nav><a href="/condizioni-di-vendita.html">Condizioni di vendita e licenza</a><a href="/privacy.html">Privacy e cookie</a><a href="/ordina.html">Ordina</a></nav></div></footer>
@@ -132,9 +134,9 @@ if(!aperto){$('#chiuso').hidden=false;$('#go').disabled=true;$('#go').textConten
 if(q.get('piano')==='g'||q.get('piano')==='s')$('input[name=sol][value='+q.get('piano')+']').checked=true;
 const val=n=>$('input[name='+n+']:checked').value;
 const upd=()=>{const s=val('sol'),d=val('dur');
- $('#dU').textContent=P[s]+' € con un solo bonifico';$('#dR').textContent=R[s]+' € al mese per 12 mesi ('+R[s]*12+' € in tutto)';
- $('#tPrezzo').textContent=d==='u'?P[s]+' €':R[s]+' € al mese';
- $('#tDesc').textContent=NOMI[s]+' · 1 anno di utilizzo · '+(d==='u'?'unica soluzione':'12 rate mensili, '+R[s]*12+' € in tutto');
+ $('#dC').textContent=P[s]+' € in un'unica soluzione';$('#dU').textContent=P[s]+' € con un solo bonifico';$('#dR').textContent=R[s]+' € al mese con bonifico ('+R[s]*12+' € in tutto)';
+ $('#tPrezzo').textContent=d!=='r'?P[s]+' €':R[s]+' € al mese';
+ $('#tDesc').textContent=NOMI[s]+' · 1 anno di utilizzo · '+(d==='c'?'unica soluzione con carta o Satispay':d==='u'?'unica soluzione con bonifico':'12 rate mensili con bonifico, '+R[s]*12+' € in tutto');
  $('#wStile').style.visibility=s==='s'?'visible':'hidden'};
 $$('input[name=sol],input[name=dur]').forEach(i=>i.addEventListener('change',upd));upd();
 $('#of').addEventListener('submit',e=>{e.preventDefault();if(!aperto)return;
@@ -144,11 +146,12 @@ $('#of').addEventListener('submit',e=>{e.preventDefault();if(!aperto)return;
  if(!['k1','k2','k3'].every(i=>$('#'+i).checked)){$('#err').textContent='Per procedere devi spuntare le tre caselle obbligatorie.';return}
  $('#err').textContent='';
  const s=val('sol'),d=val('dur'),ora=new Date().toLocaleString('it-IT');
- const t=['*Nuovo ordine Central Court*','','Soluzione: '+NOMI[s]+' · 1 anno di utilizzo',(d==='u'?'Pagamento: bonifico in unica soluzione, '+P[s]+' €':'Pagamento: bonifico in 12 rate mensili da '+R[s]+' € ('+R[s]*12+' € in tutto)')+' · non soggetto a IVA','Sport: '+$('#sport').value+(s==='s'?' · Stile: '+$('#stile').value:''),'',
+ const t=['*Nuovo ordine Central Court*','','Soluzione: '+NOMI[s]+' · 1 anno di utilizzo',(d==='c'?'Pagamento: carta o Satispay in unica soluzione, '+P[s]+' € (mandatemi il link di pagamento)':d==='u'?'Pagamento: bonifico in unica soluzione, '+P[s]+' €':'Pagamento: bonifico in 12 rate mensili da '+R[s]+' € ('+R[s]*12+' € in tutto)')+' · non soggetto a IVA','Sport: '+$('#sport').value+(s==='s'?' · Stile: '+$('#stile').value:''),'',
   'Referente: '+$('#ref').value,'Circolo: '+$('#circ').value,'CF/P.IVA: '+$('#cf').value,'Sede: '+$('#ind').value,'Telefono: '+$('#tel').value,'Email: '+$('#mail').value,($('#nota').value.trim()?'Note: '+$('#nota').value.trim():''),'',
   '✅ Accetto le Condizioni di vendita e la Licenza d\'uso (versione del 26/11/2026)','✅ Ho letto l\'informativa privacy','✅ Chiedo l\'avvio immediato e riconosco che perderò il diritto di recesso alla consegna','','Ordine compilato il '+ora].filter((x,i,a)=>x!==''||a[i-1]!=='').join('\n');
  const url='https://wa.me/'+WA+'?text='+encodeURIComponent(t);
  $('#waAgain').href=url;window.ccConta&&ccConta('ordine');window.open(url,'_blank','noopener');
+ $('#dNote').textContent=d==='c'?'Ti rispondiamo con la conferma d'ordine e il link per pagare con carta o Satispay.':'Ti rispondiamo con la conferma d'ordine e le coordinate per il bonifico.';
  $('#of').style.display='none';$('#done').classList.add('on');scrollTo({top:0,behavior:'smooth'})});
 }
 </script>
