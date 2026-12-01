@@ -134,7 +134,7 @@ if(!aperto){$('#chiuso').hidden=false;$('#go').disabled=true;$('#go').textConten
 if(q.get('piano')==='g'||q.get('piano')==='s')$('input[name=sol][value='+q.get('piano')+']').checked=true;
 const val=n=>$('input[name='+n+']:checked').value;
 const upd=()=>{const s=val('sol'),d=val('dur');
- $('#dC').textContent=P[s]+' € in un'unica soluzione';$('#dU').textContent=P[s]+' € con un solo bonifico';$('#dR').textContent=R[s]+' € al mese con bonifico ('+R[s]*12+' € in tutto)';
+ $('#dC').textContent=P[s]+' € in un\'unica soluzione';$('#dU').textContent=P[s]+' € con un solo bonifico';$('#dR').textContent=R[s]+' € al mese con bonifico ('+R[s]*12+' € in tutto)';
  $('#tPrezzo').textContent=d!=='r'?P[s]+' €':R[s]+' € al mese';
  $('#tDesc').textContent=NOMI[s]+' · 1 anno di utilizzo · '+(d==='c'?'unica soluzione con carta o Satispay':d==='u'?'unica soluzione con bonifico':'12 rate mensili con bonifico, '+R[s]*12+' € in tutto');
  $('#wStile').style.visibility=s==='s'?'visible':'hidden'};
@@ -146,14 +146,14 @@ $('#of').addEventListener('submit',e=>{e.preventDefault();if(!aperto)return;
  if(!['k1','k2','k3'].every(i=>$('#'+i).checked)){$('#err').textContent='Per procedere devi spuntare le tre caselle obbligatorie.';return}
  $('#err').textContent='';
  const s=val('sol'),d=val('dur'),ora=new Date().toLocaleString('it-IT');
- const t=['*Nuovo ordine Central Court*','','Soluzione: '+NOMI[s]+' · 1 anno di utilizzo',(d==='c'?'Pagamento: carta o Satispay in unica soluzione, '+P[s]+' € (mandatemi il link di pagamento)':d==='u'?'Pagamento: bonifico in unica soluzione, '+P[s]+' €':'Pagamento: bonifico in 12 rate mensili da '+R[s]+' € ('+R[s]*12+' € in tutto)')+' · non soggetto a IVA','Sport: '+$('#sport').value+(s==='s'?' · Stile: '+$('#stile').value:''),'',
+ const t=['*Nuovo ordine Central Court*','','Soluzione: '+NOMI[s]+' · 1 anno di utilizzo',(d==='c'?'Pagamento: carta o Satispay in unica soluzione, '+P[s]+' € con il link di Stripe':d==='u'?'Pagamento: bonifico in unica soluzione, '+P[s]+' €':'Pagamento: bonifico in 12 rate mensili da '+R[s]+' € ('+R[s]*12+' € in tutto)')+' · non soggetto a IVA','Sport: '+$('#sport').value+(s==='s'?' · Stile: '+$('#stile').value:''),'',
   'Referente: '+$('#ref').value,'Circolo: '+$('#circ').value,'CF/P.IVA: '+$('#cf').value,'Sede: '+$('#ind').value,'Telefono: '+$('#tel').value,'Email: '+$('#mail').value,($('#nota').value.trim()?'Note: '+$('#nota').value.trim():''),'',
   '✅ Accetto le Condizioni di vendita e la Licenza d\'uso (versione del 26/11/2026)','✅ Ho letto l\'informativa privacy','✅ Chiedo l\'avvio immediato e riconosco che perderò il diritto di recesso alla consegna','','Ordine compilato il '+ora].filter((x,i,a)=>x!==''||a[i-1]!=='').join('\n');
  const url='https://wa.me/'+WA+'?text='+encodeURIComponent(t);
  $('#waAgain').href=url;window.ccConta&&ccConta('ordine');window.open(url,'_blank','noopener');
  const PAY={s:'https://buy.stripe.com/3cI9ATc48gKdbhW8eo83C00',g:'https://buy.stripe.com/7sY9ATecgdy13Pu3Y883C01'};
  if(d==='c'){$('#payBtn').href=PAY[s]+'?prefilled_email='+encodeURIComponent($('#mail').value.trim())+'&locale=it';$('#dPay').hidden=false}else $('#dPay').hidden=true;
- $('#dNote').textContent=d==='c'?'Ti rispondiamo con la conferma d'ordine e il link per pagare con carta o Satispay.':'Ti rispondiamo con la conferma d'ordine e le coordinate per il bonifico.';
+ $('#dNote').textContent=d==='c'?'Ti rispondiamo con la conferma d\'ordine e il link per pagare con carta o Satispay.':'Ti rispondiamo con la conferma d\'ordine e le coordinate per il bonifico.';
  $('#of').style.display='none';$('#done').classList.add('on');scrollTo({top:0,behavior:'smooth'})});
 }
 </script>
