@@ -241,7 +241,6 @@ footer .flogo{display:flex;align-items:center;gap:12px}footer .flogo img{width:3
 .faq summary::after{content:"+";color:var(--gold);font-size:28px;line-height:1;transition:transform .3s}
 .faq details[open] summary::after{transform:rotate(45deg)}
 .faq p{margin:12px 0 0;color:var(--soft)}
-/* contatti */
 .cont{background:radial-gradient(100% 120% at 0% 0%,#14305a,var(--navy) 50%,var(--deep));color:var(--cream)}
 .c-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:60px;align-items:start}
 .cont .lead{color:rgba(245,239,227,.78)}
@@ -477,32 +476,9 @@ footer nav{display:flex;gap:22px;flex-wrap:wrap}footer footer nav.seo{flex-basis
   </div>
 </section>
 
-<section class="cont" id="contatti">
-  <div class="wrap c-in">
-    <div>
-      <p class="kick" style="color:var(--gold2)">Contatti</p>
-      <h2 class="h2">Raccontaci il tuo circolo.</h2>
-      <p class="lead">Ti mostriamo Central Court in videochiamata, ascoltiamo le esigenze del tuo circolo e ti diciamo con precisione come lo personalizzeremmo per voi.</p>
-      <div class="direct one">
-        <div class="d-top"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span><small>Scrivici su WhatsApp oppure chiamaci</small><b>Segreteria · 379 320 2704</b></span></div>
-        <div class="d-btn"><a href="https://wa.me/393793202704?text=Ciao%2C%20vorrei%20informazioni%20su%20Central%20Court%20per%20il%20mio%20circolo" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>Scrivi su WhatsApp</a><a href="tel:+393793202704"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Chiama</a></div>
-      </div>
-    </div>
-    <form class="form" id="form">
-      <h3>Richiedi una presentazione</h3>
-      <div class="row"><label for="fNome">Il tuo nome<input id="fNome" required autocomplete="name"></label><label for="fCirc">Nome del circolo<input id="fCirc" required></label></div>
-      <div class="row"><label for="fTel">Telefono<input id="fTel" type="tel" required autocomplete="tel"></label><label for="fSport">Sport<select id="fSport"><option>Tennis</option><option>Padel</option><option>Tennis e padel</option></select></label></div>
-      <label for="fPiano">Soluzione<select id="fPiano"><option>Sito + gestionale</option><option>Gestionale</option><option>Non lo so ancora</option></select></label>
-      <label for="fMsg">Messaggio<textarea id="fMsg" rows="3" placeholder="Quanti campi avete, cosa vorreste migliorare…"></textarea></label>
-      <button class="btn b-gold" type="submit">Invia la richiesta su WhatsApp</button>
-      <small>La richiesta si apre in WhatsApp, già compilata: devi solo premere invia. Usiamo i tuoi dati solo per risponderti, come spiegato nell'<a href="/privacy.html">informativa privacy</a>.</small>
-    </form>
-  </div>
-</section>
-
 <footer><div class="wrap">
   <span class="flogo"><img src="img/cc-logo-160.webp" alt="" width="38" height="38">© 2026 Central Court · Sito e gestionale per circoli di tennis e padel</span>
-  <nav><a href="#prodotto">Il prodotto</a><a href="#gestionale">Il gestionale</a><a href="#edizioni">Tennis e padel</a><a href="#prezzi">Prezzi</a><a href="/ordina.html">Ordina</a><a href="#contatti">Contatti</a></nav>
+  <nav><a href="#prodotto">Il prodotto</a><a href="#gestionale">Il gestionale</a><a href="#edizioni">Tennis e padel</a><a href="#prezzi">Prezzi</a><a href="/ordina.html">Ordina</a></nav>
   <nav class="seo"><a href="/gestionale-asd/">Gestionale ASD</a><a href="/gestionale-societa-sportive/">Gestionale società sportive</a><a href="/gestionale-circolo-tennis/">Gestionale circolo tennis</a><a href="/gestionale-padel/">Gestionale padel</a><a href="/manuale/Central-Court-Tennis-manuale-gestionale.pdf">Manuale d'uso</a></nav>
   <div class="legal">Central Court è venduto da Marco Abbundo · Via Leopardi 49, 84091 Battipaglia (SA) · vendita occasionale, senza Partita IVA · <a href="mailto:supporto@centralcourt.it">supporto@centralcourt.it</a> · WhatsApp 379 320 2704<br><a href="/condizioni-di-vendita.html">Condizioni di vendita e licenza d'uso</a> · <a href="/condizioni-di-vendita.html#recesso">Diritto di recesso</a> · <a href="/privacy.html">Privacy</a> · <a href="/privacy.html#cookie">Cookie</a> · <a href="#" data-ck>Avviso cookie</a></div>
 </div></footer>
@@ -568,9 +544,6 @@ MODS.forEach(m=>{const i=new Image();i.src='img/g-'+m[0]+'.jpg'});
 
 $$('[data-piano]').forEach(a=>a.addEventListener('click',()=>{$('#fPiano').value=a.dataset.piano}));
 /* modulo: apre WhatsApp già compilato */
-$('#form').addEventListener('submit',e=>{e.preventDefault();
- const t='Ciao, sono '+$('#fNome').value+' del circolo '+$('#fCirc').value+' ('+$('#fSport').value+').\nMi interessa: '+$('#fPiano').value+'.\nTelefono: '+$('#fTel').value+(($('#fMsg').value.trim())?'\n'+$('#fMsg').value.trim():'');
- window.open('https://wa.me/393793202704?text='+encodeURIComponent(t),'_blank','noopener')});
 }
 </script>
 <script src="/cc.js" defer></script></body>
