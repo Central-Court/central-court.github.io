@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ordina Central Court · Central Court</title>
-<meta name="description" content="Scegli la soluzione, inserisci i dati del circolo e invia l'ordine: ricevi subito un'email. Si paga con carta, Satispay o bonifico, anche in 12 rate. Consegna entro 15 giorni lavorativi, personalizzazione compresa.">
+<meta name="description" content="Scegli la soluzione, inserisci i dati del circolo e invia l'ordine: ricevi subito un'email. Vuoi prima provarlo? Scegli «Provalo gratis per 2 mesi»: nessun pagamento. Si paga con carta, Satispay o bonifico, anche in 12 rate. Consegna entro 15 giorni lavorativi, personalizzazione compresa.">
 <link rel="canonical" href="https://www.centralcourt.it/ordina.html">
-<meta property="og:title" content="Ordina Central Court · Central Court"><meta property="og:description" content="Scegli la soluzione, inserisci i dati del circolo e invia l'ordine: ricevi subito un'email. Si paga con carta, Satispay o bonifico, anche in 12 rate. Consegna entro 15 giorni lavorativi, personalizzazione compresa."><meta property="og:image" content="https://www.centralcourt.it/img/og-central-court.jpg"><meta property="og:url" content="https://www.centralcourt.it/ordina.html"><meta property="og:type" content="website"><meta property="og:locale" content="it_IT">
+<meta property="og:title" content="Ordina Central Court · Central Court"><meta property="og:description" content="Scegli la soluzione, inserisci i dati del circolo e invia l'ordine: ricevi subito un'email. Vuoi prima provarlo? Scegli «Provalo gratis per 2 mesi»: nessun pagamento. Si paga con carta, Satispay o bonifico, anche in 12 rate. Consegna entro 15 giorni lavorativi, personalizzazione compresa."><meta property="og:image" content="https://www.centralcourt.it/img/og-central-court.jpg"><meta property="og:url" content="https://www.centralcourt.it/ordina.html"><meta property="og:type" content="website"><meta property="og:locale" content="it_IT">
 <link rel="icon" type="image/png" href="/img/favicon.png">
 <link href="/fonts/fonts.css" rel="stylesheet">
 <style>
@@ -68,13 +68,18 @@ footer nav{display:flex;gap:18px;flex-wrap:wrap}
 .note{color:var(--soft);font-size:13.5px;margin-top:10px}
 .closed{background:#fff6e2;border:1px solid #ecd49a;border-radius:12px;padding:14px 18px;margin-bottom:6px}
 .done{display:none}.done.on{display:block}
+[hidden]{display:none!important}
+.cards label.pv{border-color:#2f8f5b;background:linear-gradient(180deg,#f2fbf5,#fff)}.cards label.pv:has(input:checked){border-color:#2f8f5b;box-shadow:0 0 0 3px rgba(47,143,91,.2)}
+.cards .bad{position:absolute;top:-11px;right:14px;background:#2f8f5b;color:#fff;font:700 11px var(--sans);letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:999px}
+.cards label.pv .pr{color:#2f8f5b}
+.pbox{background:#f2fbf5;border:1px solid #bfe3cc;border-radius:12px;padding:14px 18px;margin-top:14px;font-size:14.5px;line-height:1.6}.pbox ul{margin:6px 0 0;padding-left:20px}
 .err{color:#9a3b2c;font-size:14px;font-weight:600;margin-top:10px;min-height:1em}
 @media(max-width:700px){.grid2{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap"><a class="logo" href="/"><img src="/img/cc-logo-160.webp" alt="Logo Central Court" width="42" height="42"><span><b>Central <em>Court</em></b><small>Gestionale per circoli</small></span></a><a class="back" href="/">← Torna al sito</a></div></header>
-<section class="hero"><div class="wrap"><p class="kick">Vendite aperte dal 1° dicembre 2026</p><h1>Ordina Central Court</h1><p class="l">Scegli la soluzione, inserisci i dati del circolo e invia l'ordine: ricevi subito un'email. Si paga con carta, Satispay o bonifico, anche in 12 rate. Consegna entro 15 giorni lavorativi, personalizzazione compresa.</p></div></section>
+<section class="hero"><div class="wrap"><p class="kick">Vendite aperte dal 1° dicembre 2026</p><h1>Ordina Central Court</h1><p class="l">Scegli la soluzione, inserisci i dati del circolo e invia l'ordine: ricevi subito un'email. Vuoi prima provarlo? Scegli «Provalo gratis per 2 mesi»: nessun pagamento. Si paga con carta, Satispay o bonifico, anche in 12 rate. Consegna entro 15 giorni lavorativi, personalizzazione compresa.</p></div></section>
 <div class="wrap lay one"><article class="doc">
 <div id="chiuso" class="closed" hidden><b>Gli ordini aprono il 1° dicembre 2026.</b> Puoi già compilare il modulo per vedere il riepilogo, oppure <a href="https://wa.me/393793202704?text=Ciao%2C%20vorrei%20una%20presentazione%20di%20Central%20Court">chiederci una presentazione su WhatsApp</a>.</div>
 <form class="oform" id="of" novalidate>
@@ -82,7 +87,9 @@ footer nav{display:flex;gap:18px;flex-wrap:wrap}
  <div class="cards" id="cSol">
   <label><input type="radio" name="sol" value="g"><b>Gestionale</b><small>Per i circoli che hanno già un sito</small><span class="pr">400 €</span><small>prezzo promozionale · 1 anno di utilizzo</small></label>
   <label><input type="radio" name="sol" value="s" checked><b>Sito + gestionale</b><small>Il circolo completo, online e in segreteria</small><span class="pr">500 €</span><small>prezzo promozionale · 1 anno di utilizzo</small></label>
+  <label class="pv"><span class="bad">Nuovo</span><input type="radio" name="sol" value="p"><b>Provalo gratis per 2 mesi</b><small>Sito + gestionale, senza pagare nulla</small><span class="pr">0 €</span><small>nessun dato di pagamento richiesto</small></label>
  </div>
+ <div class="pbox" id="pBox" hidden><b>Come funziona la prova gratuita</b><ul><li>Usi i modelli già pronti di sito e gestionale: scegli solo la grafica del sito (Elegante, Vivace o Moderna).</li><li>Inseriamo noi tutti i dati del circolo, importiamo i tuoi file Excel e mettiamo logo e colori sociali.</li><li>Durante la prova menu e funzionalità restano quelli dei modelli: la vera personalizzazione del software si fa con l'acquisto.</li><li>Dopo 2 mesi la prova finisce da sola: nessun addebito e nessun rinnovo automatico.</li></ul></div>
  <div class="grid2">
   <label class="f">Sport<select id="sport"><option>Tennis</option><option>Padel</option><option>Tennis e padel</option></select></label>
   <label class="f" id="wStile">Stile del sito<select id="stile"><option>Da decidere insieme</option><option>Elegante</option><option>Vivace</option><option>Moderna</option></select></label>
@@ -99,7 +106,7 @@ footer nav{display:flex;gap:18px;flex-wrap:wrap}
   <label class="f full">Note per la personalizzazione<textarea id="nota" rows="3" placeholder="Numero di campi, superfici, esigenze particolari…"></textarea></label>
  </div>
 </div>
-<div class="step"><h2><span class="n">3</span>Pagamento</h2>
+<div class="step" id="stPag"><h2><span class="n">3</span>Pagamento</h2>
  <div class="cards c3" id="cDur">
   <label><input type="radio" name="dur" value="c" checked><b>Carta o Satispay</b><small id="dC">500 € in un'unica soluzione</small><span class="pm">Visa · Mastercard · Amex · Apple Pay · Google Pay · Satispay</span></label>
   <label><input type="radio" name="dur" value="u"><b>Bonifico</b><small id="dU">500 € con un solo bonifico</small></label>
@@ -107,15 +114,16 @@ footer nav{display:flex;gap:18px;flex-wrap:wrap}
  </div>
  <p class="note" id="nPag">Con la carta o Satispay paghi subito dopo l'ordine su una pagina sicura di Stripe; con il bonifico ricevi i dati per email. Il pagamento vale per un anno di utilizzo; un mese prima della scadenza ti scriviamo e rinnovi solo se lo chiedi.</p>
 </div>
-<div class="step"><h2><span class="n">4</span>Riepilogo e conferma</h2>
+<div class="step"><h2><span class="n" id="n4">4</span>Riepilogo e conferma</h2>
  <div class="tot"><div><small id="tDesc">Sito + gestionale · 1 anno di utilizzo</small><b id="tPrezzo">500 €</b></div><div><small>Prezzo finale, tutto compreso</small><small>Operazione non soggetta a IVA</small></div></div>
- <label class="chk req"><input type="checkbox" id="k1" required><span>Ho letto e accetto le <a href="/condizioni-di-vendita.html" target="_blank">Condizioni di vendita</a> e il <a href="/contratto/Contratto-Central-Court.pdf" target="_blank">Contratto di licenza d'uso e di servizio</a>, comprese le clausole dell'art. 25 approvate in modo specifico (artt. 1341 e 1342 c.c.).<b>Obbligatorio</b></span></label>
+ <label class="chk req" id="w1p" hidden><input type="checkbox" id="k1p"><span>Ho letto e accetto il <a href="/contratto/Contratto-prova-gratuita-Central-Court.pdf" target="_blank">Contratto di prova gratuita</a>, comprese le clausole dell'art. 16 approvate in modo specifico (artt. 1341 e 1342 c.c.).<b>Obbligatorio</b></span></label>
+ <label class="chk req" id="w1"><input type="checkbox" id="k1" required><span>Ho letto e accetto le <a href="/condizioni-di-vendita.html" target="_blank">Condizioni di vendita</a> e il <a href="/contratto/Contratto-Central-Court.pdf" target="_blank">Contratto di licenza d'uso e di servizio</a>, comprese le clausole dell'art. 25 approvate in modo specifico (artt. 1341 e 1342 c.c.).<b>Obbligatorio</b></span></label>
  <label class="chk req"><input type="checkbox" id="k2" required><span>Ho letto l'<a href="/privacy.html" target="_blank">informativa sul trattamento dei dati personali</a>.<b>Obbligatorio</b></span></label>
- <label class="chk req"><input type="checkbox" id="k3" required><span>Chiedo espressamente che la personalizzazione e l'attivazione di Central Court inizino subito, prima della fine del periodo di recesso di 14 giorni, e riconosco che <b style="color:inherit;text-transform:none;letter-spacing:0;font-size:inherit;margin:0">perderò il diritto di recesso</b> quando sito e gestionale mi saranno consegnati (art. 59, lettere a, c e o del Codice del Consumo).<b>Obbligatorio</b></span></label>
+ <label class="chk req" id="w3"><input type="checkbox" id="k3" required><span>Chiedo espressamente che la personalizzazione e l'attivazione di Central Court inizino subito, prima della fine del periodo di recesso di 14 giorni, e riconosco che <b style="color:inherit;text-transform:none;letter-spacing:0;font-size:inherit;margin:0">perderò il diritto di recesso</b> quando sito e gestionale mi saranno consegnati (art. 59, lettere a, c e o del Codice del Consumo).<b>Obbligatorio</b></span></label>
  <input type="text" id="sito_web" name="sito_web" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
  <button class="go" id="go" type="submit">Invia l'ordine</button>
  <p class="err" id="err"></p>
- <p class="note">Dopo l'invio ricevi subito un'email. Con la carta o Satispay il contratto è concluso quando il pagamento va a buon fine; con il bonifico, quando lo riceviamo. In entrambi i casi ti mandiamo via email <a href="/contratto/Contratto-Central-Court.pdf" target="_blank">il contratto</a> e la ricevuta, e il supporto ti contatta entro 24 ore.</p>
+ <p class="note" id="nFin">Dopo l'invio ricevi subito un'email. Con la carta o Satispay il contratto è concluso quando il pagamento va a buon fine; con il bonifico, quando lo riceviamo. In entrambi i casi ti mandiamo via email <a href="/contratto/Contratto-Central-Court.pdf" target="_blank">il contratto</a> e la ricevuta, e il supporto ti contatta entro 24 ore.</p>
 </div>
 </form>
 <div class="done" id="done"><h2 id="dT">Ordine ricevuto</h2><p id="dMsg"></p><p id="dPay" hidden style="margin-top:18px"><a class="go" id="payBtn" href="#" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none;padding:14px 26px;width:auto">Paga ora con carta o Satispay</a><small style="display:block;margin-top:8px;color:var(--soft)">Pagamento sicuro su Stripe: Visa, Mastercard, Amex, Apple Pay, Google Pay e Satispay.</small></p><p class="note" id="dNum" hidden>Numero d'ordine: <b id="dId"></b>. Non trovi l'email? Guarda nella posta indesiderata o scrivici su WhatsApp al 379 320 2704.</p><p class="note" id="waLine" hidden>Abbiamo aperto WhatsApp con il tuo ordine: <b>premi invia</b> per mandarcelo. Se non si è aperto, <a data-cc-no id="waAgain" href="#" target="_blank" rel="noopener">tocca qui</a>.</p></div>
@@ -129,34 +137,43 @@ const APERTURA = new Date('2026-12-01T00:00:00+01:00');
 const WA = '393793202704';
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const P={g:400,s:500},R={g:40,s:50},NOMI={g:'Gestionale',s:'Sito + gestionale'};
+const P={g:400,s:500,p:0},R={g:40,s:50,p:0},NOMI={g:'Gestionale',s:'Sito + gestionale',p:'Prova gratuita di 2 mesi (sito + gestionale)'};
 const q=new URLSearchParams(location.search),prova=q.has('prova'),aperto=true;
 if(!aperto){$('#chiuso').hidden=false;$('#go').disabled=true;$('#go').textContent='Ordini aperti dal 1° dicembre 2026'}
-if(q.get('piano')==='g'||q.get('piano')==='s')$('input[name=sol][value='+q.get('piano')+']').checked=true;
+if(['g','s','p'].includes(q.get('piano')))$('input[name=sol][value='+q.get('piano')+']').checked=true;
+if(prova)$('input[name=sol][value=p]').checked=true;
+const FIN0=$('#nFin').innerHTML;
 const val=n=>$('input[name='+n+']:checked').value;
-const upd=()=>{const s=val('sol'),d=val('dur');
+const upd=()=>{const s=val('sol'),d=val('dur'),pv=s==='p';
+ $('#pBox').hidden=!pv;$('#stPag').hidden=pv;$('#n4').textContent=pv?'3':'4';$('#w1p').hidden=!pv;$('#w1').hidden=pv;$('#w3').hidden=pv;
+ $('#go').textContent=pv?"Invia la richiesta di prova gratuita":"Invia l'ordine";
+ $('#nFin').innerHTML=pv?"Dopo l'invio ricevi subito un'email con <a href='/contratto/Contratto-prova-gratuita-Central-Court.pdf' target='_blank'>il contratto di prova</a>. Il supporto Central Court ti contatta <b>entro 24 ore</b> per raccogliere dati, file Excel, logo e colori del circolo.":FIN0;
  $('#dC').textContent=P[s]+' € in un\'unica soluzione';$('#dU').textContent=P[s]+' € con un solo bonifico';$('#dR').textContent=R[s]+' € al mese con bonifico ('+R[s]*12+' € in tutto)';
  $('#tPrezzo').textContent=d!=='r'?P[s]+' €':R[s]+' € al mese';
  $('#tDesc').textContent=NOMI[s]+' · 1 anno di utilizzo · '+(d==='c'?'unica soluzione con carta o Satispay':d==='u'?'unica soluzione con bonifico':'12 rate mensili con bonifico, '+R[s]*12+' € in tutto');
- $('#wStile').style.visibility=s==='s'?'visible':'hidden'};
+ $('#wStile').style.visibility=s!=='g'?'visible':'hidden';
+ if(pv){$('#tPrezzo').textContent='Gratis';$('#tDesc').textContent='Prova gratuita di 2 mesi · sito + gestionale'}};
 $$('input[name=sol],input[name=dur]').forEach(i=>i.addEventListener('change',upd));upd();
 $('#of').addEventListener('submit',e=>{e.preventDefault();if(!aperto)return;
  const vuoti=['ref','circ','cf','ind','tel','mail'].filter(i=>!$('#'+i).value.trim());
  if(vuoti.length){$('#err').textContent='Compila tutti i dati del circolo.';$('#'+vuoti[0]).focus();return}
  if(!$('#mail').checkValidity()){$('#err').textContent='Controlla l\'indirizzo email.';$('#mail').focus();return}
- if(!['k1','k2','k3'].every(i=>$('#'+i).checked)){$('#err').textContent='Per procedere devi spuntare le tre caselle obbligatorie.';return}
+ const pv=val('sol')==='p';
+ if(!(pv?['k1p','k2']:['k1','k2','k3']).every(i=>$('#'+i).checked)){$('#err').textContent=pv?'Per procedere devi spuntare le due caselle obbligatorie.':'Per procedere devi spuntare le tre caselle obbligatorie.';return}
  $('#err').textContent='';
  const s=val('sol'),d=val('dur'),ora=new Date().toLocaleString('it-IT');
- const t=['*Nuovo ordine Central Court*','','Soluzione: '+NOMI[s]+' · 1 anno di utilizzo',(d==='c'?'Pagamento: carta o Satispay in unica soluzione, '+P[s]+' € con il link di Stripe':d==='u'?'Pagamento: bonifico in unica soluzione, '+P[s]+' €':'Pagamento: bonifico in 12 rate mensili da '+R[s]+' € ('+R[s]*12+' € in tutto)')+' · non soggetto a IVA','Sport: '+$('#sport').value+(s==='s'?' · Stile: '+$('#stile').value:''),'',
+ const t=pv?['*Richiesta di prova gratuita Central Court*','','Prova gratuita di 2 mesi · sito + gestionale','Sport: '+$('#sport').value+' · Grafica: '+$('#stile').value,'','Referente: '+$('#ref').value,'Circolo: '+$('#circ').value,'CF/P.IVA: '+$('#cf').value,'Sede: '+$('#ind').value,'Telefono: '+$('#tel').value,'Email: '+$('#mail').value,($('#nota').value.trim()?'Note: '+$('#nota').value.trim():''),'','✅ Accetto il Contratto di prova gratuita','✅ Ho letto l\'informativa privacy'].join('\n'):['*Nuovo ordine Central Court*','','Soluzione: '+NOMI[s]+' · 1 anno di utilizzo',(d==='c'?'Pagamento: carta o Satispay in unica soluzione, '+P[s]+' € con il link di Stripe':d==='u'?'Pagamento: bonifico in unica soluzione, '+P[s]+' €':'Pagamento: bonifico in 12 rate mensili da '+R[s]+' € ('+R[s]*12+' € in tutto)')+' · non soggetto a IVA','Sport: '+$('#sport').value+(s==='s'?' · Stile: '+$('#stile').value:''),'',
   'Referente: '+$('#ref').value,'Circolo: '+$('#circ').value,'CF/P.IVA: '+$('#cf').value,'Sede: '+$('#ind').value,'Telefono: '+$('#tel').value,'Email: '+$('#mail').value,($('#nota').value.trim()?'Note: '+$('#nota').value.trim():''),'',
   '✅ Accetto le Condizioni di vendita e la Licenza d\'uso (versione del 26/11/2026)','✅ Ho letto l\'informativa privacy','✅ Chiedo l\'avvio immediato e riconosco che perderò il diritto di recesso alla consegna','','Ordine compilato il '+ora].filter((x,i,a)=>x!==''||a[i-1]!=='').join('\n');
- const fd=new URLSearchParams({sol:s,dur:d,sport:$('#sport').value,stile:s==='s'?$('#stile').value:'-',ref:$('#ref').value,circ:$('#circ').value,cf:$('#cf').value,ind:$('#ind').value,tel:$('#tel').value,mail:$('#mail').value.trim(),nota:$('#nota').value,k1:'1',k2:'1',k3:'1',sito_web:$('#sito_web').value});
+ const fd=new URLSearchParams({sol:s,dur:pv?'-':d,sport:$('#sport').value,stile:s!=='g'?$('#stile').value:'-',ref:$('#ref').value,circ:$('#circ').value,cf:$('#cf').value,ind:$('#ind').value,tel:$('#tel').value,mail:$('#mail').value.trim(),nota:$('#nota').value,k1:'1',k2:'1',k3:pv?'0':'1',sito_web:$('#sito_web').value});
  const btn=$('#go'),testo=btn.textContent;btn.disabled=true;btn.textContent='Invio in corso…';
  const PAY={s:'https://buy.stripe.com/3cI9ATc48gKdbhW8eo83C00',g:'https://buy.stripe.com/7sY9ATecgdy13Pu3Y883C01'};
  const mail=$('#mail').value.trim(),cosa=s==='s'?'gestionale e sito':'il gestionale';
  const fine=id=>{window.ccConta&&ccConta('ordine');
   if(id){$('#dId').textContent=id;$('#dNum').hidden=false;$('#waLine').hidden=true}else{$('#dNum').hidden=true;$('#waLine').hidden=false}
-  if(d==='c'){$('#dT').textContent=id?"Ordine ricevuto: ora il pagamento":"Ordine pronto";
+  if(pv){$('#dT').textContent='Richiesta di prova ricevuta';$('#dPay').hidden=true;
+   $('#dMsg').innerHTML=(id?"Ti abbiamo inviato un'email a <b>"+mail.replace(/</g,'')+"</b> con <b>il contratto di prova gratuita</b>. ":"")+"Il supporto Central Court ti contatta <b>entro 24 ore</b> per raccogliere dati, file Excel, logo e colori del circolo e attivare la prova di 2 mesi."}
+  else if(d==='c'){$('#dT').textContent=id?"Ordine ricevuto: ora il pagamento":"Ordine pronto";
    $('#dMsg').innerHTML="Completa il pagamento con carta o Satispay. Appena va a buon fine ricevi a <b>"+mail.replace(/</g,'')+"</b> l'email di conferma con <b>il contratto e la ricevuta</b>, e il supporto Central Court ti contatta <b>entro 24 ore</b> per progettare "+cosa+".";
    $('#payBtn').href=PAY[s]+'?prefilled_email='+encodeURIComponent(mail)+'&locale=it'+(id?'&client_reference_id='+encodeURIComponent(id):'');$('#dPay').hidden=false}
   else{$('#dT').textContent="Ordine ricevuto";$('#dPay').hidden=true;
