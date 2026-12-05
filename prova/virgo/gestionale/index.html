@@ -1,0 +1,17 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Virgo Tennis · versione di prova</title><meta name="robots" content="noindex">
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0f2a6b;color:#fff;font:500 16px/1.5 Manrope,system-ui,sans-serif;text-align:center}
+.b{max-width:420px;padding:30px}.l{width:96px;height:96px;border-radius:50%;background:#fff url(/prova/virgo/uploads/virgo-logo.jpg) center/cover;margin:0 auto 22px;box-shadow:0 0 0 4px #c9dc3a}
+h1{font:500 30px Georgia,serif;margin:0 0 8px}.bar{height:6px;border-radius:9px;background:rgba(255,255,255,.18);overflow:hidden;margin:22px 0 10px}.bar i{display:block;height:100%;width:0;background:#c9dc3a;transition:width .4s}
+small{opacity:.75}.err{background:#fff;color:#9b1c1c;border-radius:12px;padding:14px;margin-top:16px;display:none}</style></head>
+<body><div class="b"><div class="l"></div><h1>Virgo Tennis</h1><div>Preparazione del sito e del gestionale…</div><div class="bar"><i id="p"></i></div><small>Solo la prima volta richiede qualche secondo.</small><div class="err" id="e"></div></div>
+<script>
+(function(){var R='/prova/virgo/',p=document.getElementById('p'),w=5,t=setInterval(function(){w=Math.min(92,w+(92-w)*.08);p.style.width=w+'%'},300);
+function err(m){clearInterval(t);var e=document.getElementById('e');e.style.display='block';e.textContent=m}
+if(!('serviceWorker' in navigator)){err('Questo browser non supporta la versione di prova. Usa Chrome, Edge, Safari o Firefox aggiornati.');return}
+var dest=location.pathname+location.search+location.hash;
+navigator.serviceWorker.register(R+'sw.js',{scope:R}).then(function(){return navigator.serviceWorker.ready}).then(function(){return navigator.serviceWorker.controller?0:new Promise(function(ok){navigator.serviceWorker.addEventListener('controllerchange',ok);setTimeout(ok,3000)})}).then(function(){
+  return fetch(R+'index.php',{cache:'no-store'})}).then(function(r){if(!r.ok&&r.status!==302)throw new Error('Avvio non riuscito ('+r.status+')');p.style.width='100%';
+  setTimeout(function(){location.replace(/\.html$|\/$/.test(dest)?dest.replace(/index\.html$/,''):dest)},250)}).catch(function(x){err('Avvio non riuscito: '+x.message+'. Ricarica la pagina.')});
+})();
+</script></body></html>
