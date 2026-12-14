@@ -38,9 +38,10 @@ h2 em,h1 em,h3 em{font-style:italic;color:var(--bd)}
 .demo-bar{position:relative;z-index:60;background:var(--ink);color:rgba(255,255,255,.72);font-size:12.5px}
 .demo-bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0;flex-wrap:wrap}
 .demo-bar b{color:#fff;font-weight:600}.demo-bar a{color:#fff;font-weight:700;text-decoration:none;white-space:nowrap;border-bottom:1px solid rgba(255,255,255,.4)}
+.demo-bar em{font-style:normal}.demo-bar .wrap{flex-wrap:nowrap}
 .demo-bar img{width:20px;height:20px;border-radius:50%;display:inline-block;vertical-align:-5px;margin-right:8px}
 
-header.top{position:fixed;left:0;right:0;top:37px;z-index:50;transition:background .6s var(--ease),top .4s,box-shadow .6s;color:#fff}
+header.top{position:fixed;left:0;right:0;top:var(--bar,37px);z-index:50;transition:background .6s var(--ease),top .4s,box-shadow .6s;color:#fff}
 header.top.sc{top:0;background:rgba(230,227,225,.88);backdrop-filter:blur(18px) saturate(1.2);-webkit-backdrop-filter:blur(18px);color:var(--ink);box-shadow:0 1px 0 rgba(0,0,0,.06)}
 header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:92px;transition:height .5s var(--ease)}
 header.top.sc .wrap{height:74px}
@@ -276,7 +277,7 @@ label.f input:focus{border-color:var(--bd)}
   .f2{grid-template-columns:1fr}.mod .fm{padding:32px 22px}
   .crow{grid-template-columns:1fr;gap:4px}
   .tess{padding:22px 24px}.tess .nm{left:24px;bottom:20px}.tess .no{right:24px;bottom:20px}.tess .t1 b{font-size:24px}.tess .nm b{font-size:21px}
-  .demo-bar .wrap{font-size:11.5px}
+  .demo-bar .wrap{font-size:12px}.demo-bar .dsc{display:none}
   header.top .wrap{height:76px}.brand b{font-size:26px}.brand svg{width:40px;height:40px}
   .media .num{font-size:84px}
 }
@@ -286,7 +287,7 @@ label.f input:focus{border-color:var(--bd)}
 <body>
 
 <div class="demo-bar"><div class="wrap">
-  <span><img src="/img/cc-logo-160.webp" alt="Central Court"><b>Demo Central Court</b> · Sito collegato al gestionale: prenota qui e guarda l'aggiornamento in tempo reale.</span>
+  <span><img src="/img/cc-logo-160.webp" alt="Central Court"><b>Demo Central Court</b><em class="dsc"> · Sito collegato al gestionale: prenota qui e guarda l'aggiornamento in tempo reale.</em></span>
   <a href="gestionale/" target="_blank" rel="noopener">Apri il gestionale →</a>
 </div></div>
 
@@ -543,9 +544,9 @@ var mp=document.getElementById('manif');
 (function split(el){[].slice.call(el.childNodes).forEach(function(n){if(n.nodeType===3){var f=document.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(function(w){if(!w)return;if(/^\s+$/.test(w))f.appendChild(document.createTextNode(w));else{var s=document.createElement('span');s.className='w';s.textContent=w;f.appendChild(s);}});el.replaceChild(f,n);}else split(n);});})(mp);
 var parole=mp.querySelectorAll('.w');
 
-var heroBg=document.getElementById('heroBg'),par=[].slice.call(document.querySelectorAll('[data-par] img'));
+var demoBar=document.querySelector('.demo-bar'),heroBg=document.getElementById('heroBg'),par=[].slice.call(document.querySelectorAll('[data-par] img'));
 function onScroll(){
-  var y=scrollY,h=innerHeight;top.classList.toggle('sc',y>60);
+  var y=scrollY,h=innerHeight;top.classList.toggle('sc',y>60);if(y<=60)top.style.setProperty('--bar',Math.max(0,demoBar.offsetHeight-y)+'px');
   if(y<h)heroBg.style.translate='0 '+(y*.28)+'px';
   par.forEach(function(img){var r=img.parentNode.getBoundingClientRect();if(r.bottom<0||r.top>h)return;var p=(r.top+r.height/2-h/2)/h;img.style.transform='translate3d(0,'+(p*-9)+'%,0)';});
   var r=mp.getBoundingClientRect(),prog=Math.min(1,Math.max(0,(h*.85-r.top)/(r.height+h*.3)));
