@@ -317,7 +317,7 @@ label.f input:focus{border-color:var(--bdt)}
     <a href="#discipline">Discipline</a>
     <a href="#studio">Lo studio</a>
     <a href="#orari">Orari</a>
-    <a href="#socio">Diventa socia</a>
+    <a href="#socio">Diventa socio</a>
     <a href="#contatti">Contatti</a>
     <a href="gestionale/" target="_blank" rel="noopener" class="ris">Area riservata</a>
     <a href="#orari" class="btn btn-p">Prenota</a>
@@ -376,11 +376,11 @@ label.f input:focus{border-color:var(--bdt)}
 <section id="studio"><div class="wrap">
   <div class="head">
     <div><div class="eyebrow rv">Lo studio</div><h2 class="rv">Un'esperienza<br><em>da cinque stelle.</em></h2></div>
-    <p class="lead rv d1">Dall'accoglienza allo spogliatoio relax, ogni ambiente è pensato per farti sentire attesa, coccolata e libera di dedicarti a te.</p>
+    <p class="lead rv d1">Dall'accoglienza allo spogliatoio relax, ogni ambiente è pensato per accoglierti con cura e lasciarti tutto il tempo per dedicarti a te.</p>
   </div>
   <div class="gal">
-    <div class="sp rv"><img loading="lazy" src="https://images.pexels.com/photos/18499500/pexels-photo-18499500.png?auto=compress&cs=tinysrgb&w=1600" alt="Sala Reformer"><div class="cap"><small>Sala 01</small><h3>Sala Reformer</h3><p>Sei Reformer professionali in legno, luce naturale e spazio per seguire ogni allieva da vicino.</p></div></div>
-    <div class="sp rv d1"><img loading="lazy" src="https://images.pexels.com/photos/5371683/pexels-photo-5371683.jpeg?auto=compress&cs=tinysrgb&w=1100" alt="Ingresso"><div class="cap"><small>Benvenuta</small><h3>Ingresso accogliente</h3><p>Un'accoglienza calda e raccolta: ti registri, lasci la borsa e ti prepari con calma.</p></div></div>
+    <div class="sp rv"><img loading="lazy" src="https://images.pexels.com/photos/18499500/pexels-photo-18499500.png?auto=compress&cs=tinysrgb&w=1600" alt="Sala Reformer"><div class="cap"><small>Sala 01</small><h3>Sala Reformer</h3><p>Sei Reformer professionali in legno, luce naturale e spazio per seguire ogni persona da vicino.</p></div></div>
+    <div class="sp rv d1"><img loading="lazy" src="https://images.pexels.com/photos/5371683/pexels-photo-5371683.jpeg?auto=compress&cs=tinysrgb&w=1100" alt="Ingresso"><div class="cap"><small>Accoglienza</small><h3>Ingresso accogliente</h3><p>Un'accoglienza calda e raccolta: ti registri, lasci la borsa e ti prepari con calma.</p></div></div>
     <div class="sp rv d2"><img loading="lazy" src="https://images.pexels.com/photos/8436610/pexels-photo-8436610.jpeg?auto=compress&cs=tinysrgb&w=1100" alt="Sala Pilates"><div class="cap"><small>Sala 02</small><h3>Sala Pilates</h3><p>Ampia e luminosa, per il lavoro a terra con tappetini e piccoli attrezzi.</p></div></div>
     <div class="sp rv"><img loading="lazy" src="https://images.pexels.com/photos/18161061/pexels-photo-18161061.jpeg?auto=compress&cs=tinysrgb&w=1300" alt="Spogliatoio relax"><div class="cap"><small>Relax</small><h3>Spogliatoio relax</h3><p>Luci soffuse, tessuti morbidi e tutto il tempo per rilassarti dopo la lezione.</p></div></div>
     <div class="sp rv d1"><img loading="lazy" src="https://images.pexels.com/photos/7045908/pexels-photo-7045908.jpeg?auto=compress&cs=tinysrgb&w=1300" alt="Bagno"><div class="cap"><small>Servizi</small><h3>Bagno</h3><p>Servizi eleganti e sempre impeccabili, con asciugamani e cortesie a disposizione.</p></div></div>
@@ -405,14 +405,14 @@ label.f input:focus{border-color:var(--bdt)}
 
 <section class="memb" id="socio"><div class="wrap mgrid">
   <div class="card3d rv"><div class="tess" id="tess">
-    <div class="t1"><div><b>EQUILIBRIO</b><small>Tessera socia · Reformer &amp; Pilates</small></div><div class="chip"></div></div>
-    <div class="nm"><small>Socia</small><b>Il tuo nome</b></div>
+    <div class="t1"><div><b>EQUILIBRIO</b><small>Tessera socio · Reformer &amp; Pilates</small></div><div class="chip"></div></div>
+    <div class="nm"><small>Socio</small><b>Il tuo nome</b></div>
     <div class="no"><small>Tessera n.</small>EQ-2026-0001</div>
   </div></div>
   <div>
-    <div class="eyebrow rv">Diventa socia</div>
+    <div class="eyebrow rv">Diventa socio</div>
     <h2 class="rv">La tua tessera,<br><em>i tuoi privilegi.</em></h2>
-    <p class="lead rv d1" style="margin:14px 0 8px">Con la tessera socia annuale accedi alle classi e ai carnet. Alla prima prenotazione online la creiamo noi per te.</p>
+    <p class="lead rv d1" style="margin:14px 0 8px">Con la tessera socio annuale accedi alle classi e ai carnet. Alla prima prenotazione online la creiamo noi per te.</p>
     <div class="rv d2" id="listino"></div>
   </div>
 </div></section>
@@ -488,7 +488,7 @@ function renderLive(){
   el.querySelector('span').textContent=(t.data===oggi?'Oggi':EQ.fmtData(t.data))+' · '+t.liberi+(t.liberi===1?' posto libero':' posti liberi');
 }
 function renderListino(){
-  var h='<div class="lrow"><div><b>Tessera socia annuale</b><small>Valida 12 mesi dalla data di emissione</small></div><span>'+EQ.euro(st.quotaTessera)+'</span></div>';
+  var h='<div class="lrow"><div><b>Tessera socio annuale</b><small>Valida 12 mesi dalla data di emissione</small></div><span>'+EQ.euro(st.quotaTessera)+'</span></div>';
   st.listino.forEach(function(l){h+='<div class="lrow"><div><b>'+esc(l.nome)+'</b><small>'+(l.ingressi>=99?'Ingressi illimitati':l.ingressi+(l.ingressi===1?' ingresso':' ingressi'))+' · validità '+l.giorni+' giorni</small></div><span>'+EQ.euro(l.prezzo)+'</span></div>'});
   document.getElementById('listino').innerHTML=h;
 }
@@ -503,11 +503,11 @@ function apri(key,m){
   var c=trova(key);if(!c)return;scelta=c;modo=m;
   ph.style.backgroundImage='url('+FOTO[c.tipo]+')';
   ph.innerHTML='<small>'+(m==='attesa'?'Lista d\'attesa':'La tua classe')+'</small><h3>'+c.nomeTipo+'</h3><dl><dt>Giorno</dt><dd>'+EQ.fmtData(c.data)+'</dd><dt>Orario</dt><dd>'+c.ora+' – '+c.fine+'</dd><dt>Sala</dt><dd>'+c.sala+'</dd><dt>Insegnante</dt><dd>'+esc(c.istr)+'</dd><dt>Livello</dt><dd>'+esc(c.livello)+'</dd><dt>Posti</dt><dd>'+(c.liberi?c.liberi+' liberi su '+c.cap:'Al completo')+'</dd></dl>';
-  mb.innerHTML='<h4>'+(m==='attesa'?'Avvisami se si libera un posto':'Prenota il tuo posto')+'</h4><p class="hint">'+(m==='attesa'?'La classe è al completo. Se qualcuno disdice, lo studio ti scrive su WhatsApp seguendo l\'ordine della lista.':'Se sei già socia ti riconosciamo dal cellulare o dall\'email.')+'</p>'+
+  mb.innerHTML='<h4>'+(m==='attesa'?'Avvisami se si libera un posto':'Prenota il tuo posto')+'</h4><p class="hint">'+(m==='attesa'?'La classe è al completo. Se qualcuno disdice, lo studio ti scrive su WhatsApp seguendo l\'ordine della lista.':'Se sei già socio ti riconosciamo dal cellulare o dall\'email.')+'</p>'+
    '<div class="err" id="err"></div><div class="f2"><label class="f">Nome<input id="fn" autocomplete="given-name"></label><label class="f">Cognome<input id="fc" autocomplete="family-name"></label></div>'+
    '<label class="f">Email<input id="fe" type="email" autocomplete="email" inputmode="email"></label>'+
    '<label class="f">Cellulare (WhatsApp)<input id="ft" type="tel" autocomplete="tel" inputmode="tel"></label>'+
-   '<label class="chk"><input type="checkbox" id="fp"> Acconsento al trattamento dei miei dati per gestire prenotazioni e tessera socia.</label>'+
+   '<label class="chk"><input type="checkbox" id="fp"> Acconsento al trattamento dei miei dati per gestire prenotazioni e tessera socio.</label>'+
    '<button class="btn btn-p" id="conf">'+(m==='attesa'?'Mettimi in lista d\'attesa':'Conferma la prenotazione')+' <span class="ar">→</span></button>';
   ov.classList.add('on');document.body.style.overflow='hidden';setTimeout(function(){document.getElementById('fn').focus()},80);
   document.getElementById('conf').onclick=conferma;
@@ -528,7 +528,7 @@ function conferma(){
     var c2=trova(scelta.key);
     mb.innerHTML='<div class="done"><div class="ck"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>'+
      '<h4>Ti aspettiamo, '+esc(c.nome)+'.</h4><p>'+scelta.nomeTipo+' · '+EQ.fmtData(scelta.data)+' alle '+scelta.ora+'<br>Lo studio ti invierà la conferma su WhatsApp al '+esc(c.tel)+'.</p>'+
-     (nuova?'<p style="font-size:13.5px;margin-bottom:0">Benvenuta! Abbiamo creato la tua tessera socia:</p><div class="mini-tess"><b>EQUILIBRIO</b><div class="n"><span style="opacity:.6;letter-spacing:.2em">SOCIA</span><strong>'+esc(EQ.nomeCompleto(c))+'</strong></div><div class="c">'+c.tessera.numero+'</div></div>':
+     (nuova?'<p style="font-size:13.5px;margin-bottom:0">Benvenuto in Equilibrio! Abbiamo creato la tua tessera socio:</p><div class="mini-tess"><b>EQUILIBRIO</b><div class="n"><span style="opacity:.6;letter-spacing:.2em">SOCIO</span><strong>'+esc(EQ.nomeCompleto(c))+'</strong></div><div class="c">'+c.tessera.numero+'</div></div>':
       (r.pacchetto?'<p style="font-size:13.5px">Lezione scalata dal tuo <b>'+esc(r.pacchetto.nome)+'</b> · ingressi rimasti: <b style="color:var(--bdt)">'+EQ.residuo(r.pacchetto)+'</b></p>':''))+
      '<p style="font-size:13px">Posti rimasti in questa classe: <b style="color:var(--bdt)">'+c2.liberi+'</b></p><button class="btn btn-o" id="ok" style="margin-top:8px">Chiudi</button></div>';
   }
