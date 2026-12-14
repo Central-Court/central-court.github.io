@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Equilibrio · Reformer & Pilates Studio · San Marzano sul Sarno</title>
+<meta name="description" content="Studio di Reformer e Pilates a San Marzano sul Sarno, Via Pendino 17. Classi a numero chiuso, prenotazione online con posti disponibili in tempo reale.">
+<meta name="robots" content="noindex,follow">
+<meta name="theme-color" content="#6b1a2b">
+<link rel="icon" type="image/png" href="/img/favicon.png">
+<link href="/fonts/fonts.css" rel="stylesheet">
+<style>
+:root{--bd:#6b1a2b;--bd2:#8a2a3e;--bd-soft:#f6eef0;--ink:#2a2526;--mut:#6f6869;--g1:#f5f4f3;--g2:#e9e6e5;--g3:#cfcaca;--w:#fff;--ok:#2f7a55;--r:18px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--w);color:var(--ink);font:400 16px/1.65 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}img,svg{display:block}
+.wrap{width:min(1180px,100% - 40px);margin:0 auto}
+.serif{font-family:'Cormorant Garamond',Georgia,serif}
+h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;line-height:1.05;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(38px,5vw,58px)}h2 em,h1 em{font-style:italic;color:var(--bd)}
+.kicker{display:inline-flex;align-items:center;gap:10px;font:600 11.5px/1 Manrope,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--bd);margin-bottom:18px}
+.kicker:before{content:"";width:28px;height:1px;background:currentColor}
+.lead{color:var(--mut);font-size:17.5px;max-width:560px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;cursor:pointer;text-decoration:none;font:600 14.5px/1 Manrope,sans-serif;letter-spacing:.02em;padding:16px 26px;border-radius:999px;transition:.25s}
+.btn-p{background:var(--bd);color:#fff}.btn-p:hover{background:var(--bd2);transform:translateY(-1px);box-shadow:0 10px 26px -10px rgba(107,26,43,.6)}
+.btn-o{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--g3)}.btn-o:hover{box-shadow:inset 0 0 0 1px var(--bd);color:var(--bd)}
+section{padding:110px 0}
+
+/* barra demo */
+.demo-bar{background:var(--g1);border-bottom:1px solid var(--g2);font-size:13px;color:var(--mut)}
+.demo-bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:9px 0;flex-wrap:wrap}
+.demo-bar b{color:var(--ink);font-weight:600}.demo-bar a{color:var(--bd);font-weight:700;text-decoration:none;white-space:nowrap}
+.demo-bar img{width:22px;height:22px;border-radius:50%;display:inline-block;vertical-align:middle;margin-right:8px}
+
+/* header */
+header.top{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:.3s}
+header.top.sc{border-color:var(--g2)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:78px}
+.brand{display:flex;align-items:center;gap:13px;text-decoration:none}
+.brand svg{width:44px;height:44px;color:var(--bd)}
+.brand b{display:block;font:500 27px/1 'Cormorant Garamond',serif;letter-spacing:.01em}
+.brand small{display:block;font:600 10px/1.2 Manrope;letter-spacing:.24em;text-transform:uppercase;color:var(--mut);margin-top:4px}
+nav.nav{display:flex;align-items:center;gap:30px}
+nav.nav a{text-decoration:none;font-size:14.5px;font-weight:500;color:var(--ink);position:relative}
+nav.nav a:not(.btn):after{content:"";position:absolute;left:0;right:100%;bottom:-6px;height:1px;background:var(--bd);transition:.3s}
+nav.nav a:not(.btn):hover:after{right:0}
+nav.nav .btn{padding:12px 20px;color:#fff}
+.burger{display:none;background:none;border:0;width:44px;height:44px;cursor:pointer}
+.burger span{display:block;width:22px;height:1.5px;background:var(--ink);margin:5px auto;transition:.3s}
+
+/* hero */
+.hero{padding:70px 0 100px;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:60px;align-items:center}
+.hero h1{font-size:clamp(52px,7.4vw,98px);margin-bottom:26px}
+.hero .cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
+.hero .facts{display:flex;gap:38px;margin-top:52px;padding-top:28px;border-top:1px solid var(--g2)}
+.hero .facts b{display:block;font:500 34px/1 'Cormorant Garamond',serif;color:var(--bd)}
+.hero .facts span{font-size:13px;color:var(--mut)}
+.arch{position:relative;aspect-ratio:4/5;border-radius:999px 999px 26px 26px;background:linear-gradient(170deg,#f7f5f4 0%,#ebe7e6 100%);overflow:hidden;box-shadow:inset 0 0 0 1px var(--g2)}
+.arch:before{content:"";position:absolute;inset:22px 22px 0;border-radius:999px 999px 0 0;border:1px solid rgba(107,26,43,.18);border-bottom:0}
+.arch .sun{position:absolute;width:40%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 38% 35%,#9a3a4f,#6b1a2b 70%);left:30%;top:20%;box-shadow:0 0 0 18px rgba(107,26,43,.06),0 0 0 40px rgba(107,26,43,.035)}
+.arch svg.ref{position:absolute;left:6%;right:6%;width:88%;bottom:15%;color:var(--ink)}
+.arch .floor{position:absolute;left:0;right:0;bottom:0;height:15%;background:#e2dddc}
+.live{position:absolute;left:-26px;bottom:44px;background:#fff;border-radius:16px;padding:16px 18px;box-shadow:0 22px 50px -22px rgba(42,37,38,.35);min-width:240px;border:1px solid var(--g2)}
+.live small{display:flex;align-items:center;gap:8px;font:600 10.5px/1 Manrope;letter-spacing:.18em;text-transform:uppercase;color:var(--mut)}
+.live small i{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px rgba(47,122,85,.15);animation:pulse 2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 7px rgba(47,122,85,.05)}}
+.live b{display:block;font:500 22px/1.2 'Cormorant Garamond',serif;margin:8px 0 2px}
+.live span{font-size:13.5px;color:var(--mut)}.live span strong{color:var(--bd)}
+
+/* discipline */
+.disc{background:var(--g1)}
+.head2{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:56px;flex-wrap:wrap}
+.cards2{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.dcard{background:#fff;border-radius:var(--r);padding:44px;position:relative;overflow:hidden;border:1px solid var(--g2);transition:.35s}
+.dcard:hover{transform:translateY(-4px);box-shadow:0 30px 60px -35px rgba(42,37,38,.35)}
+.dcard .n{position:absolute;right:30px;top:20px;font:italic 500 120px/1 'Cormorant Garamond',serif;color:var(--bd-soft)}
+.dcard h3{font-size:40px;margin-bottom:14px;position:relative}
+.dcard p{color:var(--mut);margin:0 0 26px;position:relative}
+.dcard ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:12px 20px;font-size:14px;position:relative}
+.dcard li{display:flex;gap:10px;align-items:center}.dcard li:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--bd)}
+.dcard .ico{width:64px;height:64px;color:var(--bd);margin-bottom:26px}
+
+/* studio */
+.spazi{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
+.sp{grid-column:span 2;border-radius:var(--r);background:var(--g1);padding:34px 30px;min-height:250px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;transition:.35s}
+.sp:nth-child(1){grid-column:span 3;background:var(--bd);color:#fff}
+.sp:nth-child(2){grid-column:span 3}
+.sp:nth-child(1) p{color:rgba(255,255,255,.78)}.sp:nth-child(1) .k{color:rgba(255,255,255,.6)}
+.sp .k{font:600 11px/1 Manrope;letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
+.sp h3{font-size:32px;margin:12px 0 8px}.sp p{margin:0;color:var(--mut);font-size:14.5px;max-width:380px}
+.sp svg{width:46px;height:46px;color:var(--bd);opacity:.9}.sp:nth-child(1) svg{color:#fff}
+.sp:hover{transform:translateY(-3px)}
+
+/* orari */
+.orari{background:linear-gradient(#fff,#fff 40%,var(--g1))}
+.tools{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:28px}
+.days{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 8px;scrollbar-width:none}
+.days::-webkit-scrollbar{display:none}
+.day{flex:0 0 auto;border:1px solid var(--g2);background:#fff;border-radius:14px;padding:10px 0;width:70px;text-align:center;cursor:pointer;font-family:Manrope;transition:.2s;color:var(--ink)}
+.day small{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);font-weight:600}
+.day b{display:block;font:500 26px/1.1 'Cormorant Garamond',serif}
+.day:hover{border-color:var(--bd)}
+.day.on{background:var(--bd);border-color:var(--bd);color:#fff}.day.on small{color:rgba(255,255,255,.75)}
+.day.off{opacity:.45}
+.filtri{display:flex;gap:4px;background:#fff;border:1px solid var(--g2);border-radius:999px;padding:4px}
+.filtri button{border:0;background:none;padding:10px 16px;border-radius:999px;font:600 13px Manrope;cursor:pointer;color:var(--mut)}
+.filtri button.on{background:var(--ink);color:#fff}
+.fasce{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.fascia h3{font-size:28px;display:flex;align-items:baseline;gap:12px;margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid var(--g2)}
+.fascia h3 small{font:500 13px Manrope;color:var(--mut)}
+.slot{display:grid;grid-template-columns:74px 1fr auto;gap:18px;align-items:center;background:#fff;border:1px solid var(--g2);border-radius:16px;padding:16px 18px;margin-bottom:10px;transition:.25s}
+.slot:hover{border-color:var(--g3);box-shadow:0 16px 34px -26px rgba(42,37,38,.4)}
+.slot .ora b{display:block;font:500 26px/1 'Cormorant Garamond',serif}.slot .ora span{font-size:12px;color:var(--mut)}
+.slot .tp{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px}
+.tag{font:700 10px/1 Manrope;letter-spacing:.12em;text-transform:uppercase;padding:5px 8px;border-radius:6px;background:var(--bd-soft);color:var(--bd)}
+.tag.p{background:#eeeceb;color:#4b4546}
+.slot .meta{font-size:13px;color:var(--mut)}
+.posti{display:flex;align-items:center;gap:6px;margin-top:7px}
+.posti i{width:9px;height:9px;border-radius:50%;background:var(--bd)}
+.posti i.l{background:#fff;box-shadow:inset 0 0 0 1.5px var(--g3)}
+.posti em{font-style:normal;font-size:12.5px;font-weight:700;margin-left:6px;color:var(--bd)}
+.posti em.ok{color:var(--ok)}
+.slot .btn{padding:12px 18px;font-size:13px}
+.slot.full{background:var(--g1)}.slot.full .btn,.slot.past .btn{background:var(--g2);color:var(--mut);cursor:not-allowed;box-shadow:none;transform:none}
+.slot.past{opacity:.55}
+.vuoto{padding:40px;text-align:center;color:var(--mut);background:#fff;border:1px dashed var(--g3);border-radius:16px}
+.nota{margin-top:26px;font-size:13.5px;color:var(--mut);display:flex;gap:22px;flex-wrap:wrap}
+.nota span{display:inline-flex;align-items:center;gap:8px}
+
+/* come funziona */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:20px}
+.step{border-top:1px solid var(--g3);padding-top:26px}
+.step b{font:italic 500 46px/1 'Cormorant Garamond',serif;color:var(--bd)}
+.step h3{font-size:26px;margin:14px 0 8px}.step p{color:var(--mut);margin:0;font-size:15px}
+
+/* contatti */
+.contatti{background:var(--g1)}
+.cgrid{display:grid;grid-template-columns:.9fr 1.1fr;gap:50px;align-items:stretch}
+.cinfo{display:flex;flex-direction:column;gap:26px}
+.crow{display:flex;gap:18px;align-items:flex-start}
+.crow svg{width:22px;height:22px;color:var(--bd);flex:none;margin-top:4px}
+.crow small{display:block;font:600 11px/1 Manrope;letter-spacing:.18em;text-transform:uppercase;color:var(--mut);margin-bottom:6px}
+.crow div{font-size:16.5px}
+.map{border-radius:var(--r);overflow:hidden;min-height:400px;border:1px solid var(--g2);background:var(--g2)}
+.map iframe{width:100%;height:100%;min-height:400px;border:0;filter:grayscale(.85) contrast(1.02)}
+.hours{display:grid;grid-template-columns:auto 1fr;gap:4px 18px;font-size:15px}.hours span{color:var(--mut)}
+
+footer{padding:50px 0;border-top:1px solid var(--g2);font-size:13.5px;color:var(--mut)}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+footer a{color:var(--bd);font-weight:600;text-decoration:none}
+
+/* modale */
+.ov{position:fixed;inset:0;background:rgba(42,37,38,.45);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;z-index:100;padding:18px}
+.ov.on{display:flex;animation:fi .25s}
+@keyframes fi{from{opacity:0}}
+.mod{background:#fff;border-radius:22px;width:min(470px,100%);max-height:calc(100vh - 36px);overflow:auto;padding:34px;position:relative;animation:up .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes up{from{transform:translateY(20px);opacity:0}}
+.mod .x{position:absolute;right:16px;top:16px;width:38px;height:38px;border-radius:50%;border:0;background:var(--g1);cursor:pointer;font-size:20px;color:var(--mut)}
+.mod h3{font-size:34px;margin:6px 0 4px}
+.riep{background:var(--g1);border-radius:14px;padding:16px 18px;margin:18px 0 22px;font-size:14px;display:grid;grid-template-columns:auto 1fr;gap:5px 16px}
+.riep span{color:var(--mut)}.riep b{font-weight:600}
+label.f{display:block;font-size:13px;font-weight:600;margin-bottom:14px}
+label.f input{display:block;width:100%;margin-top:7px;padding:14px 16px;border:1px solid var(--g3);border-radius:12px;font:500 16px Manrope;color:var(--ink);background:#fff;outline:none;transition:.2s}
+label.f input:focus{border-color:var(--bd);box-shadow:0 0 0 4px var(--bd-soft)}
+.chk{display:flex;gap:10px;font-size:13px;color:var(--mut);margin:4px 0 20px;align-items:flex-start}.chk input{margin-top:4px;accent-color:var(--bd)}
+.err{background:#fbeef0;color:var(--bd);font-size:13.5px;padding:11px 14px;border-radius:10px;margin-bottom:14px;display:none}
+.mod .btn{width:100%}
+.done{text-align:center}.done .ck{width:70px;height:70px;border-radius:50%;background:var(--bd-soft);color:var(--bd);display:grid;place-items:center;margin:4px auto 14px}
+.done p{color:var(--mut)}
+
+.rv{opacity:0;transform:translateY(24px);transition:opacity .9s,transform .9s cubic-bezier(.2,.8,.2,1)}.rv.in{opacity:1;transform:none}
+
+@media (max-width:960px){
+  section{padding:80px 0}
+  .hero .wrap,.cgrid,.fasce,.cards2{grid-template-columns:1fr}
+  .hero{padding-top:40px}.arch{max-width:420px;margin:0 auto;width:100%}
+  .live{left:10px}
+  .spazi{grid-template-columns:1fr 1fr}.sp,.sp:nth-child(1),.sp:nth-child(2){grid-column:span 1}.sp:nth-child(1){grid-column:span 2}
+  .steps{grid-template-columns:1fr;gap:24px}
+  .burger{display:block}
+  nav.nav{position:fixed;inset:78px 0 auto;background:#fff;flex-direction:column;align-items:stretch;gap:0;padding:10px 20px 24px;border-bottom:1px solid var(--g2);transform:translateY(-130%);transition:.35s;z-index:-1}
+  nav.nav.on{transform:none}
+  nav.nav a{padding:15px 0;border-bottom:1px solid var(--g1);font-size:16px}nav.nav a:after{display:none}
+  nav.nav .btn{margin-top:14px;border:0}
+}
+@media (max-width:560px){
+  .wrap{width:calc(100% - 32px)}
+  .dcard{padding:32px 26px}.dcard ul{grid-template-columns:1fr}
+  .spazi{grid-template-columns:1fr}.sp:nth-child(1){grid-column:span 1}.sp{min-height:200px}
+  .slot{grid-template-columns:60px 1fr;row-gap:12px}.slot .btn{grid-column:1/-1}
+  .hero .facts{gap:22px}.mod{padding:28px 22px}
+  .demo-bar .wrap{font-size:12px}
+}
+@media print{.demo-bar,header,.ov{display:none}}
+</style>
+</head>
+<body>
+
+<div class="demo-bar"><div class="wrap">
+  <span><img src="/img/cc-logo-160.webp" alt="Central Court"><b>Demo Central Court</b> · Sito dello studio collegato al gestionale. I dati restano solo nel tuo browser.</span>
+  <a href="gestionale/" target="_blank" rel="noopener">Apri il gestionale →</a>
+</div></div>
+
+<header class="top" id="top"><div class="wrap">
+  <a class="brand" href="#">
+    <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22.5" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M8 30h32" stroke="currentColor" stroke-width="1.1"/><circle cx="24" cy="21" r="8" fill="currentColor"/><path d="M12 35h24" stroke="currentColor" stroke-width=".7" opacity=".6"/></svg>
+    <span><b>Equilibrio</b><small>Reformer &amp; Pilates Studio</small></span>
+  </a>
+  <nav class="nav" id="nav">
+    <a href="#discipline">Discipline</a>
+    <a href="#studio">Lo studio</a>
+    <a href="#orari">Orari e posti</a>
+    <a href="#contatti">Contatti</a>
+    <a href="#orari" class="btn btn-p">Prenota una classe</a>
+  </nav>
+  <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <div class="rv">
+    <div class="kicker">San Marzano sul Sarno</div>
+    <h1>Il movimento,<br><em>in equilibrio.</em></h1>
+    <p class="lead">Uno studio intimo dedicato a Reformer e Pilates. Classi a numero chiuso, insegnanti qualificate e un ambiente pensato per prendersi cura di sé, dall'ingresso allo spogliatoio relax.</p>
+    <div class="cta">
+      <a href="#orari" class="btn btn-p">Vedi i posti disponibili</a>
+      <a href="#studio" class="btn btn-o">Scopri lo studio</a>
+    </div>
+    <div class="facts">
+      <div><b>6</b><span>posti per classe Reformer</span></div>
+      <div><b>10</b><span>posti per classe Pilates</span></div>
+      <div><b>50'</b><span>durata di ogni lezione</span></div>
+    </div>
+  </div>
+  <div class="rv" style="position:relative">
+    <div class="arch">
+      <div class="sun"></div>
+      <div class="floor"></div>
+      <svg class="ref" viewBox="0 0 400 150" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-label="Reformer">
+        <rect x="20" y="70" width="360" height="16" rx="3" fill="#fff"/>
+        <path d="M36 86v40M364 86v40M30 126h14M358 126h14"/>
+        <rect x="150" y="56" width="100" height="14" rx="4" fill="#fff"/>
+        <path d="M168 56V44h12v12M220 56V44h12v12"/>
+        <rect x="246" y="38" width="18" height="18" rx="4" fill="#fff"/>
+        <path d="M30 70V30M30 30h-8M30 30h10"/>
+        <path d="M370 70V40c0-6-8-6-8 0"/>
+        <path d="M40 34C90 40 130 46 168 50" stroke-width="1.3"/>
+        <path d="M40 30C92 34 140 40 220 48" stroke-width="1.3"/>
+        <path d="M90 86v-6M120 86v-6M150 86v-6" stroke-width="1.2" opacity=".5"/>
+        <circle cx="100" cy="132" r="0"/>
+      </svg>
+    </div>
+    <div class="live" id="live"><small><i></i>Posti in tempo reale</small><b>—</b><span>—</span></div>
+  </div>
+</div></section>
+
+<section class="disc" id="discipline"><div class="wrap">
+  <div class="head2 rv">
+    <div><div class="kicker">Le discipline</div><h2>Due sale, <em>un metodo.</em></h2></div>
+    <p class="lead">Ogni classe è a numero chiuso: pochi posti, attenzione personale e correzioni continue.</p>
+  </div>
+  <div class="cards2">
+    <article class="dcard rv">
+      <span class="n">01</span>
+      <svg class="ico" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="34" width="56" height="7" rx="2"/><rect x="22" y="27" width="18" height="7" rx="2"/><path d="M8 41v12M56 41v12M8 34V18M56 34V22c0-4-5-4-5 0"/></svg>
+      <h3>Reformer</h3>
+      <p>Lavoro sulla macchina a molle per tonificare, allungare e riallineare il corpo. Resistenza regolabile su ogni allieva, dal livello base all'avanzato.</p>
+      <ul><li>Sala Reformer</li><li>6 macchine, 6 posti</li><li>Lezioni da 50 minuti</li><li>Base · Intermedio · Avanzato</li></ul>
+    </article>
+    <article class="dcard rv">
+      <span class="n">02</span>
+      <svg class="ico" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="6" y="44" width="52" height="6" rx="3"/><circle cx="20" cy="22" r="5"/><path d="M20 27v8l14 6M20 35l-8 9M34 41l14-14"/><circle cx="48" cy="16" r="6"/></svg>
+      <h3>Pilates Matwork</h3>
+      <p>Il Pilates a corpo libero sul tappetino, con piccoli attrezzi. Respiro, controllo e forza del centro per una postura più sana ogni giorno.</p>
+      <ul><li>Sala Pilates</li><li>10 posti</li><li>Lezioni da 50 minuti</li><li>Posturale · Dolce · Tutti i livelli</li></ul>
+    </article>
+  </div>
+</div></section>
+
+<section id="studio"><div class="wrap">
+  <div class="head2 rv">
+    <div><div class="kicker">Lo studio</div><h2>Uno spazio pensato<br><em>per stare bene.</em></h2></div>
+    <p class="lead">Ambienti luminosi e curati, dove ogni dettaglio accompagna la lezione: prima, durante e dopo.</p>
+  </div>
+  <div class="spazi">
+    <div class="sp rv"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M10 42V14a14 14 0 0 1 28 0v28M4 42h40"/><circle cx="31" cy="28" r="1.4" fill="currentColor"/></svg>
+      <div><div class="k">Benvenuta</div><h3>Ingresso accogliente</h3><p>Un'area di accoglienza calda e raccolta, dove ti registri, lasci la borsa e ti prepari con calma alla lezione.</p></div></div>
+    <div class="sp rv"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="4" y="24" width="40" height="6" rx="2"/><rect x="16" y="19" width="14" height="5" rx="2"/><path d="M7 30v10M41 30v10M7 24V12"/></svg>
+      <div><div class="k">Sala 1</div><h3>Sala Reformer</h3><p>Sei Reformer professionali disposti per seguire ogni allieva da vicino.</p></div></div>
+    <div class="sp rv"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="6" y="34" width="36" height="5" rx="2.5"/><circle cx="24" cy="16" r="5"/><path d="M24 21v8M14 26l10 3 10-3"/></svg>
+      <div><div class="k">Sala 2</div><h3>Sala Pilates</h3><p>Ampia e luminosa, per il lavoro a terra con tappetini e piccoli attrezzi.</p></div></div>
+    <div class="sp rv"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 40V22a6 6 0 0 1 12 0v18M28 40V22a6 6 0 0 1 12 0v18M4 40h40"/><path d="M24 8c-3 3-3 6 0 9" opacity=".7"/></svg>
+      <div><div class="k">Relax</div><h3>Spogliatoio relax</h3><p>Uno spogliatoio tranquillo per cambiarsi con comodità e rilassarsi dopo la lezione.</p></div></div>
+    <div class="sp rv"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M10 22h28v4a14 14 0 0 1-28 0v-4zM16 22V10a4 4 0 0 1 8 0M18 40l-2 4M30 40l2 4"/></svg>
+      <div><div class="k">Servizi</div><h3>Bagno</h3><p>Servizi curati e sempre in ordine, a disposizione di chi frequenta lo studio.</p></div></div>
+  </div>
+</div></section>
+
+<section class="orari" id="orari"><div class="wrap">
+  <div class="head2 rv">
+    <div><div class="kicker">Orari e posti disponibili</div><h2>Scegli la tua <em>classe.</em></h2></div>
+    <p class="lead">Mattina dalle 9 alle 12, pomeriggio dalle 15 alle 19. I posti si aggiornano in tempo reale: prenota il tuo in pochi secondi.</p>
+  </div>
+  <div class="tools">
+    <div class="days" id="days"></div>
+    <div class="filtri" id="filtri">
+      <button data-f="tutte" class="on">Tutte</button><button data-f="reformer">Reformer</button><button data-f="pilates">Pilates</button>
+    </div>
+  </div>
+  <div class="fasce">
+    <div class="fascia"><h3>Mattina <small>9:00 – 12:00</small></h3><div id="mattina"></div></div>
+    <div class="fascia"><h3>Pomeriggio <small>15:00 – 19:00</small></h3><div id="pomeriggio"></div></div>
+  </div>
+  <div class="nota"><span><i style="width:9px;height:9px;border-radius:50%;background:var(--bd);display:inline-block"></i>Posto occupato</span><span><i style="width:9px;height:9px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--g3);display:inline-block"></i>Posto libero</span><span>Domenica chiuso · Sabato solo mattina</span></div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="rv"><div class="kicker">Come funziona</div><h2>Prenotare è <em>semplice.</em></h2></div>
+  <div class="steps">
+    <div class="step rv"><b>i.</b><h3>Scegli giorno e orario</h3><p>Vedi subito quanti posti restano in ogni classe di Reformer e di Pilates.</p></div>
+    <div class="step rv"><b>ii.</b><h3>Lascia nome e telefono</h3><p>Il posto è tuo: la classe si aggiorna all'istante per tutti.</p></div>
+    <div class="step rv"><b>iii.</b><h3>Ricevi la conferma</h3><p>Lo studio ti conferma la prenotazione su WhatsApp. Ti aspettiamo qualche minuto prima.</p></div>
+  </div>
+</div></section>
+
+<section class="contatti" id="contatti"><div class="wrap cgrid">
+  <div class="cinfo rv">
+    <div><div class="kicker">Contatti</div><h2>Vieni a <em>trovarci.</em></h2></div>
+    <div class="crow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><div><small>Indirizzo</small>Via Pendino 17<br>84010 San Marzano sul Sarno (SA)</div></div>
+    <div class="crow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20.5 3.5A11 11 0 0 0 3.3 17.2L2 22l4.9-1.3A11 11 0 1 0 20.5 3.5z"/><path d="M8.5 8.5c.5 3 3 6 7 7l1.5-1.5-2-1.2-1 .8c-1.2-.5-2.6-1.9-3.1-3.1l.8-1-1.2-2z"/></svg><div><small>WhatsApp e telefono</small><a href="https://wa.me/393793202704" target="_blank" rel="noopener" style="text-decoration:none">379 320 2704</a> · Segreteria</div></div>
+    <div class="crow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9.5"/><path d="M12 7v5l3 2"/></svg><div><small>Orari delle classi</small>
+      <div class="hours"><b>Lun – Ven</b><span>9:00 – 12:00 · 15:00 – 19:00</span><b>Sabato</b><span>9:00 – 12:00</span><b>Domenica</b><span>Chiuso</span></div></div></div>
+    <div><a href="#orari" class="btn btn-p">Prenota una classe</a></div>
+  </div>
+  <div class="map rv"><iframe title="Mappa Via Pendino 17, San Marzano sul Sarno" loading="lazy" src="https://maps.google.com/maps?q=Via%20Pendino%2017%2C%2084010%20San%20Marzano%20sul%20Sarno%20SA&z=16&output=embed"></iframe></div>
+</div></section>
+
+<footer><div class="wrap">
+  <span>© <span id="anno"></span> Equilibrio · Reformer &amp; Pilates Studio · Via Pendino 17, San Marzano sul Sarno (SA)</span>
+  <span>Sito dimostrativo realizzato con <a href="/">Central Court</a></span>
+</div></footer>
+
+<div class="ov" id="ov"><div class="mod" role="dialog" aria-modal="true">
+  <button class="x" id="x" aria-label="Chiudi">×</button>
+  <div id="modBody"></div>
+</div></div>
+
+<script src="dati.js"></script>
+<script>
+(function(){
+var st=EQ.load(), oggi=EQ.oggi(), sel=null, filtro='tutte', scelta=null;
+document.getElementById('anno').textContent=new Date().getFullYear();
+
+function giorniVisibili(){var a=[];for(var i=0;a.length<7&&i<14;i++){var d=EQ.addDays(oggi,i);if(EQ.dow(d)!==0)a.push(d);}return a;}
+function seedAll(){var ch=false;for(var i=-7;i<=13;i++){if(EQ.ensureSeed(st,EQ.addDays(oggi,i)))ch=true;}if(ch)EQ.save(st);}
+seedAll();
+
+function primoGiornoUtile(){var g=giorniVisibili();for(var i=0;i<g.length;i++){if(EQ.classi(st,g[i]).some(function(c){return !c.passata&&!c.chiusa}))return g[i];}return g[0];}
+sel=primoGiornoUtile();
+
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+
+function renderDays(){
+  var h='';giorniVisibili().forEach(function(d){
+    var p=d.split('-'),ok=EQ.classi(st,d).some(function(c){return !c.passata&&!c.chiusa&&c.liberi>0});
+    h+='<button class="day'+(d===sel?' on':'')+(ok?'':' off')+'" data-d="'+d+'"><small>'+(d===oggi?'Oggi':EQ.GIORNI_BREVI[EQ.dow(d)])+'</small><b>'+(+p[2])+'</b></button>';
+  });
+  var el=document.getElementById('days');el.innerHTML=h;
+  el.querySelectorAll('.day').forEach(function(b){b.onclick=function(){sel=b.dataset.d;renderDays();renderSlots();}});
+}
+function dots(c){var h='<div class="posti">',max=Math.min(c.cap,10);for(var i=0;i<max;i++)h+='<i'+(i<c.prenotati?'':' class="l"')+'></i>';
+  var t=c.chiusa?'Annullata':c.liberi===0?'Completo':c.liberi===1?'1 posto libero':c.liberi+' posti liberi';
+  return h+'<em class="'+(c.liberi>2&&!c.chiusa?'ok':'')+'">'+t+'</em></div>';}
+function slotHtml(c){
+  var full=c.liberi===0||c.chiusa,cls='slot'+(full?' full':'')+(c.passata?' past':'');
+  var lab=c.passata?'Conclusa':c.chiusa?'Annullata':full?'Completo':'Prenota';
+  return '<div class="'+cls+'"><div class="ora"><b>'+c.ora+'</b><span>fino '+c.fine+'</span></div>'+
+    '<div><div class="tp"><span class="tag'+(c.tipo==='pilates'?' p':'')+'">'+EQ.TIPI[c.tipo].sigla+'</span>'+c.nomeTipo+'</div>'+
+    '<div class="meta">'+esc(c.livello)+' · '+esc(c.istr)+' · '+c.sala+'</div>'+dots(c)+'</div>'+
+    '<button class="btn btn-p" '+(full||c.passata?'disabled':'data-k="'+c.key+'"')+'>'+lab+'</button></div>';
+}
+function renderSlots(){
+  var cl=EQ.classi(st,sel).filter(function(c){return filtro==='tutte'||c.tipo===filtro});
+  var m=cl.filter(function(c){return c.ora<'13:00'}),p=cl.filter(function(c){return c.ora>='13:00'});
+  document.getElementById('mattina').innerHTML=m.length?m.map(slotHtml).join(''):'<div class="vuoto">Nessuna classe in questa fascia.</div>';
+  document.getElementById('pomeriggio').innerHTML=p.length?p.map(slotHtml).join(''):'<div class="vuoto">'+(EQ.dow(sel)===6?'Il sabato pomeriggio lo studio è chiuso.':'Nessuna classe in questa fascia.')+'</div>';
+  document.querySelectorAll('.slot [data-k]').forEach(function(b){b.onclick=function(){apri(b.dataset.k)}});
+}
+function renderLive(){
+  var trovata=null;
+  for(var i=0;i<14&&!trovata;i++){var d=EQ.addDays(oggi,i);EQ.classi(st,d).forEach(function(c){if(!trovata&&!c.passata&&!c.chiusa&&c.liberi>0)trovata=c;});}
+  var el=document.getElementById('live');if(!trovata){el.style.display='none';return;}
+  el.querySelector('b').textContent=trovata.nomeTipo+' · '+trovata.ora;
+  el.querySelector('span').innerHTML=(trovata.data===oggi?'Oggi':EQ.fmtData(trovata.data))+' · <strong>'+trovata.liberi+(trovata.liberi===1?' posto libero':' posti liberi')+'</strong>';
+}
+function render(){renderDays();renderSlots();renderLive();}
+
+var ov=document.getElementById('ov'),mb=document.getElementById('modBody');
+function chiudi(){ov.classList.remove('on');document.body.style.overflow='';}
+document.getElementById('x').onclick=chiudi;ov.onclick=function(e){if(e.target===ov)chiudi()};
+document.addEventListener('keydown',function(e){if(e.key==='Escape')chiudi()});
+function apri(key){
+  var c=null;EQ.classi(st,key.split('|')[0]).forEach(function(x){if(x.key===key)c=x});if(!c)return;scelta=c;
+  mb.innerHTML='<div class="kicker" style="margin-bottom:6px">Prenotazione</div><h3>'+c.nomeTipo+'</h3>'+
+   '<div class="riep"><span>Giorno</span><b>'+EQ.fmtData(c.data)+'</b><span>Orario</span><b>'+c.ora+' – '+c.fine+'</b><span>Sala</span><b>'+c.sala+'</b><span>Insegnante</span><b>'+esc(c.istr)+'</b><span>Posti</span><b>'+c.liberi+' liberi su '+c.cap+'</b></div>'+
+   '<div class="err" id="err"></div>'+
+   '<label class="f">Nome e cognome<input id="fn" autocomplete="name" placeholder="Es. Giulia Esposito"></label>'+
+   '<label class="f">Telefono (WhatsApp)<input id="ft" type="tel" autocomplete="tel" inputmode="tel" placeholder="Es. 333 123 4567"></label>'+
+   '<label class="chk"><input type="checkbox" id="fp"> Acconsento al trattamento dei dati per gestire la prenotazione.</label>'+
+   '<button class="btn btn-p" id="conf">Conferma prenotazione</button>';
+  ov.classList.add('on');document.body.style.overflow='hidden';setTimeout(function(){document.getElementById('fn').focus()},60);
+  document.getElementById('conf').onclick=conferma;
+  mb.querySelectorAll('input').forEach(function(i){i.addEventListener('keydown',function(e){if(e.key==='Enter')conferma()})});
+}
+function conferma(){
+  var e=document.getElementById('err');
+  if(!document.getElementById('fp').checked){e.textContent='Per prenotare serve il consenso al trattamento dei dati.';e.style.display='block';return;}
+  st=EQ.load();
+  var r=EQ.prenota(st,{data:scelta.data,cid:scelta.id,nome:document.getElementById('fn').value,tel:document.getElementById('ft').value,origine:'sito'});
+  if(!r.ok){e.textContent=r.err;e.style.display='block';render();return;}
+  var c=null;EQ.classi(st,scelta.data).forEach(function(x){if(x.id===scelta.id)c=x});
+  mb.innerHTML='<div class="done"><div class="ck"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>'+
+   '<h3>Ci vediamo in studio!</h3><p>'+esc(r.pren.nome.split(' ')[0])+', il tuo posto è prenotato per <b>'+scelta.nomeTipo+'</b><br>'+EQ.fmtData(scelta.data)+' alle '+scelta.ora+'.</p>'+
+   '<p style="font-size:13.5px">Riceverai la conferma su WhatsApp. Posti rimasti in questa classe: <b style="color:var(--bd)">'+c.liberi+'</b></p>'+
+   '<button class="btn btn-o" id="ok" style="margin-top:10px">Chiudi</button></div>';
+  document.getElementById('ok').onclick=chiudi;render();
+}
+
+document.querySelectorAll('#filtri button').forEach(function(b){b.onclick=function(){filtro=b.dataset.f;document.querySelectorAll('#filtri button').forEach(function(x){x.classList.toggle('on',x===b)});renderSlots();}});
+var nav=document.getElementById('nav');document.getElementById('burger').onclick=function(){nav.classList.toggle('on')};
+nav.querySelectorAll('a').forEach(function(a){a.onclick=function(){nav.classList.remove('on')}});
+var top=document.getElementById('top');addEventListener('scroll',function(){top.classList.toggle('sc',scrollY>10)},{passive:true});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+addEventListener('storage',function(e){if(e.key===EQ.K){st=EQ.load();seedAll();render();}});
+setInterval(function(){render()},60000);
+render();
+})();
+</script>
+<script src="/cc.js" defer></script>
+</body>
+</html>

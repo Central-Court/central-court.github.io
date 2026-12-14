@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gestionale · Equilibrio Reformer & Pilates Studio</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" type="image/png" href="/img/favicon.png">
+<link href="/fonts/fonts.css" rel="stylesheet">
+<style>
+:root{--bd:#6b1a2b;--bd2:#8a2a3e;--bd-soft:#f6eef0;--ink:#2a2526;--mut:#716a6b;--bg:#f6f5f4;--g1:#f1efee;--g2:#e7e4e3;--g3:#d2cdcc;--ok:#2f7a55;--ok-soft:#e9f4ee;--warn:#a86a12;--warn-soft:#fbf3e4}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 14.5px/1.5 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
+a{color:var(--bd)}
+h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;margin:0;line-height:1.1}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:10px;padding:10px 15px;font-weight:600;font-size:13.5px;cursor:pointer;background:#fff;box-shadow:inset 0 0 0 1px var(--g3);text-decoration:none;color:var(--ink);transition:.18s;white-space:nowrap}
+.btn:hover{box-shadow:inset 0 0 0 1px var(--bd);color:var(--bd)}
+.btn-p{background:var(--bd);color:#fff;box-shadow:none}.btn-p:hover{background:var(--bd2);color:#fff;box-shadow:none}
+.btn-s{padding:7px 11px;font-size:12.5px;border-radius:8px}
+.btn-wa{background:var(--ok-soft);color:var(--ok);box-shadow:none}.btn-wa:hover{box-shadow:inset 0 0 0 1px var(--ok);color:var(--ok)}
+.btn-x{color:var(--bd)}
+svg.i{width:17px;height:17px;flex:none}
+
+/* login */
+#login{min-height:100vh;display:grid;place-items:center;padding:20px;background:linear-gradient(160deg,#fff,var(--bg))}
+.lcard{background:#fff;border:1px solid var(--g2);border-radius:22px;padding:40px 36px;width:min(410px,100%);box-shadow:0 30px 70px -40px rgba(42,37,38,.35)}
+.lcard .lg{display:flex;align-items:center;gap:12px;margin-bottom:28px}
+.lcard .lg svg{width:44px;height:44px;color:var(--bd)}
+.lcard .lg b{font:500 26px/1 'Cormorant Garamond',serif;display:block}.lcard .lg small{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--mut);font-weight:600}
+.lcard h1{font-size:32px;margin-bottom:6px}.lcard p{color:var(--mut);margin:0 0 22px}
+.fld{display:block;font-size:12.5px;font-weight:600;margin-bottom:13px;color:var(--mut)}
+.fld input,.fld select{display:block;width:100%;margin-top:6px;padding:11px 13px;border:1px solid var(--g3);border-radius:10px;background:#fff;color:var(--ink);font-weight:500;outline:none}
+.fld input:focus,.fld select:focus{border-color:var(--bd);box-shadow:0 0 0 3px var(--bd-soft)}
+.lcard .btn{width:100%;justify-content:center;padding:14px;margin-top:6px}
+.lcard .demo{margin-top:18px;font-size:12.5px;color:var(--mut);text-align:center;background:var(--g1);border-radius:10px;padding:10px}
+
+/* layout */
+#app{display:none;min-height:100vh}
+#app.on{display:grid;grid-template-columns:250px 1fr}
+aside{background:#fff;border-right:1px solid var(--g2);padding:22px 16px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column}
+.brand{display:flex;align-items:center;gap:11px;padding:0 8px 22px;border-bottom:1px solid var(--g2);margin-bottom:14px}
+.brand svg{width:38px;height:38px;color:var(--bd)}.brand b{font:500 23px/1 'Cormorant Garamond',serif;display:block}
+.brand small{font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);font-weight:600}
+.menu{display:flex;flex-direction:column;gap:3px}
+.menu button{display:flex;align-items:center;gap:11px;border:0;background:none;text-align:left;padding:11px 12px;border-radius:10px;cursor:pointer;font-weight:500;color:var(--mut)}
+.menu button:hover{background:var(--g1);color:var(--ink)}
+.menu button.on{background:var(--bd-soft);color:var(--bd);font-weight:700}
+.menu button .cnt{margin-left:auto;background:var(--bd);color:#fff;border-radius:99px;font-size:11px;padding:1px 7px;font-weight:700}
+.side-foot{margin-top:auto;font-size:12px;color:var(--mut);padding:14px 8px 0;border-top:1px solid var(--g2)}
+.side-foot a{display:flex;align-items:center;gap:8px;text-decoration:none;font-weight:600;margin-bottom:10px}
+main{padding:26px 34px 60px;min-width:0}
+.topb{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:24px;flex-wrap:wrap}
+.topb h1{font-size:38px}.topb p{margin:2px 0 0;color:var(--mut)}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.card{background:#fff;border:1px solid var(--g2);border-radius:16px;padding:20px}
+.card h3{font-size:22px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.card h3 small{font:500 12.5px Manrope;color:var(--mut)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+.kpi{background:#fff;border:1px solid var(--g2);border-radius:16px;padding:18px 20px}
+.kpi small{display:block;color:var(--mut);font-size:12px;font-weight:600;letter-spacing:.04em}
+.kpi b{display:block;font:500 40px/1.1 'Cormorant Garamond',serif;margin:6px 0 2px;color:var(--ink)}
+.kpi span{font-size:12px;color:var(--mut)}.kpi.acc b{color:var(--bd)}
+.g2{display:grid;grid-template-columns:1.25fr 1fr;gap:18px}
+.bar{height:7px;background:var(--g1);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--bd);border-radius:9px}
+.bar.ok i{background:var(--ok)}
+.row{display:grid;grid-template-columns:60px 1fr 120px 70px;gap:14px;align-items:center;padding:11px 8px;border-bottom:1px solid var(--g1);cursor:pointer;border-radius:8px}
+.row:hover{background:var(--g1)}.row:last-child{border-bottom:0}
+.row .o{font:500 21px/1 'Cormorant Garamond',serif}
+.row .n{font-weight:700}.row .m{font-size:12px;color:var(--mut)}
+.row .c{text-align:right;font-weight:700;font-size:13px}
+.tag{display:inline-block;font:700 10px/1 Manrope;letter-spacing:.1em;text-transform:uppercase;padding:4px 7px;border-radius:6px;background:var(--bd-soft);color:var(--bd)}
+.tag.p{background:var(--g1);color:#4b4546}
+.pill{display:inline-block;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--g1);color:var(--mut)}
+.pill.ok{background:var(--ok-soft);color:var(--ok)}.pill.no{background:#fbeef0;color:var(--bd)}.pill.w{background:var(--warn-soft);color:var(--warn)}
+.feed{list-style:none;margin:0;padding:0}
+.feed li{display:flex;gap:12px;padding:11px 0;border-bottom:1px solid var(--g1);align-items:center}.feed li:last-child{border:0}
+.av{width:36px;height:36px;border-radius:50%;background:var(--bd-soft);color:var(--bd);display:grid;place-items:center;font-weight:700;font-size:13px;flex:none}
+.feed .t{font-size:12px;color:var(--mut)}
+.empty{padding:26px;text-align:center;color:var(--mut)}
+
+/* calendario */
+.wk{display:flex;align-items:center;gap:8px}
+.wk b{font:500 22px 'Cormorant Garamond',serif;min-width:210px;text-align:center}
+.cal{overflow-x:auto}
+.cal table{border-collapse:separate;border-spacing:6px;width:100%;min-width:820px}
+.cal th{font-size:12px;font-weight:700;color:var(--mut);text-align:left;padding:4px 6px}
+.cal th.today{color:var(--bd)}
+.cal th b{display:block;font:500 22px/1 'Cormorant Garamond',serif;color:var(--ink)}.cal th.today b{color:var(--bd)}
+.cal td.h{font:500 20px 'Cormorant Garamond',serif;color:var(--mut);width:60px;vertical-align:top;padding-top:10px}
+.cal td{vertical-align:top}
+.cal .sep td{padding:4px 0}.cal .sep span{display:block;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--mut);font-weight:700;border-top:1px dashed var(--g3);padding-top:8px}
+.chip{display:block;width:100%;text-align:left;border:1px solid var(--g2);background:#fff;border-radius:10px;padding:7px 9px;margin-bottom:5px;cursor:pointer;transition:.15s}
+.chip:hover{border-color:var(--bd)}
+.chip .l1{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:700}
+.chip .bar{height:5px;margin-top:6px}
+.chip.full{background:var(--bd-soft);border-color:#ead4d9}
+.chip.chiusa{opacity:.55;background:var(--g1)}.chip.chiusa .l1 span:last-child{text-decoration:line-through}
+.chip.past{opacity:.6}
+.cal .closed{font-size:12px;color:var(--mut);padding:10px;background:var(--g1);border-radius:10px;text-align:center}
+
+/* tabelle */
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;align-items:end}
+.filters .fld{margin:0;min-width:140px}.filters .fld.grow{flex:1;min-width:200px}
+.tbl{width:100%;border-collapse:collapse;font-size:13.5px}
+.tbl th{text-align:left;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);font-weight:700;padding:10px;border-bottom:1px solid var(--g2);background:#fff;position:sticky;top:0}
+.tbl td{padding:11px 10px;border-bottom:1px solid var(--g1);vertical-align:middle}
+.tbl tr:hover td{background:#fbfafa}
+.tbl .r{text-align:right;white-space:nowrap}
+.tw{overflow-x:auto}
+.muted{color:var(--mut);font-size:12.5px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.tabs button{border:1px solid var(--g2);background:#fff;border-radius:99px;padding:8px 16px;font-weight:600;cursor:pointer;color:var(--mut)}
+.tabs button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.tbl input[type=number]{width:70px;padding:7px 9px;border:1px solid var(--g3);border-radius:8px}
+.tbl input[type=text],.tbl select{padding:7px 9px;border:1px solid var(--g3);border-radius:8px;background:#fff;min-width:130px}
+.sw{position:relative;display:inline-block;width:40px;height:23px}
+.sw input{opacity:0;width:0;height:0}.sw span{position:absolute;inset:0;background:var(--g3);border-radius:99px;cursor:pointer;transition:.2s}
+.sw span:before{content:"";position:absolute;width:17px;height:17px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s}
+.sw input:checked+span{background:var(--bd)}.sw input:checked+span:before{transform:translateX(17px)}
+
+/* modale */
+.ov{position:fixed;inset:0;background:rgba(42,37,38,.35);display:none;align-items:flex-start;justify-content:center;z-index:50;padding:40px 16px;overflow:auto}
+.ov.on{display:flex}
+.mod{background:#fff;border-radius:18px;width:min(640px,100%);padding:26px;position:relative;box-shadow:0 30px 80px -30px rgba(0,0,0,.4)}
+.mod .x{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;border:0;background:var(--g1);font-size:20px;cursor:pointer;color:var(--mut)}
+.mod h2{font-size:32px;margin-bottom:4px;padding-right:40px}
+.info{display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--mut);font-size:13px;margin:6px 0 16px}
+.info b{color:var(--ink)}
+.plist{list-style:none;margin:14px 0;padding:0;border:1px solid var(--g2);border-radius:12px}
+.plist li{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid var(--g1)}.plist li:last-child{border:0}
+.plist .nm{flex:1;min-width:0}.plist .nm b{display:block;font-weight:700}.plist .nm span{font-size:12px;color:var(--mut)}
+.plist input[type=checkbox]{width:18px;height:18px;accent-color:var(--ok)}
+.plist .num{width:24px;color:var(--mut);font-size:12px;text-align:center}
+.addp{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:end;background:var(--g1);border-radius:12px;padding:12px}
+.addp .fld{margin:0}
+.msg{font-size:13px;padding:9px 12px;border-radius:9px;margin-top:10px;display:none}
+.msg.e{display:block;background:#fbeef0;color:var(--bd)}.msg.k{display:block;background:var(--ok-soft);color:var(--ok)}
+.mfoot{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:16px;padding-top:16px;border-top:1px solid var(--g2)}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;margin:12px 0}
+.slots button{border:1px solid var(--g2);background:#fff;border-radius:10px;padding:10px;text-align:left;cursor:pointer}
+.slots button.on{border-color:var(--bd);background:var(--bd-soft)}
+.slots button:disabled{opacity:.45;cursor:not-allowed}
+.slots b{display:block}.slots span{font-size:12px;color:var(--mut)}
+
+.toast{position:fixed;right:20px;bottom:20px;z-index:80;display:flex;flex-direction:column;gap:10px}
+.toast div{background:#fff;border:1px solid var(--g2);border-left:4px solid var(--bd);border-radius:12px;padding:13px 16px;box-shadow:0 20px 40px -20px rgba(0,0,0,.35);font-size:13.5px;max-width:340px;animation:tin .35s}
+.toast div b{display:block}
+@keyframes tin{from{transform:translateY(12px);opacity:0}}
+#stampa{display:none}
+.mtop{display:none}
+
+@media (max-width:1100px){.kpis{grid-template-columns:1fr 1fr}.g2{grid-template-columns:1fr}}
+@media (max-width:860px){
+  #app.on{grid-template-columns:1fr}
+  aside{position:sticky;top:0;height:auto;z-index:20;padding:10px 12px;flex-direction:row;align-items:center;gap:10px;border-right:0;border-bottom:1px solid var(--g2)}
+  .brand{border:0;padding:0;margin:0}.brand small{display:none}.brand svg{width:32px;height:32px}
+  .menu{flex-direction:row;overflow-x:auto;scrollbar-width:none;flex:1}.menu::-webkit-scrollbar{display:none}
+  .menu button{white-space:nowrap;padding:9px 11px;font-size:13px}.menu button svg{display:none}
+  .side-foot{display:none}
+  main{padding:18px 14px 60px}.topb h1{font-size:30px}
+  .addp{grid-template-columns:1fr}
+  .row{grid-template-columns:50px 1fr 64px}.row .bar{display:none}
+}
+@media print{
+  body{background:#fff}body>*:not(#stampa){display:none!important}
+  #stampa{display:block;font:12px/1.45 Manrope,sans-serif;color:#000}
+  #stampa h1{font:500 26px 'Cormorant Garamond',serif;margin:0 0 4px}
+  #stampa .sub{color:#555;margin-bottom:14px}
+  #stampa table{width:100%;border-collapse:collapse}#stampa th,#stampa td{border-bottom:1px solid #ccc;padding:6px 5px;text-align:left}
+  #stampa th{font-size:10px;text-transform:uppercase;letter-spacing:.05em;color:#555}
+  #stampa .box{display:inline-block;width:13px;height:13px;border:1px solid #444}
+  @page{margin:14mm}
+}
+</style>
+</head>
+<body>
+
+<div id="login">
+  <div class="lcard">
+    <div class="lg"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22.5" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M8 30h32" stroke="currentColor" stroke-width="1.1"/><circle cx="24" cy="21" r="8" fill="currentColor"/><path d="M12 35h24" stroke="currentColor" stroke-width=".7" opacity=".6"/></svg><div><b>Equilibrio</b><small>Gestionale dello studio</small></div></div>
+    <h1>Bentornata</h1>
+    <p>Accedi per gestire classi, posti e prenotazioni.</p>
+    <label class="fld">Email<input value="segreteria@equilibrio-demo.it" readonly></label>
+    <label class="fld">Password<input type="password" value="demodemo" readonly></label>
+    <button class="btn btn-p" id="entra">Entra nel gestionale</button>
+    <div class="demo">Versione dimostrativa Central Court: puoi provare tutto liberamente, i dati restano nel tuo browser.</div>
+  </div>
+</div>
+
+<div id="app">
+  <aside>
+    <div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22.5" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M8 30h32" stroke="currentColor" stroke-width="1.1"/><circle cx="24" cy="21" r="8" fill="currentColor"/></svg><div><b>Equilibrio</b><small>Gestionale</small></div></div>
+    <nav class="menu" id="menu">
+      <button data-v="panoramica"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Panoramica</button>
+      <button data-v="calendario"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Calendario classi</button>
+      <button data-v="prenotazioni"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>Prenotazioni<span class="cnt" id="cntNew" style="display:none"></span></button>
+      <button data-v="classi"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Classi e orari</button>
+      <button data-v="clienti"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M16 4a4 4 0 0 1 0 8M22 21c0-3-2-5-4-5.6"/></svg>Clienti</button>
+      <button data-v="impostazioni"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Impostazioni</button>
+    </nav>
+    <div class="side-foot">
+      <a href="../" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M14 3h7v7M10 14L21 3M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/></svg>Apri il sito dello studio</a>
+      Demo Central Court · Reformer &amp; Pilates
+    </div>
+  </aside>
+  <main id="main"></main>
+</div>
+
+<div class="ov" id="ov"><div class="mod"><button class="x" id="x" aria-label="Chiudi">×</button><div id="mb"></div></div></div>
+<div class="toast" id="toast"></div>
+<div id="stampa"></div>
+
+<script src="../dati.js"></script>
+<script>
+(function(){
+var st=EQ.load(),oggi=EQ.oggi(),view='panoramica',wkStart=lunedi(oggi),filtroGiorno=1,nuove=0;
+var main=document.getElementById('main');
+function lunedi(d){var w=EQ.dow(d);return EQ.addDays(d,w===0?-6:1-w);}
+function seedAll(){var ch=false;for(var i=-7;i<=13;i++)if(EQ.ensureSeed(st,EQ.addDays(oggi,i)))ch=true;if(ch)EQ.save(st);}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function ini(n){return n.split(' ').map(function(x){return x[0]}).slice(0,2).join('').toUpperCase()}
+function pct(a,b){return b?Math.round(a/b*100):0}
+function waLink(p,c){var n=EQ.normTel(p.tel);var txt='Ciao '+p.nome.split(' ')[0]+', ti confermiamo la classe di '+(c?c.nomeTipo:'')+' di '+EQ.fmtData(p.data)+' alle '+(c?c.ora:'')+'. Ti aspettiamo in Via Pendino 17! Equilibrio Studio';return 'https://wa.me/39'+n+'?text='+encodeURIComponent(txt);}
+function classeDi(p){var t=EQ.trovaTemplate(st,p.cid);return t?{nomeTipo:EQ.TIPI[t.tipo].nome,ora:t.ora,tipo:t.tipo,sala:EQ.TIPI[t.tipo].sala}:null;}
+function quando(ts){var m=Math.round((Date.now()-ts)/60000);if(m<1)return 'adesso';if(m<60)return m+' min fa';var h=Math.round(m/60);if(h<24)return h+' h fa';return Math.round(h/24)+' g fa';}
+function tagT(t){return '<span class="tag'+(t==='pilates'?' p':'')+'">'+EQ.TIPI[t].sigla+'</span>'}
+function stampa(titolo,sub,html){var s=document.getElementById('stampa');s.innerHTML='<h1>'+titolo+'</h1><div class="sub">'+sub+' · Equilibrio Reformer &amp; Pilates Studio · stampato il '+EQ.fmtData(oggi)+'</div>'+html;window.print();}
+
+/* login */
+try{if(sessionStorage.getItem('eq_g')==='1')entra();}catch(e){}
+document.getElementById('entra').onclick=function(){try{sessionStorage.setItem('eq_g','1')}catch(e){}entra();};
+function entra(){document.getElementById('login').style.display='none';document.getElementById('app').classList.add('on');seedAll();go('panoramica');}
+
+document.querySelectorAll('#menu button').forEach(function(b){b.onclick=function(){go(b.dataset.v)}});
+function go(v){view=v;document.querySelectorAll('#menu button').forEach(function(b){b.classList.toggle('on',b.dataset.v===v)});
+  if(v==='prenotazioni'){nuove=0;updCnt();}render();scrollTo(0,0);}
+function render(){({panoramica:vPan,calendario:vCal,prenotazioni:vPren,classi:vClassi,clienti:vClienti,impostazioni:vImp})[view]();}
+function updCnt(){var c=document.getElementById('cntNew');c.style.display=nuove?'inline-block':'none';c.textContent=nuove;}
+
+/* PANORAMICA */
+function vPan(){
+  var cl=EQ.classi(st,oggi),posti=0,pren=0;cl.forEach(function(c){if(!c.chiusa){posti+=c.cap;pren+=c.prenotati}});
+  var wp=0,wpr=0;for(var i=0;i<6;i++){EQ.classi(st,EQ.addDays(wkStart===lunedi(oggi)?wkStart:lunedi(oggi),i)).forEach(function(c){if(!c.chiusa){wp+=c.cap;wpr+=c.prenotati}})}
+  var sett=st.pren.filter(function(p){return p.origine==='sito'&&Date.now()-p.ts<864e5});
+  var prossime=cl.filter(function(c){return !c.passata});
+  var h='<div class="topb"><div><h1>Buongiorno</h1><p>'+EQ.fmtData(oggi).replace(/^./,function(c){return c.toUpperCase()})+' · panoramica dello studio</p></div><div class="acts"><button class="btn" data-go="calendario">Calendario</button><button class="btn btn-p" id="nuovaP">+ Nuova prenotazione</button></div></div>';
+  h+='<div class="kpis"><div class="kpi acc"><small>Classi di oggi</small><b>'+cl.filter(function(c){return !c.chiusa}).length+'</b><span>'+cl.filter(function(c){return c.tipo==='reformer'&&!c.chiusa}).length+' Reformer · '+cl.filter(function(c){return c.tipo==='pilates'&&!c.chiusa}).length+' Pilates</span></div>'+
+     '<div class="kpi"><small>Posti prenotati oggi</small><b>'+pren+'<span style="font-size:20px;color:var(--mut)"> / '+posti+'</span></b><span>'+pct(pren,posti)+'% di riempimento</span></div>'+
+     '<div class="kpi"><small>Riempimento settimana</small><b>'+pct(wpr,wp)+'%</b><div class="bar ok"><i style="width:'+pct(wpr,wp)+'%"></i></div></div>'+
+     '<div class="kpi"><small>Prenotazioni dal sito</small><b>'+sett.length+'</b><span>nelle ultime 24 ore</span></div></div>';
+  h+='<div class="g2"><div class="card"><h3>Classi di oggi <small>'+(cl.length?'clicca una classe per l\'elenco':'')+'</small></h3>';
+  if(!cl.length)h+='<div class="empty">Oggi lo studio è chiuso.</div>';
+  cl.forEach(function(c){h+='<div class="row" data-k="'+c.key+'" style="'+(c.passata?'opacity:.55':'')+'"><div class="o">'+c.ora+'</div><div><div class="n">'+tagT(c.tipo)+' '+c.nomeTipo+'</div><div class="m">'+esc(c.livello)+' · '+esc(c.istr)+(c.chiusa?' · <b style="color:var(--bd)">annullata</b>':'')+'</div></div><div class="bar'+(c.liberi?' ok':'')+'"><i style="width:'+pct(c.prenotati,c.cap)+'%"></i></div><div class="c">'+c.prenotati+'/'+c.cap+'</div></div>'});
+  h+='</div><div class="card"><h3>Ultime prenotazioni <small><a href="#" data-go="prenotazioni">vedi tutte</a></small></h3><ul class="feed">';
+  st.pren.slice().sort(function(a,b){return b.ts-a.ts}).slice(0,8).forEach(function(p){var c=classeDi(p);
+    h+='<li><div class="av">'+ini(p.nome)+'</div><div style="flex:1;min-width:0"><b>'+esc(p.nome)+'</b><div class="t">'+(c?c.nomeTipo+' · ':'')+EQ.fmtData(p.data,1)+' '+(c?c.ora:'')+'</div></div><div style="text-align:right"><span class="pill '+(p.stato==='annullata'?'no':p.origine==='sito'?'ok':'')+'">'+(p.stato==='annullata'?'annullata':p.origine==='sito'?'dal sito':'segreteria')+'</span><div class="t">'+quando(p.ts)+'</div></div></li>'});
+  h+='</ul></div></div>';
+  main.innerHTML=h;bindCommon();
+  document.getElementById('nuovaP').onclick=function(){nuovaPren()};
+}
+
+/* CALENDARIO */
+function vCal(){
+  var giorni=[];for(var i=0;i<6;i++)giorni.push(EQ.addDays(wkStart,i));
+  giorni.forEach(function(d){if(EQ.ensureSeed(st,d))EQ.save(st)});
+  var fine=EQ.addDays(wkStart,5);
+  var h='<div class="topb"><div><h1>Calendario classi</h1><p>Posti occupati per ogni classe. Clicca per l\'elenco iscritti.</p></div><div class="wk"><button class="btn btn-s" id="wp">‹</button><b>'+EQ.fmtData(wkStart,1)+' – '+EQ.fmtData(fine,1)+'</b><button class="btn btn-s" id="wn">›</button><button class="btn btn-s" id="wo">Oggi</button><button class="btn btn-s" id="wprint">Stampa</button></div></div>';
+  h+='<div class="card cal"><table><tr><th></th>';
+  giorni.forEach(function(d){var p=d.split('-');h+='<th class="'+(d===oggi?'today':'')+'">'+EQ.GIORNI_BREVI[EQ.dow(d)]+'<b>'+(+p[2])+'</b></th>'});
+  h+='</tr>';
+  var mappa={};giorni.forEach(function(d){EQ.classi(st,d).forEach(function(c){(mappa[d+c.ora]=mappa[d+c.ora]||[]).push(c)})});
+  EQ.ORE_MATTINA.concat(['sep'],EQ.ORE_POMERIGGIO).forEach(function(ora){
+    if(ora==='sep'){h+='<tr class="sep"><td colspan="7"><span>Pomeriggio</span></td></tr>';return;}
+    if(ora==='09:00')h+='<tr class="sep"><td colspan="7"><span>Mattina</span></td></tr>';
+    h+='<tr><td class="h">'+ora+'</td>';
+    giorni.forEach(function(d){
+      var cs=mappa[d+ora]||[];
+      if(!cs.length){h+='<td><div class="closed">'+(EQ.dow(d)===6&&ora>'12'?'Chiuso':'—')+'</div></td>';return;}
+      h+='<td>';cs.forEach(function(c){h+='<button class="chip'+(c.chiusa?' chiusa':c.liberi===0?' full':'')+(c.passata?' past':'')+'" data-k="'+c.key+'"><div class="l1"><span>'+tagT(c.tipo)+' '+(c.tipo==='reformer'?'Reformer':'Pilates')+'</span><span>'+c.prenotati+'/'+c.cap+'</span></div><div class="bar'+(c.liberi?' ok':'')+'"><i style="width:'+pct(c.prenotati,c.cap)+'%"></i></div></button>'});h+='</td>';
+    });
+    h+='</tr>';
+  });
+  h+='</table></div>';
+  main.innerHTML=h;bindCommon();
+  document.getElementById('wp').onclick=function(){wkStart=EQ.addDays(wkStart,-7);render()};
+  document.getElementById('wn').onclick=function(){wkStart=EQ.addDays(wkStart,7);render()};
+  document.getElementById('wo').onclick=function(){wkStart=lunedi(oggi);render()};
+  document.getElementById('wprint').onclick=function(){
+    var t='<table><tr><th>Giorno</th><th>Ora</th><th>Classe</th><th>Insegnante</th><th>Iscritti</th><th>Liberi</th></tr>';
+    giorni.forEach(function(d){EQ.classi(st,d).forEach(function(c){t+='<tr><td>'+EQ.fmtData(d)+'</td><td>'+c.ora+'</td><td>'+c.nomeTipo+(c.chiusa?' (annullata)':'')+'</td><td>'+esc(c.istr)+'</td><td>'+c.prenotati+'/'+c.cap+'</td><td>'+c.liberi+'</td></tr>'})});
+    stampa('Calendario classi','Settimana '+EQ.fmtData(wkStart,1)+' – '+EQ.fmtData(fine,1),t+'</table>');
+  };
+}
+
+/* DETTAGLIO CLASSE */
+var ov=document.getElementById('ov'),mb=document.getElementById('mb'),aperta=null;
+function chiudi(){ov.classList.remove('on');aperta=null;}
+document.getElementById('x').onclick=chiudi;ov.onclick=function(e){if(e.target===ov)chiudi()};
+document.addEventListener('keydown',function(e){if(e.key==='Escape')chiudi()});
+function trovaClasse(key){var c=null;EQ.classi(st,key.split('|')[0]).forEach(function(x){if(x.key===key)c=x});return c;}
+function apriClasse(key){
+  var c=trovaClasse(key);if(!c)return;aperta=key;
+  var lista=st.pren.filter(function(p){return p.data===c.data&&p.cid===c.id&&p.stato!=='annullata'}).sort(function(a,b){return a.ts-b.ts});
+  var h='<div style="margin-bottom:6px">'+tagT(c.tipo)+' <span class="muted">'+c.sala+'</span></div><h2>'+c.nomeTipo+' · '+c.ora+'</h2>'+
+    '<div class="info"><span>'+EQ.fmtData(c.data).replace(/^./,function(x){return x.toUpperCase()})+' · '+c.ora+'–'+c.fine+'</span><span>Insegnante <b>'+esc(c.istr)+'</b></span><span>Livello <b>'+esc(c.livello)+'</b></span></div>'+
+    (c.chiusa?'<div class="msg e" style="display:block;margin:0 0 12px">Classe annullata: sul sito non è prenotabile.</div>':'')+
+    '<div style="display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:700"><span>'+c.prenotati+' iscritti su '+c.cap+' posti</span><span style="color:'+(c.liberi?'var(--ok)':'var(--bd)')+'">'+(c.liberi?c.liberi+' liberi':'Al completo')+'</span></div>'+
+    '<div class="bar'+(c.liberi?' ok':'')+'" style="margin-top:8px"><i style="width:'+pct(c.prenotati,c.cap)+'%"></i></div>';
+  h+='<ul class="plist">';
+  if(!lista.length)h+='<li class="muted" style="justify-content:center;padding:18px">Nessun iscritto per ora.</li>';
+  lista.forEach(function(p,i){h+='<li><span class="num">'+(i+1)+'</span><label title="Presente" style="display:flex"><input type="checkbox" data-pres="'+p.id+'"'+(p.presente?' checked':'')+'></label><div class="nm"><b>'+esc(p.nome)+'</b><span>'+esc(p.tel)+' · '+(p.origine==='sito'?'dal sito':'segreteria')+'</span></div><a class="btn btn-s btn-wa" target="_blank" rel="noopener" href="'+waLink(p,c)+'">WhatsApp</a><button class="btn btn-s btn-x" data-ann="'+p.id+'">Annulla</button></li>'});
+  h+='</ul>';
+  if(!c.chiusa&&c.liberi>0)h+='<div class="addp"><label class="fld">Nome e cognome<input id="an"></label><label class="fld">Telefono<input id="at" type="tel"></label><button class="btn btn-p" id="aadd">Aggiungi</button></div><div class="msg" id="amsg"></div>';
+  h+='<div class="mfoot"><button class="btn" id="cchiudi">'+(c.chiusa?'Riattiva la classe':'Annulla la classe')+'</button><button class="btn" id="cprint">Stampa elenco presenze</button></div>';
+  mb.innerHTML=h;ov.classList.add('on');
+  mb.querySelectorAll('[data-pres]').forEach(function(x){x.onchange=function(){var p=st.pren.find(function(q){return q.id==x.dataset.pres});p.presente=x.checked;EQ.save(st);}});
+  mb.querySelectorAll('[data-ann]').forEach(function(x){x.onclick=function(){var p=st.pren.find(function(q){return q.id==x.dataset.ann});p.stato='annullata';EQ.save(st);apriClasse(key);render();toast('Prenotazione annullata','Il posto di '+p.nome+' è di nuovo libero sul sito.');}});
+  var ad=document.getElementById('aadd');if(ad)ad.onclick=function(){var r=EQ.prenota(st,{data:c.data,cid:c.id,nome:document.getElementById('an').value,tel:document.getElementById('at').value,origine:'gestionale'});
+    if(!r.ok){var m=document.getElementById('amsg');m.className='msg e';m.textContent=r.err;return;}apriClasse(key);render();};
+  document.getElementById('cchiudi').onclick=function(){if(st.chiuse[key])delete st.chiuse[key];else st.chiuse[key]=1;EQ.save(st);apriClasse(key);render();};
+  document.getElementById('cprint').onclick=function(){var t='<table><tr><th>#</th><th>Nome e cognome</th><th>Telefono</th><th>Presente</th></tr>';
+    lista.forEach(function(p,i){t+='<tr><td>'+(i+1)+'</td><td>'+esc(p.nome)+'</td><td>'+esc(p.tel)+'</td><td><span class="box"></span></td></tr>'});
+    for(var k=lista.length;k<c.cap;k++)t+='<tr><td>'+(k+1)+'</td><td>&nbsp;</td><td></td><td><span class="box"></span></td></tr>';
+    stampa(c.nomeTipo+' · '+c.ora,EQ.fmtData(c.data)+' · '+c.sala+' · '+esc(c.istr),t+'</table>');};
+}
+
+/* NUOVA PRENOTAZIONE */
+function nuovaPren(){
+  var data=oggi,cid=null;
+  function draw(){
+    var cl=EQ.classi(st,data);
+    var h='<h2>Nuova prenotazione</h2><div class="info">Scegli giorno e classe: il posto viene tolto subito anche dal sito.</div>'+
+      '<label class="fld">Giorno<input type="date" id="nd" value="'+data+'"></label><div class="slots">';
+    if(!cl.length)h+='<div class="muted">Nessuna classe in questo giorno.</div>';
+    cl.forEach(function(c){var dis=c.liberi===0||c.chiusa;h+='<button data-c="'+c.id+'" class="'+(cid===c.id?'on':'')+'" '+(dis?'disabled':'')+'><b>'+c.ora+' · '+(c.tipo==='reformer'?'Reformer':'Pilates')+'</b><span>'+(c.chiusa?'annullata':c.liberi?c.liberi+' posti liberi':'completo')+'</span></button>'});
+    h+='</div><div class="addp"><label class="fld">Nome e cognome<input id="nn"></label><label class="fld">Telefono<input id="nt" type="tel"></label><button class="btn btn-p" id="nok">Prenota</button></div><div class="msg" id="nmsg"></div>';
+    mb.innerHTML=h;ov.classList.add('on');
+    document.getElementById('nd').onchange=function(e){data=e.target.value||oggi;cid=null;if(EQ.ensureSeed(st,data))EQ.save(st);draw();};
+    mb.querySelectorAll('[data-c]').forEach(function(b){b.onclick=function(){cid=b.dataset.c;mb.querySelectorAll('[data-c]').forEach(function(x){x.classList.toggle('on',x===b)})}});
+    document.getElementById('nok').onclick=function(){var m=document.getElementById('nmsg');if(!cid){m.className='msg e';m.textContent='Scegli una classe.';return;}
+      var r=EQ.prenota(st,{data:data,cid:cid,nome:document.getElementById('nn').value,tel:document.getElementById('nt').value,origine:'gestionale'});
+      if(!r.ok){m.className='msg e';m.textContent=r.err;return;}chiudi();render();toast('Prenotazione registrata',r.pren.nome+' · '+EQ.fmtData(data,1));};
+  }
+  draw();
+}
+
+/* PRENOTAZIONI */
+var fP={dal:EQ.addDays(oggi,0),al:EQ.addDays(oggi,6),tipo:'',stato:'',q:''};
+function vPren(){
+  var h='<div class="topb"><div><h1>Prenotazioni</h1><p>Tutte le prenotazioni, dal sito e dalla segreteria.</p></div><div class="acts"><button class="btn" id="pprint">Stampa</button><button class="btn btn-p" id="nuovaP">+ Nuova prenotazione</button></div></div>';
+  h+='<div class="card"><div class="filters"><label class="fld">Dal<input type="date" id="fdal" value="'+fP.dal+'"></label><label class="fld">Al<input type="date" id="fal" value="'+fP.al+'"></label>'+
+    '<label class="fld">Classe<select id="ftipo"><option value="">Tutte</option><option value="reformer"'+(fP.tipo==='reformer'?' selected':'')+'>Reformer</option><option value="pilates"'+(fP.tipo==='pilates'?' selected':'')+'>Pilates</option></select></label>'+
+    '<label class="fld">Stato<select id="fstato"><option value="">Tutti</option><option value="confermata"'+(fP.stato==='confermata'?' selected':'')+'>Confermate</option><option value="annullata"'+(fP.stato==='annullata'?' selected':'')+'>Annullate</option></select></label>'+
+    '<label class="fld grow">Cerca<input id="fq" placeholder="Nome o telefono" value="'+esc(fP.q)+'"></label></div><div class="tw" id="ptab"></div></div>';
+  main.innerHTML=h;bindCommon();
+  ['fdal','fal','ftipo','fstato','fq'].forEach(function(id){document.getElementById(id).addEventListener('input',function(){fP={dal:val('fdal'),al:val('fal'),tipo:val('ftipo'),stato:val('fstato'),q:val('fq')};for(var d=fP.dal;d&&d<=fP.al;d=EQ.addDays(d,1)){if(EQ.ensureSeed(st,d))EQ.save(st)}tab();})});
+  document.getElementById('nuovaP').onclick=function(){nuovaPren()};
+  document.getElementById('pprint').onclick=function(){stampa('Prenotazioni','Dal '+EQ.fmtData(fP.dal,1)+' al '+EQ.fmtData(fP.al,1),'<table>'+righe(true)+'</table>')};
+  tab();
+}
+function val(id){return document.getElementById(id).value}
+function filtrate(){var q=fP.q.toLowerCase().trim();return st.pren.filter(function(p){var c=classeDi(p);if(!c)return false;
+  return p.data>=fP.dal&&p.data<=fP.al&&(!fP.tipo||c.tipo===fP.tipo)&&(!fP.stato||p.stato===fP.stato)&&(!q||p.nome.toLowerCase().indexOf(q)>=0||EQ.normTel(p.tel).indexOf(q.replace(/\D/g,'')||'§')>=0);
+}).sort(function(a,b){var ca=classeDi(a),cb=classeDi(b);return a.data<b.data?-1:a.data>b.data?1:ca.ora<cb.ora?-1:ca.ora>cb.ora?1:0});}
+function righe(pr){var l=filtrate(),h='<tr><th>Giorno</th><th>Ora</th><th>Classe</th><th>Cliente</th><th>Telefono</th><th>Origine</th><th>Stato</th>'+(pr?'':'<th></th>')+'</tr>';
+  if(!l.length)return h+'<tr><td colspan="8" class="empty">Nessuna prenotazione con questi filtri.</td></tr>';
+  l.forEach(function(p){var c=classeDi(p);h+='<tr><td>'+EQ.fmtData(p.data,1)+'</td><td><b>'+c.ora+'</b></td><td>'+(pr?c.nomeTipo:tagT(c.tipo)+' '+c.nomeTipo)+'</td><td><b>'+esc(p.nome)+'</b></td><td>'+esc(p.tel)+'</td><td>'+(p.origine==='sito'?'Sito':'Segreteria')+'</td><td>'+(pr?p.stato:'<span class="pill '+(p.stato==='annullata'?'no':'ok')+'">'+p.stato+'</span>')+'</td>'+
+    (pr?'':'<td class="r"><a class="btn btn-s btn-wa" target="_blank" rel="noopener" href="'+waLink(p,c)+'">WhatsApp</a> '+(p.stato==='annullata'?'<button class="btn btn-s" data-rip="'+p.id+'">Ripristina</button>':'<button class="btn btn-s btn-x" data-ann="'+p.id+'">Annulla</button>')+'</td>')+'</tr>'});
+  return h;}
+function tab(){var el=document.getElementById('ptab');el.innerHTML='<table class="tbl">'+righe(false)+'</table><div class="muted" style="margin-top:10px">'+filtrate().length+' prenotazioni</div>';
+  el.querySelectorAll('[data-ann]').forEach(function(b){b.onclick=function(){var p=st.pren.find(function(q){return q.id==b.dataset.ann});p.stato='annullata';EQ.save(st);tab();}});
+  el.querySelectorAll('[data-rip]').forEach(function(b){b.onclick=function(){var p=st.pren.find(function(q){return q.id==b.dataset.rip});var t=EQ.trovaTemplate(st,p.cid);
+    if(EQ.prenotati(st,p.data,p.cid)>=t.cap){toast('Classe al completo','Non è possibile ripristinare: non ci sono posti liberi.');return;}p.stato='confermata';EQ.save(st);tab();}});}
+
+/* CLASSI E ORARI */
+function vClassi(){
+  var h='<div class="topb"><div><h1>Classi e orari</h1><p>Settimana tipo: posti, insegnanti e livelli. Ogni modifica compare subito sul sito.</p></div><div class="acts"><button class="btn" id="cprint">Stampa orario</button></div></div>';
+  h+='<div class="tabs" id="gtabs">';for(var g=1;g<=6;g++)h+='<button data-g="'+g+'" class="'+(g===filtroGiorno?'on':'')+'">'+EQ.GIORNI[g].replace(/^./,function(c){return c.toUpperCase()})+'</button>';h+='</div>';
+  h+='<div class="card tw"><table class="tbl"><tr><th>Ora</th><th>Classe</th><th>Livello</th><th>Insegnante</th><th>Posti</th><th>Attiva</th></tr>';
+  st.template.filter(function(t){return t.giorno===filtroGiorno}).forEach(function(t){
+    h+='<tr><td><b style="font:500 20px Cormorant Garamond,serif">'+t.ora+'</b> <span class="muted">– '+EQ.oraFine(t.ora,50)+'</span></td><td>'+tagT(t.tipo)+' '+EQ.TIPI[t.tipo].nome+'<div class="muted">'+EQ.TIPI[t.tipo].sala+'</div></td>'+
+      '<td><input type="text" data-id="'+t.id+'" data-f="livello" value="'+esc(t.livello)+'"></td>'+
+      '<td><select data-id="'+t.id+'" data-f="istr">'+EQ.ISTRUTTORI.map(function(i){return '<option'+(i===t.istr?' selected':'')+'>'+i+'</option>'}).join('')+'</select></td>'+
+      '<td><input type="number" min="1" max="'+(t.tipo==='reformer'?6:20)+'" data-id="'+t.id+'" data-f="cap" value="'+t.cap+'"></td>'+
+      '<td><label class="sw"><input type="checkbox" data-id="'+t.id+'" data-f="attiva"'+(t.attiva?' checked':'')+'><span></span></label></td></tr>';
+  });
+  h+='</table><p class="muted" style="margin:14px 4px 0">La Sala Reformer ha 6 macchine: le classi Reformer arrivano al massimo a 6 posti. Domenica chiuso, sabato solo mattina.</p></div>';
+  main.innerHTML=h;
+  document.querySelectorAll('#gtabs button').forEach(function(b){b.onclick=function(){filtroGiorno=+b.dataset.g;render()}});
+  main.querySelectorAll('[data-f]').forEach(function(x){x.onchange=function(){var t=EQ.trovaTemplate(st,x.dataset.id),f=x.dataset.f;
+    if(f==='attiva')t.attiva=x.checked;else if(f==='cap'){var v=Math.max(1,Math.min(+x.max,parseInt(x.value)||1));t.cap=v;x.value=v;}else t[f]=x.value;
+    EQ.save(st);toast('Salvato','Orario aggiornato anche sul sito.');}});
+  document.getElementById('cprint').onclick=function(){var t='<table><tr><th>Giorno</th><th>Ora</th><th>Classe</th><th>Livello</th><th>Insegnante</th><th>Posti</th></tr>';
+    st.template.forEach(function(x){if(x.attiva)t+='<tr><td>'+EQ.GIORNI[x.giorno]+'</td><td>'+x.ora+'</td><td>'+EQ.TIPI[x.tipo].nome+'</td><td>'+esc(x.livello)+'</td><td>'+esc(x.istr)+'</td><td>'+x.cap+'</td></tr>'});
+    stampa('Orario settimanale','Classi attive',t+'</table>');};
+}
+
+/* CLIENTI */
+var qC='';
+function clientiAgg(){var m={};st.pren.forEach(function(p){var k=EQ.normTel(p.tel);var c=m[k]||(m[k]={nome:p.nome,tel:p.tel,tot:0,r:0,p:0,ultima:'',prossima:'',ts:0});
+  if(p.ts>c.ts){c.ts=p.ts;c.nome=p.nome}if(p.stato==='annullata')return;c.tot++;var t=classeDi(p);if(t)c[t.tipo==='reformer'?'r':'p']++;
+  if(p.data<oggi){if(p.data>c.ultima)c.ultima=p.data}else if(!c.prossima||p.data<c.prossima)c.prossima=p.data;});
+  return Object.keys(m).map(function(k){return m[k]}).sort(function(a,b){return a.nome.localeCompare(b.nome)});}
+function vClienti(){
+  var h='<div class="topb"><div><h1>Clienti</h1><p>Rubrica creata in automatico dalle prenotazioni.</p></div><div class="acts"><button class="btn" id="clprint">Stampa elenco</button></div></div>';
+  h+='<div class="card"><div class="filters"><label class="fld grow">Cerca<input id="cq" placeholder="Nome o telefono" value="'+esc(qC)+'"></label></div><div class="tw" id="ctab"></div></div>';
+  main.innerHTML=h;
+  function tb(){var q=qC.toLowerCase(),l=clientiAgg().filter(function(c){return !q||c.nome.toLowerCase().indexOf(q)>=0||EQ.normTel(c.tel).indexOf(q.replace(/\D/g,'')||'§')>=0});
+    var t='<table class="tbl"><tr><th>Cliente</th><th>Telefono</th><th>Reformer</th><th>Pilates</th><th>Ultima lezione</th><th>Prossima</th><th></th></tr>';
+    l.forEach(function(c){t+='<tr><td><div style="display:flex;gap:10px;align-items:center"><div class="av">'+ini(c.nome)+'</div><b>'+esc(c.nome)+'</b></div></td><td>'+esc(c.tel)+'</td><td>'+c.r+'</td><td>'+c.p+'</td><td>'+(c.ultima?EQ.fmtData(c.ultima,1):'—')+'</td><td>'+(c.prossima?'<span class="pill ok">'+EQ.fmtData(c.prossima,1)+'</span>':'—')+'</td><td class="r"><a class="btn btn-s btn-wa" target="_blank" rel="noopener" href="https://wa.me/39'+EQ.normTel(c.tel)+'">WhatsApp</a></td></tr>'});
+    document.getElementById('ctab').innerHTML=t+'</table><div class="muted" style="margin-top:10px">'+l.length+' clienti</div>';return l;}
+  var l=tb();document.getElementById('cq').oninput=function(e){qC=e.target.value;l=tb()};
+  document.getElementById('clprint').onclick=function(){var t='<table><tr><th>Cliente</th><th>Telefono</th><th>Reformer</th><th>Pilates</th><th>Ultima</th><th>Prossima</th></tr>';
+    l.forEach(function(c){t+='<tr><td>'+esc(c.nome)+'</td><td>'+esc(c.tel)+'</td><td>'+c.r+'</td><td>'+c.p+'</td><td>'+(c.ultima?EQ.fmtData(c.ultima,1):'')+'</td><td>'+(c.prossima?EQ.fmtData(c.prossima,1):'')+'</td></tr>'});stampa('Elenco clienti',l.length+' clienti',t+'</table>');};
+}
+
+/* IMPOSTAZIONI */
+function vImp(){
+  var s=st.studio;
+  var h='<div class="topb"><div><h1>Impostazioni</h1><p>Dati dello studio e opzioni della demo.</p></div></div><div class="g2"><div class="card"><h3>Lo studio</h3>'+
+   '<table class="tbl"><tr><td class="muted">Nome</td><td><b>'+esc(s.nome)+' · '+esc(s.sottotitolo)+'</b></td></tr><tr><td class="muted">Indirizzo</td><td>'+esc(s.indirizzo)+', '+esc(s.citta)+'</td></tr><tr><td class="muted">WhatsApp</td><td>'+esc(s.telefono)+'</td></tr>'+
+   '<tr><td class="muted">Sale</td><td>Ingresso accogliente · Sala Reformer (6 macchine) · Sala Pilates (10 posti) · Spogliatoio relax · Bagno</td></tr><tr><td class="muted">Orari classi</td><td>Lun–Ven 9–12 e 15–19 · Sab 9–12 · Dom chiuso</td></tr><tr><td class="muted">Insegnanti</td><td>'+EQ.ISTRUTTORI.join(' · ')+'</td></tr></table></div>'+
+   '<div class="card"><h3>Dati della demo</h3><p class="muted" style="margin-top:0">Le prenotazioni di esempio vengono create in automatico. Puoi riportare la demo allo stato iniziale quando vuoi.</p><button class="btn" id="reset">Ripristina i dati della demo</button><div class="msg" id="rmsg"></div>'+
+   '<p class="muted" style="margin-top:22px">Sito dello studio: <a href="../" target="_blank" rel="noopener">apri il sito</a><br>Realizzato con <a href="/" target="_blank" rel="noopener">Central Court</a></p></div></div>';
+  main.innerHTML=h;
+  var b=document.getElementById('reset'),armed=false;b.onclick=function(){if(!armed){armed=true;b.textContent='Conferma: cancella tutto e ricomincia';b.classList.add('btn-p');return;}
+    st=EQ.reset();seedAll();armed=false;b.textContent='Ripristina i dati della demo';b.classList.remove('btn-p');var m=document.getElementById('rmsg');m.className='msg k';m.textContent='Demo ripristinata.';};
+}
+
+function bindCommon(){
+  main.querySelectorAll('[data-k]').forEach(function(x){x.onclick=function(){apriClasse(x.dataset.k)}});
+  main.querySelectorAll('[data-go]').forEach(function(x){x.onclick=function(e){e.preventDefault();go(x.dataset.go)}});
+}
+function toast(t,m){var d=document.createElement('div');d.innerHTML='<b>'+esc(t)+'</b>'+esc(m);document.getElementById('toast').appendChild(d);setTimeout(function(){d.remove()},4500);}
+
+/* aggiornamento in tempo reale dal sito */
+addEventListener('storage',function(e){if(e.key!==EQ.K)return;var prima=st.pren.length;st=EQ.load();
+  var nuoveP=st.pren.slice(prima).filter(function(p){return p.origine==='sito'});
+  nuoveP.forEach(function(p){var c=classeDi(p);toast('Nuova prenotazione dal sito',p.nome+' · '+(c?c.nomeTipo+' '+c.ora:'')+' · '+EQ.fmtData(p.data,1));if(view!=='prenotazioni')nuove++;});
+  updCnt();if(document.getElementById('app').classList.contains('on')){render();if(aperta)apriClasse(aperta);}});
+})();
+</script>
+</body>
+</html>
