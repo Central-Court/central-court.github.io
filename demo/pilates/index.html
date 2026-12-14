@@ -92,25 +92,29 @@ header.top:not(.sc) nav.nav .btn:before{background:var(--bd)}header.top:not(.sc)
 .marq span{display:inline-flex;align-items:center;gap:46px;padding-right:46px}.marq span:after{content:"✦";font-style:normal;font-size:12px;opacity:.6}
 @keyframes mq{to{transform:translateX(-50%)}}
 
-section{padding:150px 0;position:relative}
+section{padding:105px 0;position:relative}
 
 .manif{text-align:center}
 .manif p{font:300 clamp(30px,3.9vw,56px)/1.22 'Cormorant Garamond',serif;max-width:1050px;margin:0 auto;letter-spacing:-.01em}
 .manif p .w{opacity:.16;transition:opacity .6s}
 .manif p .w.on{opacity:1}
 .manif p em{color:var(--bd)}
-.manif .sig{margin-top:46px;font:600 11px Manrope;letter-spacing:.32em;text-transform:uppercase;color:var(--mut)}
+.manif .sig{margin-top:30px;font:600 11px Manrope;letter-spacing:.32em;text-transform:uppercase;color:var(--mut)}
 
 .disc{background:var(--g0)}
 .split{display:grid;grid-template-columns:1.1fr .9fr;gap:90px;align-items:center}
-.split+.split{margin-top:150px}
-.split.rev .media{order:2}
-.media{position:relative;overflow:hidden;aspect-ratio:4/5;background:var(--g2)}
+.split+.split{margin-top:100px}
+.split.rev .duo{order:2}
+.duo{position:relative;padding:0 18% 12% 0}.split.rev .duo{padding:0 0 12% 18%}
+.inset{position:absolute;right:0;bottom:0;width:46%;aspect-ratio:3/4;overflow:hidden;box-shadow:0 0 0 10px var(--g0),0 40px 70px -30px rgba(38,33,34,.45);transition-delay:.25s}
+.split.rev .inset{right:auto;left:0}
+.inset img{width:100%;height:100%;object-fit:cover;transition:transform 1.8s var(--ease)}.inset:hover img{transform:scale(1.06)}
+.media{position:relative;overflow:hidden;aspect-ratio:1/1;background:var(--g2)}
 .media img{position:absolute;left:0;top:-12%;width:100%;height:124%;object-fit:cover;will-change:transform}
 .media .num{position:absolute;left:28px;bottom:18px;font:italic 300 120px/1 'Cormorant Garamond',serif;color:#fff;opacity:.92;text-shadow:0 4px 30px rgba(0,0,0,.25)}
 .txt h3{font-size:clamp(48px,5.4vw,78px);margin-bottom:28px}
 .txt p{color:var(--mut);font-weight:300;font-size:17px;margin:0 0 36px}
-.specs{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--g2);margin-bottom:40px}
+.specs{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--g2);margin-bottom:32px}
 .specs div{padding:20px 0;border-bottom:1px solid var(--g2)}
 .specs div:nth-child(odd){padding-right:20px;border-right:1px solid var(--g2)}.specs div:nth-child(even){padding-left:24px}
 .specs small{display:block;font:600 10px Manrope;letter-spacing:.26em;text-transform:uppercase;color:var(--g4)}
@@ -122,8 +126,8 @@ section{padding:150px 0;position:relative}
 .nums b{display:block;font:300 clamp(60px,7vw,100px)/1 'Cormorant Garamond',serif}
 .nums span{font:600 10.5px Manrope;letter-spacing:.24em;text-transform:uppercase;color:rgba(255,255,255,.6)}
 
-.head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:80px;flex-wrap:wrap}
-.gal{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:280px;gap:16px}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:54px;flex-wrap:wrap}
+.gal{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:230px;gap:14px}
 .sp{position:relative;overflow:hidden;color:#fff;background:var(--g2)}
 .sp:nth-child(1){grid-column:span 7;grid-row:span 2}
 .sp:nth-child(2),.sp:nth-child(3){grid-column:span 5}
@@ -250,9 +254,9 @@ label.f input:focus{border-color:var(--bd)}
 .cursor.on{transform:scale(1)}
 
 @media (max-width:1000px){
-  section{padding:100px 0}
+  section{padding:80px 0}
   .split,.mgrid,.cgrid,.fasce{grid-template-columns:1fr;gap:50px}
-  .split.rev .media{order:0}.split+.split{margin-top:100px}
+  .split.rev .duo{order:0}.split+.split{margin-top:70px}
   .gal{grid-template-columns:1fr 1fr;grid-auto-rows:240px}
   .sp:nth-child(n){grid-column:span 1;grid-row:span 1}.sp:nth-child(1){grid-column:span 2;grid-row:span 2}
   .sp .cap p{max-height:90px;opacity:1;margin-top:8px}
@@ -334,7 +338,7 @@ label.f input:focus{border-color:var(--bd)}
 
 <section class="disc" id="discipline"><div class="wrap">
   <div class="split">
-    <div class="media clip" data-par><img loading="lazy" src="https://images.pexels.com/photos/5473896/pexels-photo-5473896.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="Esercizio al Reformer"><span class="num">01</span></div>
+    <div class="duo"><div class="media clip" data-par><img loading="lazy" src="https://images.pexels.com/photos/5473896/pexels-photo-5473896.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="Esercizio al Reformer"><span class="num">01</span></div><div class="inset clip"><img loading="lazy" src="https://images.pexels.com/photos/8769176/pexels-photo-8769176.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Lezione al Reformer"></div></div>
     <div class="txt">
       <div class="eyebrow rv">Sala Reformer</div>
       <h3 class="rv">Reformer</h3>
@@ -344,7 +348,7 @@ label.f input:focus{border-color:var(--bd)}
     </div>
   </div>
   <div class="split rev">
-    <div class="media clip" data-par><img loading="lazy" src="https://images.pexels.com/photos/3822534/pexels-photo-3822534.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="Classe di Pilates Matwork"><span class="num">02</span></div>
+    <div class="duo"><div class="media clip" data-par><img loading="lazy" src="https://images.pexels.com/photos/3822534/pexels-photo-3822534.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="Classe di Pilates Matwork"><span class="num">02</span></div><div class="inset clip"><img loading="lazy" src="https://images.pexels.com/photos/3822454/pexels-photo-3822454.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Respiro e concentrazione nel Pilates"></div></div>
     <div class="txt">
       <div class="eyebrow rv">Sala Pilates</div>
       <h3 class="rv">Pilates <em>Matwork</em></h3>
@@ -354,13 +358,6 @@ label.f input:focus{border-color:var(--bd)}
     </div>
   </div>
 </div></section>
-
-<div class="nums"><div class="wrap">
-  <div class="rv"><b data-c="6">0</b><span>Reformer professionali</span></div>
-  <div class="rv d1"><b data-c="10">0</b><span>Posti in sala Pilates</span></div>
-  <div class="rv d2"><b data-c="50">0</b><span>Minuti di lezione</span></div>
-  <div class="rv"><b data-c="68">0</b><span>Classi ogni settimana</span></div>
-</div></div>
 
 <section id="studio"><div class="wrap">
   <div class="head">
@@ -403,15 +400,6 @@ label.f input:focus{border-color:var(--bd)}
     <h2 class="rv" style="font-size:clamp(44px,5vw,72px)">La tua tessera,<br><em>i tuoi privilegi.</em></h2>
     <p class="lead rv d1" style="margin:24px 0 10px">Con la tessera socia annuale accedi alle classi e ai carnet. Alla prima prenotazione online la creiamo noi per te.</p>
     <div class="rv d2" id="listino"></div>
-  </div>
-</div></section>
-
-<section><div class="wrap">
-  <div class="eyebrow rv">Come funziona</div><h2 class="rv">Prenotare è <em>un attimo.</em></h2>
-  <div class="steps">
-    <div class="step rv"><b>i.</b><h3>Scegli la classe</h3><p>Giorno, orario e disciplina: vedi subito quanti posti restano.</p></div>
-    <div class="step rv d1"><b>ii.</b><h3>Lascia i tuoi dati</h3><p>Nome, email e cellulare. Il posto è tuo all'istante e la tua scheda socia è pronta.</p></div>
-    <div class="step rv d2"><b>iii.</b><h3>Conferma su WhatsApp</h3><p>Lo studio ti invia la conferma e, il giorno prima, un promemoria.</p></div>
   </div>
 </div></section>
 
@@ -555,7 +543,7 @@ function onScroll(){
 addEventListener('scroll',function(){requestAnimationFrame(onScroll)},{passive:true});onScroll();
 
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;e.target.classList.add('in');io.unobserve(e.target);
-  var b=e.target.querySelector&&e.target.querySelector('[data-c]');if(b){var fin=+b.dataset.c,t0=performance.now();(function step(t){var k=Math.min(1,(t-t0)/1600);b.textContent=Math.round(fin*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(step)})(t0);}
+  var b=null;if(b){var fin=+b.dataset.c,t0=performance.now();(function step(t){var k=Math.min(1,(t-t0)/1600);b.textContent=Math.round(fin*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(step)})(t0);}
 })},{threshold:.15});
 document.querySelectorAll('.rv,.clip').forEach(function(el){io.observe(el)});
 
