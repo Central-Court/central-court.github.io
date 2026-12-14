@@ -63,7 +63,7 @@ header.top:not(.sc) nav.nav .btn:before{background:var(--bd)}header.top:not(.sc)
 .hero .bg{position:absolute;inset:-6% -4%;background:url(https://images.pexels.com/photos/8769163/pexels-photo-8769163.jpeg?auto=compress&cs=tinysrgb&w=2000) center 40%/cover;animation:kb 26s ease-in-out infinite alternate;will-change:transform}
 @keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.14) translate3d(-1.5%,-1%,0)}}
 .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(38,33,34,.84) 0%,rgba(38,33,34,.48) 45%,rgba(38,33,34,.12) 100%),linear-gradient(0deg,rgba(38,33,34,.72),transparent 45%)}
-.hero .in{position:relative;z-index:2;padding-bottom:12vh;width:100%}
+.hero .in{position:relative;z-index:2;padding-bottom:12vh;width:min(1240px,100% - 48px)}
 .hero h1{font-size:clamp(62px,10.5vw,168px);line-height:.9;font-weight:300;margin-bottom:34px}
 .hero h1 em{color:#fff;font-weight:300}
 .hero h1 .l{display:block;overflow:hidden;padding-bottom:.06em}
@@ -164,7 +164,7 @@ section{padding:150px 0;position:relative}
 .posti i.l{background:transparent;box-shadow:inset 0 0 0 1.2px var(--g4)}
 .posti em{font-style:normal;font:600 11px Manrope;letter-spacing:.1em;text-transform:uppercase;margin-left:8px;color:var(--bd)}
 .posti em.ok{color:var(--ok)}
-.slot .btn{padding:15px 22px;font-size:10.5px}
+.slot .btn{padding:15px 22px;font-size:10.5px;white-space:nowrap}
 .slot.full{background:rgba(244,242,241,.6)}
 .slot.past{opacity:.45}.slot.past:hover{transform:none;border-left-color:transparent;background:var(--g0)}
 .slot button:disabled{background:var(--g2);color:var(--mut);cursor:not-allowed}.slot button:disabled:before{display:none}
@@ -268,7 +268,7 @@ label.f input:focus{border-color:var(--bd)}
   .cursor{display:none}
 }
 @media (max-width:600px){
-  .wrap{width:calc(100% - 36px)}
+  .wrap,.hero .in{width:calc(100% - 36px)}
   .hero{min-height:640px}.hero h1{font-size:64px}
   .gal{grid-template-columns:1fr}.sp:nth-child(1){grid-column:span 1;grid-row:span 1}
   .slot{grid-template-columns:70px 1fr;row-gap:14px;padding:18px}.slot .btn{grid-column:1/-1}
