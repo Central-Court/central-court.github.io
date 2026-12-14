@@ -462,7 +462,7 @@ function slotHtml(c){
   else if(c.chiusa)btn='<button class="btn" disabled>Annullata</button>';
   else if(full)btn='<button class="btn btn-att" data-a="'+c.key+'">Lista d\'attesa</button>';
   else btn='<button class="btn btn-p" data-k="'+c.key+'">Prenota</button>';
-  return '<div class="'+cls+'"><div class="ora"><b>'+c.ora+'</b><span>fino alle '+c.fine+'</span></div>'+
+  return '<div class="'+cls+'"><div class="ora"><b>'+c.ora+'</b><span>– '+c.fine+'</span></div>'+
     '<div><div class="tp"><span class="tag'+(c.tipo==='pilates'?' p':'')+'">'+(c.tipo==='reformer'?'Reformer':'Matwork')+'</span>'+esc(c.livello)+'</div>'+
     '<div class="meta">'+esc(c.istr)+' · '+c.sala+'</div>'+dots(c)+'</div>'+btn+'</div>';
 }
