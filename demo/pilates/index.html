@@ -49,7 +49,8 @@ header.top.sc .wrap{height:74px}
 .brand svg{width:46px;height:46px}
 .brand b{display:block;font:400 30px/1 'Cormorant Garamond',serif;letter-spacing:.04em}
 .brand small{display:block;font:600 9px/1.2 Manrope;letter-spacing:.34em;text-transform:uppercase;opacity:.75;margin-top:6px}
-nav.nav{display:flex;align-items:center;gap:34px}
+nav.nav{display:flex;align-items:center;gap:30px}
+nav.nav .ris{display:inline-flex;align-items:center;gap:7px;opacity:.85}nav.nav .ris:before{content:"";width:7px;height:9px;border:1.4px solid currentColor;border-radius:2px;margin-top:3px;box-shadow:0 -4px 0 -1.4px transparent}
 nav.nav a{text-decoration:none;font:600 11.5px Manrope;letter-spacing:.2em;text-transform:uppercase;position:relative;padding:6px 0}
 nav.nav a:not(.btn):after{content:"";position:absolute;left:0;bottom:0;height:1px;width:100%;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease)}
 nav.nav a:not(.btn):hover:after{transform:scaleX(1);transform-origin:left}
@@ -313,6 +314,7 @@ label.f input:focus{border-color:var(--bdt)}
     <a href="#orari">Orari</a>
     <a href="#socio">Diventa socia</a>
     <a href="#contatti">Contatti</a>
+    <a href="gestionale/" target="_blank" rel="noopener" class="ris">Area riservata</a>
     <a href="#orari" class="btn btn-p">Prenota</a>
   </nav>
   <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
@@ -427,7 +429,7 @@ label.f input:focus{border-color:var(--bdt)}
   <div class="big">Equilibrio<em>.</em></div>
   <div class="row">
     <span>© <span id="anno"></span> Equilibrio · Reformer &amp; Pilates Studio · Via Pendino 17, San Marzano sul Sarno (SA)</span>
-    <span><a href="gestionale/" target="_blank" rel="noopener">Area riservata</a></span>
+    
   </div>
 </div></footer>
 
