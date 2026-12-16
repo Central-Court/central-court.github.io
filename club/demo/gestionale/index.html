@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Demo gestionale · Central Court Club</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/club/assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/club/assets/fonts.css">
+<style>
+:root{--ac:#2b2622;--ac2:#c9a27a;--bg:#f6f5f1;--card:#fff;--ink:#16191b;--soft:#646b70;--line:#e6e3dc;--ok:#1f8a4c;--warn:#b7791f;--bad:#c0392b;--r:14px;--sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;--head:'Bricolage Grotesque','Inter',sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:14.5px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:inherit}
+.demo-bar{position:sticky;top:0;z-index:40;background:#101615;color:#eef2ea;display:flex;align-items:center;gap:14px;padding:8px 16px;font-size:13px;flex-wrap:wrap}
+.demo-bar b{color:#cdf24b;font-weight:700}.demo-bar select{background:#1d2523;border:1px solid #334;border-radius:8px;padding:5px 8px;color:#eef2ea}
+.demo-bar a{color:#cdf24b;text-decoration:none;font-weight:600}.demo-bar .sp{flex:1}
+.app{display:grid;grid-template-columns:244px 1fr;min-height:calc(100vh - 44px)}
+.side{background:#fff;border-right:1px solid var(--line);padding:18px 14px;position:sticky;top:44px;height:calc(100vh - 44px);overflow:auto}
+.club{display:flex;gap:10px;align-items:center;padding:4px 6px 16px;border-bottom:1px solid var(--line);margin-bottom:12px}
+.club i{width:38px;height:38px;border-radius:11px;background:var(--ac);display:grid;place-items:center;color:#fff;font:700 16px var(--head);font-style:normal;flex:none}
+.club b{display:block;font:700 15px/1.2 var(--head)}.club small{color:var(--soft);font-size:12px}
+.side nav a{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:10px;text-decoration:none;color:#3b4246;font-weight:500;margin-bottom:2px}
+.side nav a:hover{background:var(--bg)}.side nav a.on{background:color-mix(in srgb,var(--ac) 10%,#fff);color:var(--ac);font-weight:700}
+.side nav svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.side nav .cnt{margin-left:auto;background:var(--bad);color:#fff;font-size:11px;font-weight:700;border-radius:99px;padding:1px 7px}
+.side .grp{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#9aa0a3;margin:14px 10px 6px;font-weight:600}
+main{padding:24px clamp(16px,3vw,36px) 60px}
+.top{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:20px;flex-wrap:wrap}
+.top h1{font:700 28px/1.1 var(--head);margin:0;letter-spacing:-.01em}.top p{margin:4px 0 0;color:var(--soft)}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 13px;font-weight:600;font-size:13.5px;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn:hover{border-color:#c9c5bb}.btn.p{background:var(--ac);border-color:var(--ac);color:#fff}.btn.wa{background:#25a35a;border-color:#25a35a;color:#fff}.btn.sm{padding:5px 10px;font-size:12.5px}
+.grid{display:grid;gap:16px}.g4{grid-template-columns:repeat(4,1fr)}.g2{grid-template-columns:1.3fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.card h3{font:700 16px var(--head);margin:0 0 12px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.kpi b{display:block;font:700 30px/1.1 var(--head)}.kpi span{color:var(--soft);font-size:13px}.kpi small{display:block;margin-top:6px;font-size:12px;font-weight:600}
+.up{color:var(--ok)}.dn{color:var(--bad)}
+.row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.row:last-child{border-bottom:0}
+.row .t{font-weight:700;width:52px;flex:none}.row .x{flex:1}.row .x small{display:block;color:var(--soft);font-size:12.5px}
+.pill{display:inline-block;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:99px;background:#eef6f1;color:var(--ok);white-space:nowrap}
+.pill.w{background:#fdf3e2;color:var(--warn)}.pill.b{background:#fdecea;color:var(--bad)}.pill.n{background:#eef0f2;color:#4b5358}.pill.a{background:color-mix(in srgb,var(--ac) 12%,#fff);color:var(--ac)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{text-align:left;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);font-weight:600;padding:10px 12px;border-bottom:1px solid var(--line);background:#fbfaf7;position:sticky;top:0}
+td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+tbody tr{cursor:pointer}tbody tr:hover{background:#fbfaf7}
+.tw{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:auto;max-height:66vh}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.filters input,.filters select,.f input,.f select,.f textarea{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 12px}
+.filters input{min-width:240px;flex:1}
+.av{width:32px;height:32px;border-radius:50%;display:inline-grid;place-items:center;background:color-mix(in srgb,var(--ac) 14%,#fff);color:var(--ac);font-weight:700;font-size:12px;margin-right:10px;vertical-align:middle}
+.bar{height:7px;background:#eeebe4;border-radius:9px;overflow:hidden;margin:8px 0 4px}.bar i{display:block;height:100%;background:var(--ac);border-radius:9px}
+.bar.full i{background:var(--bad)}
+.chart{display:flex;align-items:flex-end;gap:12px;height:150px;padding-top:10px}
+.chart div{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11.5px;color:var(--soft)}
+.chart i{display:block;width:100%;max-width:38px;background:var(--ac);border-radius:8px 8px 3px 3px;opacity:.85}
+.chart div:last-child i{background:var(--ac2);opacity:1}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+.day{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;min-height:340px}
+.day h4{margin:0 0 8px;font:700 13px var(--head);display:flex;justify-content:space-between}.day h4 span{color:var(--soft);font-weight:500}
+.day.today{border-color:var(--ac);box-shadow:0 0 0 2px color-mix(in srgb,var(--ac) 18%,transparent)}
+.ev{border-left:3px solid var(--ac);background:color-mix(in srgb,var(--ac) 7%,#fff);border-radius:8px;padding:7px 8px;margin-bottom:6px;cursor:pointer;font-size:12.5px}
+.ev b{display:block;font-size:12.5px}.ev small{color:var(--soft);display:block;font-size:11.5px}
+.ev.c1{border-color:var(--ac2);background:color-mix(in srgb,var(--ac2) 10%,#fff)}.ev.c2{border-color:#4f7cac;background:#eff4fa}.ev.c3{border-color:#7a5aa8;background:#f4f0fa}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.ac h4{margin:0;font:700 17px var(--head)}.ac p{margin:4px 0 0;color:var(--soft);font-size:13px}
+.ac .meta{display:flex;justify-content:space-between;font-size:12.5px;color:var(--soft)}
+.f{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:600;margin-bottom:12px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.modal{position:fixed;inset:0;background:rgba(16,22,21,.45);display:none;align-items:flex-start;justify-content:center;padding:6vh 16px;z-index:80;overflow:auto}
+.modal.on{display:flex}.mbox{background:#fff;border-radius:18px;width:min(640px,100%);padding:24px;box-shadow:0 30px 80px -30px rgba(0,0,0,.5)}
+.mbox h2{font:700 22px var(--head);margin:0 0 4px}.mbox .sub{color:var(--soft);margin:0 0 16px}
+.mbox .end{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
+.kv{display:grid;grid-template-columns:160px 1fr;gap:6px 14px;font-size:13.5px;margin:10px 0}.kv span{color:var(--soft)}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(20px);background:#101615;color:#fff;padding:12px 18px;border-radius:12px;font-weight:600;opacity:0;transition:.3s;z-index:99;pointer-events:none}
+.toast.on{opacity:1;transform:translateX(-50%)}
+.wa-prev{background:#e7f6ec;border-radius:12px;padding:14px;white-space:pre-wrap;font-size:13.5px;border:1px solid #cde9d6}
+.perm td{text-align:center}.perm td:first-child{text-align:left}
+.perm input{width:17px;height:17px;accent-color:var(--ac)}
+.burger{display:none}
+.empty{color:var(--soft);padding:20px;text-align:center}
+@media(max-width:1100px){.g4{grid-template-columns:1fr 1fr}.g2,.g3{grid-template-columns:1fr}.week{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:820px){.app{grid-template-columns:1fr}.side{position:fixed;left:0;top:44px;width:270px;z-index:50;transform:translateX(-102%);transition:.3s;box-shadow:20px 0 40px -20px rgba(0,0,0,.3)}body.menu .side{transform:none}.burger{display:inline-flex}.week{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}.filters input{min-width:0}.kv{grid-template-columns:1fr}}
+@media print{.demo-bar,.side,.acts,.filters,.no-print{display:none!important}.app{display:block}main{padding:0}.tw{max-height:none;border:0}body{background:#fff}tbody tr{cursor:default}}
+</style>
+</head>
+<body>
+<div class="demo-bar"><button class="btn sm burger" id="burger" style="background:#1d2523;border-color:#334;color:#fff">☰ Menu</button><span><b>DEMO</b> · gestionale Central Court Club · i dati sono inventati e non si salvano</span><span class="sp"></span>
+<label>Associazione <select id="clubSel"><option value="forma">Forma Club · palestra e pilates</option><option value="acqua">Acquaviva Nuoto · piscina</option><option value="aurora">Aurora Sport · pallavolo e basket</option></select></label>
+<a id="siteLink" href="#" target="_blank" rel="noopener">Apri il sito ↗</a><a href="/club/">← Torna a Central Court Club</a></div>
+<div class="app">
+<aside class="side"><div class="club"><i id="cIni">F</i><span><b id="cNome">Forma Club</b><small id="cTipo"></small></span></div>
+<nav id="nav"></nav></aside>
+<main id="main"></main>
+</div>
+<div class="modal" id="modal"><div class="mbox" id="mbox"></div></div>
+<div class="toast" id="toast"></div>
+<script src="/club/demo/dati.js"></script>
+<script>
+(()=>{
+const {DATI,oggi,giorni}=window.CCC;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmtD=s=>{const d=new Date(s);return d.toLocaleDateString('it-IT',{day:'2-digit',month:'short',year:'numeric'})};
+const dd=s=>Math.round((new Date(s)-oggi)/864e5);
+const eur=n=>n.toLocaleString('it-IT',{style:'currency',currency:'EUR',maximumFractionDigits:0});
+const GG=['Dom','Lun','Mar','Mer','Gio','Ven','Sab'];
+const ICON={pan:'<path d="M3 12l9-8 9 8"/><path d="M5 10v10h14V10"/>',isc:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 010 7"/>',cal:'<rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/>',att:'<path d="M4 6h16M4 12h10M4 18h7"/><circle cx="18" cy="16" r="3.5"/>',pre:'<path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 01-2 2H6a2 2 0 01-2-2V5a2 2 0 012-2h9"/>',par:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 01-10 0z"/>',quo:'<rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3 10h18M7 15h4"/>',cer:'<path d="M12 3l7 3v5.5c0 4.5-3 8-7 9.5-4-1.5-7-5-7-9.5V6z"/><path d="M9 12l2 2 4-4"/>',avv:'<path d="M20.5 11.6a8.5 8.5 0 01-12.6 7.4L3.5 20.5l1.6-4.2A8.5 8.5 0 1120.5 11.6z"/>',sit:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/>',ute:'<rect x="4" y="10.5" width="16" height="10" rx="2.5"/><path d="M8 10.5V7a4 4 0 018 0v3.5"/>',imp:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/>'};
+let C,S;
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2400)}
+function modal(h){$('#mbox').innerHTML=h;$('#modal').classList.add('on')}
+function close(){$('#modal').classList.remove('on');if(S&&S.dirty){S.dirty=0;go(location.hash.slice(1)||'panoramica')}}
+$('#modal').addEventListener('click',e=>{if(e.target.id==='modal'||e.target.dataset.close!==undefined)close()});
+function load(id){
+  C=JSON.parse(JSON.stringify(DATI[id]));
+  S={prenot:[],avvisiInviati:0};
+  document.documentElement.style.setProperty('--ac',C.colori.p);document.documentElement.style.setProperty('--ac2',C.colori.s);
+  $('#cIni').textContent=C.nome[0];$('#cNome').textContent=C.nome;$('#cTipo').textContent=C.tipo;
+  $('#siteLink').href='/club/demo/sito/?club='+id;$('#clubSel').value=id;
+  // prenotazioni dal sito
+  const ppl=C.iscritti;
+  for(let i=0;i<9;i++){const a=C.attivita[i%C.attivita.length],p=ppl[(i*17)%ppl.length];S.prenot.push({id:i,chi:p.nome+' '+p.cognome,att:a.nome,quando:giorni(i%3),ora:a.ora,stato:i%4===3?'in attesa':'confermata',via:i%2?'sito':'telefono'})}
+  nav();go(location.hash.slice(1)||'panoramica');
+}
+const SEZ=()=>[['g','Segreteria'],['panoramica','Panoramica','pan'],['iscritti',C.etichette.iscritti,'isc'],['calendario','Calendario','cal'],['attivita',C.etichette.attivita,'att'],['prenotazioni','Prenotazioni','pre'],[C.partite?'partite':'eventi',C.partite?'Partite e convocazioni':'Eventi','par'],['g','Amministrazione'],['quote','Quote e incassi','quo'],['certificati','Certificati','cer'],['avvisi','Avvisi WhatsApp','avv'],['g','Configurazione'],['sito','Sito','sit'],['utenti','Utenti e permessi','ute'],['impostazioni','Impostazioni e backup','imp']];
+function nav(){const cer=C.iscritti.filter(p=>dd(p.certificato)<=30).length;
+  $('#nav').innerHTML=SEZ().map(s=>s[0]==='g'?`<div class="grp">${s[1]}</div>`:`<a href="#${s[0]}" data-s="${s[0]}"><svg viewBox="0 0 24 24">${ICON[s[2]]}</svg>${s[1]}${s[0]==='certificati'?`<span class="cnt">${cer}</span>`:''}</a>`).join('')}
+function go(s){if(!R[s])s='panoramica';document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.s===s));$('#main').innerHTML=R[s]();(B[s]||(()=>{}))();document.body.classList.remove('menu');scrollTo(0,0)}
+addEventListener('hashchange',()=>go(location.hash.slice(1)));
+$('#clubSel').onchange=e=>{location.hash='panoramica';load(e.target.value)};
+$('#burger').onclick=()=>document.body.classList.toggle('menu');
+const head=(t,p,a='')=>`<div class="top"><div><h1>${t}</h1><p>${p}</p></div><div class="acts">${a}</div></div>`;
+const oggiAtt=()=>C.attivita.filter(a=>a.giorni.includes(oggi.getDay())).sort((a,b)=>a.ora.localeCompare(b.ora));
+const iscrittiDi=a=>C.iscritti.filter(p=>p.attivita.includes(a.id));
+const stQuota=q=>q==='pagata'?'<span class="pill">pagata</span>':q==='scaduta'?'<span class="pill b">scaduta</span>':'<span class="pill w">da pagare</span>';
+const stCert=s=>{const d=dd(s);return d<0?'<span class="pill b">scaduto</span>':d<=30?`<span class="pill w">tra ${d} gg</span>`:'<span class="pill">valido</span>'};
+const ab=n=>C.abbonamenti.find(a=>a.nome===n)||{prezzo:0};
+const R={},B={};
+R.panoramica=()=>{const att=C.iscritti.filter(p=>p.quota!=='scaduta').length,cer=C.iscritti.filter(p=>dd(p.certificato)<=30),daInc=C.iscritti.filter(p=>p.quota!=='pagata').reduce((s,p)=>s+ab(p.abbonamento).prezzo,0);
+ const ag=oggiAtt();const mesi=['Lug','Ago','Set','Ott','Nov','Dic'],val=[62,48,96,88,91,100];
+ return head('Buongiorno, segreteria',`${GG[oggi.getDay()]} ${oggi.toLocaleDateString('it-IT',{day:'numeric',month:'long'})} · ${C.nome}`,`<button class="btn" onclick="location.hash='iscritti'">+ Nuovo ${C.etichette.iscritti==='Atleti'?'atleta':'iscritto'}</button><button class="btn p" onclick="location.hash='avvisi'">Invia un avviso</button>`)+
+ `<div class="grid g4"><div class="card kpi"><span>${C.etichette.iscritti} attivi</span><b>${att}</b><small class="up">▲ 12 questo mese</small></div><div class="card kpi"><span>${C.partite?'Allenamenti':'Lezioni'} oggi</span><b>${ag.length}</b><small>${ag.reduce((s,a)=>s+a.occupati,0)} presenze previste</small></div><div class="card kpi"><span>Certificati in scadenza</span><b>${cer.length}</b><small class="dn">${cer.filter(p=>dd(p.certificato)<0).length} già scaduti</small></div><div class="card kpi"><span>Quote da incassare</span><b>${eur(daInc)}</b><small>${C.iscritti.filter(p=>p.quota!=='pagata').length} posizioni aperte</small></div></div>
+ <div class="grid g2" style="margin-top:16px"><div class="card"><h3>Oggi in agenda <a class="btn sm" href="#calendario">Calendario</a></h3>${ag.length?ag.map(a=>{const n=a.occupati;return `<div class="row"><span class="t">${a.ora}</span><span class="x"><b>${esc(a.nome)}</b><small>${esc(a.spazio)} · ${esc(a.istr)}</small></span><span class="pill ${n>=a.posti?'b':'a'}">${n}/${a.posti} ${C.etichette.unita}</span></div>`}).join(''):'<p class="empty">Oggi è giorno di riposo: nessuna attività in calendario.</p>'}</div>
+ <div class="card"><h3>Incassi ultimi 6 mesi</h3><div class="chart">${mesi.map((m,i)=>`<div><i style="height:${val[i]*1.2}px"></i>${m}</div>`).join('')}</div><p style="color:var(--soft);font-size:12.5px;margin:10px 0 0">Dicembre: ${eur(Math.round(C.iscritti.length*38))} incassati · ricevute emesse automaticamente</p></div></div>
+ <div class="grid g3" style="margin-top:16px"><div class="card"><h3>Certificati da rinnovare <a class="btn sm" href="#certificati">Tutti</a></h3>${cer.slice(0,5).map(p=>`<div class="row"><span class="x"><b>${esc(p.nome+' '+p.cognome)}</b><small>scade il ${fmtD(p.certificato)}</small></span>${stCert(p.certificato)}</div>`).join('')}</div>
+ <div class="card"><h3>Prenotazioni dal sito <a class="btn sm" href="#prenotazioni">Tutte</a></h3>${S.prenot.slice(0,5).map(b=>`<div class="row"><span class="x"><b>${esc(b.chi)}</b><small>${esc(b.att)} · ${b.ora}</small></span><span class="pill ${b.stato==='in attesa'?'w':''}">${b.stato}</span></div>`).join('')}</div>
+ <div class="card"><h3>${C.partite?'Prossime partite':'Ultime notizie sul sito'}</h3>${C.partite?C.partite.filter(p=>!p.risultato).slice(0,4).map(p=>`<div class="row"><span class="x"><b>${esc(p.squadra)}</b><small>${fmtD(p.quando)} ${p.ora} · ${p.casa?'in casa':'trasferta'} vs ${esc(p.avversario)}</small></span></div>`).join(''):C.notizie.map(n=>`<div class="row"><span class="x"><b>${esc(n.titolo)}</b><small>${fmtD(n.data)}</small></span><span class="pill">online</span></div>`).join('')}</div></div>`};
+R.iscritti=()=>head(C.etichette.iscritti,`${C.iscritti.length} schede · tesseramenti, ${C.iscritti.some(p=>p.genitore)?'genitori, ':''}abbonamenti e presenze`,`<button class="btn" id="imp">Importa da Excel</button><button class="btn" id="csv">Esporta CSV</button><button class="btn" onclick="print()">Stampa elenco</button><button class="btn p" id="nuovo">+ Nuovo</button>`)+
+ `<div class="filters"><input id="q" placeholder="Cerca per nome, cognome, telefono o tessera"><select id="fa"><option value="">Tutte le ${C.etichette.attivita.toLowerCase()}</option>${C.attivita.map(a=>`<option value="${a.id}">${esc(a.nome)}</option>`).join('')}</select><select id="fq"><option value="">Tutte le quote</option><option>pagata</option><option>da pagare</option><option>scaduta</option></select></div><div class="tw"><table><thead><tr><th>Nome</th><th>Età</th><th>${C.etichette.attivita}</th><th>Abbonamento</th><th>Scadenza</th><th>Quota</th><th>Certificato</th></tr></thead><tbody id="tb"></tbody></table></div><p style="color:var(--soft);font-size:12.5px" id="nrow"></p>`;
+B.iscritti=()=>{const draw=()=>{const q=$('#q').value.toLowerCase(),fa=$('#fa').value,fq=$('#fq').value;
+  const L=C.iscritti.filter(p=>(!q||(p.nome+' '+p.cognome+' '+p.tel+' '+p.tessera).toLowerCase().includes(q))&&(!fa||p.attivita.includes(fa))&&(!fq||p.quota===fq));
+  $('#tb').innerHTML=L.slice(0,300).map(p=>`<tr data-id="${p.id}"><td><span class="av">${p.nome[0]}${p.cognome[0]}</span><b>${esc(p.nome+' '+p.cognome)}</b></td><td>${p.eta}</td><td>${p.attivita.map(i=>esc(C.attivita.find(a=>a.id===i).nome)).join(', ')}</td><td>${esc(p.abbonamento)}</td><td>${fmtD(p.scadenza)}</td><td>${stQuota(p.quota)}</td><td>${stCert(p.certificato)}</td></tr>`).join('')||'<tr><td colspan="7" class="empty">Nessun risultato</td></tr>';
+  $('#nrow').textContent=L.length+' risultati'};
+ ['q','fa','fq'].forEach(i=>$('#'+i).addEventListener('input',draw));draw();
+ $('#tb').onclick=e=>{const tr=e.target.closest('tr[data-id]');if(tr)scheda(+tr.dataset.id)};
+ $('#csv').onclick=()=>{const rows=[['Nome','Cognome','Età','Telefono','Tessera','Abbonamento','Scadenza','Quota','Certificato']].concat(C.iscritti.map(p=>[p.nome,p.cognome,p.eta,p.tel,p.tessera,p.abbonamento,p.scadenza,p.quota,p.certificato]));
+  const b=new Blob(['﻿'+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(';')).join('\n')],{type:'text/csv'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='iscritti-'+C.id+'.csv';a.click();toast('File CSV scaricato')};
+ $('#imp').onclick=()=>modal(`<h2>Importa da Excel</h2><p class="sub">Carica il tuo file .xlsx o .csv: le colonne vengono riconosciute da sole e puoi controllare tutto prima di confermare.</p><div class="card" style="text-align:center;border-style:dashed;padding:34px">Trascina qui il file oppure <b>sceglilo dal computer</b><br><small style="color:var(--soft)">Nella demo l'importazione è disattivata</small></div><div class="end"><button class="btn" data-close>Chiudi</button></div>`);
+ $('#nuovo').onclick=()=>{modal(`<h2>Nuovo ${C.etichette.iscritti==='Atleti'?'atleta':'iscritto'}</h2><p class="sub">I campi con l'asterisco sono obbligatori.</p><div class="two"><label class="f">Nome *<input id="nn"></label><label class="f">Cognome *<input id="nc"></label><label class="f">Età<input id="ne" type="number" value="30"></label><label class="f">Telefono<input id="nt" placeholder="3xx xxx xxxx"></label><label class="f">${C.etichette.attivita.slice(0,-1)}a<select id="na">${C.attivita.map(a=>`<option value="${a.id}">${esc(a.nome)}</option>`).join('')}</select></label><label class="f">Abbonamento<select id="nb">${C.abbonamenti.map(a=>`<option>${esc(a.nome)}</option>`).join('')}</select></label><label class="f">Scadenza certificato<input id="nk" type="date" value="${giorni(300)}"></label></div><div class="end"><button class="btn" data-close>Annulla</button><button class="btn p" id="salva">Salva</button></div>`);
+  $('#salva').onclick=()=>{if(!$('#nn').value.trim()||!$('#nc').value.trim()){toast('Inserisci nome e cognome');return}
+   S.dirty=0;C.iscritti.unshift({id:Date.now(),nome:$('#nn').value.trim(),cognome:$('#nc').value.trim(),eta:+$('#ne').value||0,tel:$('#nt').value||'—',tessera:'T'+(25000+C.iscritti.length),abbonamento:$('#nb').value,scadenza:giorni(30),certificato:$('#nk').value,quota:'da pagare',attivita:[$('#na').value],genitore:'',presenze:0,iscritto:giorni(0)});
+   close();go('iscritti');toast('Scheda creata e tessera numerata')}}};
+function scheda(id){const p=C.iscritti.find(x=>x.id===id);const at=p.attivita.map(i=>C.attivita.find(a=>a.id===i));
+ modal(`<h2>${esc(p.nome+' '+p.cognome)}</h2><p class="sub">Tessera ${p.tessera} · iscritto dal ${fmtD(p.iscritto)}</p>
+ <div class="kv"><span>Età</span><b>${p.eta} anni</b>${p.genitore?`<span>Genitore</span><b>${esc(p.genitore)}</b>`:''}<span>Telefono</span><b>${esc(p.tel)}</b><span>${C.etichette.attivita}</span><b>${at.map(a=>esc(a.nome)).join(', ')}</b><span>Abbonamento</span><b>${esc(p.abbonamento)} · ${eur(ab(p.abbonamento).prezzo)}</b><span>Scadenza</span><b>${fmtD(p.scadenza)}</b><span>Quota</span><b>${stQuota(p.quota)}</b><span>Certificato medico</span><b>${fmtD(p.certificato)} ${stCert(p.certificato)}</b><span>Presenze stagione</span><b>${p.presenze}</b></div>
+ <div class="end"><button class="btn" onclick="print()">Stampa scheda</button><button class="btn wa" id="wa1">Scrivi su WhatsApp</button>${p.quota!=='pagata'?'<button class="btn p" id="pag">Registra pagamento</button>':''}</div>`);
+ $('#wa1').onclick=()=>waPrev([p],`Ciao ${p.nome}, ti scriviamo da ${C.nome}. `);
+ if($('#pag'))$('#pag').onclick=()=>{p.quota='pagata';p.scadenza=giorni(30);S.dirty=1;ricevuta(p)}}
+function ricevuta(p){const n=ab(p.abbonamento).prezzo;modal(`<h2>Ricevuta n. ${String(p.id).slice(-4)}/${oggi.getFullYear()}</h2><p class="sub">${esc(C.nome)} · ${esc(C.indirizzo)}</p><div class="kv"><span>Ricevuto da</span><b>${esc(p.nome+' '+p.cognome)}${p.genitore?' (per conto: '+esc(p.genitore)+')':''}</b><span>Causale</span><b>${esc(p.abbonamento)}</b><span>Importo</span><b>${eur(n)}</b><span>Data</span><b>${fmtD(giorni(0))}</b></div><p style="color:var(--soft);font-size:12.5px">La ricevuta si stampa, si scarica in PDF o si invia su WhatsApp.</p><div class="end"><button class="btn" onclick="print()">Stampa</button><button class="btn wa" id="wr">Invia su WhatsApp</button><button class="btn p" data-close>Fatto</button></div>`);
+ $('#wr').onclick=()=>waPrev([p],`Ciao ${p.nome}, ecco la ricevuta del pagamento di ${eur(n)} per «${p.abbonamento}». Grazie! ${C.nome}`)}
+R.calendario=()=>{const lun=new Date(oggi);lun.setDate(oggi.getDate()-((oggi.getDay()+6)%7));
+ const cats=[...new Set(C.attivita.map(a=>a.cat))];
+ return head('Calendario',`Settimana dal ${lun.toLocaleDateString('it-IT',{day:'numeric',month:'long'})} · ${C.spazi.length} ${C.etichette.spazi.toLowerCase()}`,`<button class="btn" onclick="print()">Stampa settimana</button><button class="btn p" id="nuovoEv">+ Nuova attività</button>`)+
+ `<div class="week">${[1,2,3,4,5,6,0].map((g,i)=>{const d=new Date(lun);d.setDate(lun.getDate()+i);const L=C.attivita.filter(a=>a.giorni.includes(g)).sort((a,b)=>a.ora.localeCompare(b.ora));
+ return `<div class="day ${d.getTime()===oggi.getTime()?'today':''}"><h4>${GG[g]} <span>${d.getDate()}</span></h4>${L.map(a=>`<div class="ev c${cats.indexOf(a.cat)%4}" data-a="${a.id}"><b>${a.ora} ${esc(a.nome)}</b><small>${esc(a.spazio)}</small></div>`).join('')||'<small style="color:var(--soft)">Chiuso</small>'}</div>`}).join('')}</div>`};
+B.calendario=()=>{document.querySelectorAll('.ev').forEach(e=>e.onclick=()=>presenze(e.dataset.a));$('#nuovoEv').onclick=()=>toast('Nella versione completa crei corsi, turni e prenotazioni di spazi')};
+function presenze(id){const a=C.attivita.find(x=>x.id===id),L=iscrittiDi(a).slice(0,a.occupati);
+ modal(`<h2>${esc(a.nome)}</h2><p class="sub">${a.ora} · ${a.durata} min · ${esc(a.spazio)} · ${esc(a.istr)}</p><div class="tw" style="max-height:46vh"><table><thead><tr><th>Presente</th><th>Nome</th><th>Certificato</th></tr></thead><tbody>${L.map((p,i)=>`<tr><td><input type="checkbox" ${i%5?'checked':''} style="width:18px;height:18px;accent-color:var(--ac)"></td><td>${esc(p.nome+' '+p.cognome)}</td><td>${stCert(p.certificato)}</td></tr>`).join('')}</tbody></table></div><div class="end"><button class="btn" onclick="print()">Stampa registro</button><button class="btn wa" id="wp">Avvisa il gruppo</button><button class="btn p" id="sp">Salva presenze</button></div>`);
+ $('#sp').onclick=()=>{close();toast('Presenze salvate')};$('#wp').onclick=()=>waPrev(L,`Ciao! Promemoria da ${C.nome}: ${a.nome} oggi alle ${a.ora} in ${a.spazio}.`)}
+R.attivita=()=>head(C.etichette.attivita,`${C.attivita.length} ${C.etichette.attivita.toLowerCase()} attive · posti limitati e liste d'attesa`,`<button class="btn" onclick="print()">Stampa</button>`)+
+ `<div class="cards">${C.attivita.map(a=>{const att=a.attesa,k=a.occupati;return `<div class="card ac" data-a="${a.id}" style="cursor:pointer"><span class="pill a">${esc(a.cat)}</span><h4 style="margin-top:8px">${esc(a.nome)}</h4><p>${a.giorni.map(g=>GG[g]).join(' · ')} · ${a.ora} · ${a.durata} min</p><p>${esc(a.istr)} · ${esc(a.spazio)}</p><div class="bar ${k>=a.posti?'full':''}"><i style="width:${Math.round(k/a.posti*100)}%"></i></div><div class="meta"><span>${k}/${a.posti} ${C.etichette.unita}</span><span>${att?att+' in lista d\'attesa':'posti disponibili'}</span></div></div>`}).join('')}</div>`;
+B.attivita=()=>document.querySelectorAll('.ac').forEach(e=>e.onclick=()=>presenze(e.dataset.a));
+R.prenotazioni=()=>head('Prenotazioni',`Arrivano dal sito e dal telefono · ${S.prenot.filter(b=>b.stato==='in attesa').length} da confermare`,`<button class="btn" onclick="print()">Stampa</button>`)+
+ `<div class="tw"><table><thead><tr><th>Chi</th><th>Attività</th><th>Quando</th><th>Canale</th><th>Stato</th><th></th></tr></thead><tbody>${S.prenot.map(b=>`<tr><td><b>${esc(b.chi)}</b></td><td>${esc(b.att)}</td><td>${fmtD(b.quando)} · ${b.ora}</td><td>${b.via}</td><td><span class="pill ${b.stato==='in attesa'?'w':''}">${b.stato}</span></td><td>${b.stato==='in attesa'?`<button class="btn sm p" data-ok="${b.id}">Conferma</button>`:''}</td></tr>`).join('')}</tbody></table></div>`;
+B.prenotazioni=()=>document.querySelectorAll('[data-ok]').forEach(b=>b.onclick=e=>{e.stopPropagation();S.prenot[+b.dataset.ok].stato='confermata';go('prenotazioni');toast('Prenotazione confermata: avviso pronto su WhatsApp')});
+R.partite=()=>head('Partite e convocazioni','Calendario della stagione · risultati pubblicati sul sito',`<button class="btn" onclick="print()">Stampa calendario</button>`)+
+ `<div class="grid g2"><div class="card"><h3>Prossime partite</h3>${C.partite.filter(p=>!p.risultato).map((p,i)=>`<div class="row"><span class="x"><b>${esc(p.squadra)} – ${esc(p.avversario)}</b><small>${fmtD(p.quando)} ore ${p.ora} · ${p.casa?'in casa':'trasferta'} · ${esc(p.campo)}</small></span><button class="btn sm wa" data-conv="${esc(p.squadra)}|${p.quando}|${p.ora}|${esc(p.campo)}">Convoca</button></div>`).join('')}</div>
+ <div class="card"><h3>Ultimi risultati</h3>${C.partite.filter(p=>p.risultato).map(p=>`<div class="row"><span class="x"><b>${esc(p.squadra)}</b><small>vs ${esc(p.avversario)} · ${fmtD(p.quando)}</small></span><span class="pill n" style="font-size:13px">${p.risultato}</span><span class="pill">sul sito</span></div>`).join('')}</div></div>`;
+B.partite=()=>document.querySelectorAll('[data-conv]').forEach(b=>b.onclick=()=>{const [sq,q,o,c]=b.dataset.conv.split('|');const a=C.attivita.find(x=>x.nome===sq);const L=a?iscrittiDi(a).slice(0,a.posti):[];waPrev(L,`CONVOCAZIONE ${sq}: ${fmtD(q)} ore ${o}, ${c}. Ritrovo 45 minuti prima con divisa completa. Conferma la presenza rispondendo a questo messaggio.`)});
+R.eventi=()=>head('Eventi','Workshop, saggi, open day e gare',`<button class="btn p" id="ne">+ Nuovo evento</button>`)+
+ `<div class="cards">${[['Open day',giorni(9),'Prova gratuita per i nuovi iscritti, prenotazione dal sito'],['Workshop del weekend',giorni(16),'Iscrizioni aperte anche ai non soci'],['Festa di fine stagione',giorni(40),'Premiazioni e saluti']].map(e=>`<div class="card ac"><span class="pill a">Evento</span><h4 style="margin-top:8px">${e[0]}</h4><p>${fmtD(e[1])}</p><p>${e[2]}</p><div class="meta" style="margin-top:10px"><span>Pubblicato sul sito</span><span class="pill">online</span></div></div>`).join('')}</div>`;
+B.eventi=()=>$('#ne').onclick=()=>toast('Gli eventi creati qui compaiono subito sul sito');
+R.quote=()=>{const ap=C.iscritti.filter(p=>p.quota!=='pagata');return head('Quote e incassi',`${ap.length} posizioni aperte · ${eur(ap.reduce((s,p)=>s+ab(p.abbonamento).prezzo,0))} da incassare`,`<button class="btn" onclick="print()">Stampa</button><button class="btn wa" id="sollAll">Sollecita tutti</button>`)+
+ `<div class="grid g3" style="margin-bottom:16px">${C.abbonamenti.slice(0,3).map(a=>`<div class="card kpi"><span>${esc(a.nome)}</span><b>${eur(a.prezzo)}</b><small>${C.iscritti.filter(p=>p.abbonamento===a.nome).length} ${C.etichette.iscritti.toLowerCase()} · ${a.durata}</small></div>`).join('')}</div>
+ <div class="tw"><table><thead><tr><th>Nome</th><th>Abbonamento</th><th>Importo</th><th>Scadenza</th><th>Stato</th><th></th></tr></thead><tbody>${ap.map(p=>`<tr data-id="${p.id}"><td><b>${esc(p.nome+' '+p.cognome)}</b></td><td>${esc(p.abbonamento)}</td><td>${eur(ab(p.abbonamento).prezzo)}</td><td>${fmtD(p.scadenza)}</td><td>${stQuota(p.quota)}</td><td><button class="btn sm p" data-pg="${p.id}">Incassa</button></td></tr>`).join('')}</tbody></table></div>`};
+B.quote=()=>{document.querySelectorAll('[data-pg]').forEach(b=>b.onclick=e=>{e.stopPropagation();const p=C.iscritti.find(x=>x.id==b.dataset.pg);p.quota='pagata';S.dirty=1;ricevuta(p)});
+ $('#sollAll').onclick=()=>waPrev(C.iscritti.filter(p=>p.quota!=='pagata'),`Ciao! Ti ricordiamo che la quota del tuo abbonamento risulta da saldare. Puoi pagare in segreteria o con bonifico. Grazie, ${C.nome}`);
+ document.querySelectorAll('tbody tr[data-id]').forEach(tr=>tr.onclick=()=>scheda(+tr.dataset.id))};
+R.certificati=()=>{const L=C.iscritti.filter(p=>dd(p.certificato)<=30).sort((a,b)=>a.certificato.localeCompare(b.certificato));return head('Certificati medici',`${L.length} da rinnovare entro 30 giorni · ${L.filter(p=>dd(p.certificato)<0).length} già scaduti`,`<button class="btn" onclick="print()">Stampa elenco</button><button class="btn wa" id="cAll">Avvisa tutti</button>`)+
+ `<div class="tw"><table><thead><tr><th>Nome</th><th>Età</th><th>${C.etichette.attivita}</th><th>Scadenza</th><th>Stato</th><th></th></tr></thead><tbody>${L.map(p=>`<tr data-id="${p.id}"><td><b>${esc(p.nome+' '+p.cognome)}</b>${p.genitore?`<br><small style="color:var(--soft)">genitore: ${esc(p.genitore)}</small>`:''}</td><td>${p.eta}</td><td>${p.attivita.map(i=>esc(C.attivita.find(a=>a.id===i).nome)).join(', ')}</td><td>${fmtD(p.certificato)}</td><td>${stCert(p.certificato)}</td><td><button class="btn sm wa" data-w="${p.id}">Promemoria</button></td></tr>`).join('')}</tbody></table></div>`};
+B.certificati=()=>{const L=C.iscritti.filter(p=>dd(p.certificato)<=30);const t=p=>`Ciao ${p.nome}, il tuo certificato medico ${dd(p.certificato)<0?'è scaduto':'scade il '+fmtD(p.certificato)}. Per continuare ad allenarti portaci il nuovo certificato in segreteria. Grazie, ${C.nome}`;
+ document.querySelectorAll('[data-w]').forEach(b=>b.onclick=e=>{e.stopPropagation();const p=C.iscritti.find(x=>x.id==b.dataset.w);waPrev([p],t(p))});
+ document.querySelectorAll('tbody tr[data-id]').forEach(tr=>tr.onclick=()=>scheda(+tr.dataset.id));
+ $('#cAll').onclick=()=>waPrev(L,'Ciao! Il tuo certificato medico è in scadenza o scaduto: portaci il nuovo certificato in segreteria. Grazie, '+C.nome)};
+function waPrev(L,txt){modal(`<h2>Avviso su WhatsApp</h2><p class="sub">${L.length} destinatar${L.length===1?'io':'i'} · si apre WhatsApp della segreteria con il messaggio già scritto, per ognuno.</p><div class="wa-prev">${esc(txt)}</div><p style="font-size:13px;color:var(--soft);margin:14px 0 6px">Destinatari</p><div style="max-height:150px;overflow:auto;font-size:13px">${L.slice(0,40).map(p=>`${esc(p.nome+' '+p.cognome)} · ${esc(p.genitore?'genitore '+p.genitore:p.tel)}`).join('<br>')}${L.length>40?'<br>…':''}</div><div class="end"><button class="btn" data-close>Annulla</button><button class="btn wa" id="invia">Invia su WhatsApp</button></div>`);
+ $('#invia').onclick=()=>{S.avvisiInviati+=L.length;close();toast('Nella versione reale si apre WhatsApp: '+L.length+' messaggi pronti')}}
+R.avvisi=()=>head('Avvisi WhatsApp','Convocazioni, promemoria e comunicazioni dal telefono della segreteria, senza gruppi da gestire','')+
+ `<div class="grid g2"><div class="card"><h3>Nuovo avviso</h3><label class="f">Destinatari<select id="dst"><option value="tutti">Tutti gli ${C.etichette.iscritti.toLowerCase()} (${C.iscritti.length})</option>${C.attivita.map(a=>`<option value="a:${a.id}">${esc(a.nome)} (${Math.min(a.posti,iscrittiDi(a).length)})</option>`).join('')}<option value="q">Quote da pagare</option><option value="c">Certificati in scadenza</option></select></label>
+ <label class="f">Modello<select id="mod"><option value="Cambio orario: ">Cambio orario</option><option value="Promemoria: ">Promemoria</option><option value="Chiusura straordinaria: ">Chiusura</option><option value="">Messaggio libero</option></select></label>
+ <label class="f">Messaggio<textarea id="txt" rows="5">Ciao! Ti scriviamo da ${C.nome}: </textarea></label><button class="btn wa" id="go">Prepara l'invio</button></div>
+ <div class="card"><h3>Come funziona</h3><p style="color:var(--soft);margin:0">Scegli i destinatari e scrivi il testo: il gestionale apre WhatsApp della segreteria con il messaggio già pronto per ogni persona, anche per i genitori dei minori. Nessun costo per messaggio e nessun gruppo in cui tutti vedono i numeri di tutti.</p><div class="kv" style="margin-top:14px"><span>Avvisi preparati oggi</span><b id="ninv">${S.avvisiInviati}</b><span>Numeri validi</span><b>${C.iscritti.length}</b></div></div></div>`;
+B.avvisi=()=>{$('#mod').onchange=e=>{$('#txt').value=`Ciao! Ti scriviamo da ${C.nome}. ${e.target.value}`};
+ $('#go').onclick=()=>{const v=$('#dst').value;let L=C.iscritti;if(v.startsWith('a:')){const a=C.attivita.find(x=>x.id===v.slice(2));L=iscrittiDi(a)}else if(v==='q')L=C.iscritti.filter(p=>p.quota!=='pagata');else if(v==='c')L=C.iscritti.filter(p=>dd(p.certificato)<=30);waPrev(L,$('#txt').value)}};
+R.sito=()=>head('Sito','Quello che pubblichi qui compare subito sul sito dell\'associazione',`<a class="btn" href="/club/demo/sito/?club=${C.id}" target="_blank" rel="noopener">Apri il sito ↗</a><button class="btn p" id="nn">+ Nuova notizia</button>`)+
+ `<div class="grid g2"><div class="card"><h3>Notizie e articoli</h3><div id="news">${C.notizie.map((n,i)=>`<div class="row"><span class="x"><b>${esc(n.titolo)}</b><small>${fmtD(n.data)}</small></span><label style="display:flex;align-items:center;gap:6px;font-size:12.5px"><input type="checkbox" checked style="accent-color:var(--ac)"> online</label></div>`).join('')}</div></div>
+ <div class="card"><h3>Pagine pubblicate</h3>${['Home','Chi siamo',C.etichette.attivita+' e orari','Prenota',C.partite?'Calendario e risultati':'Eventi','Contatti'].map(p=>`<div class="row"><span class="x"><b>${p}</b></span><span class="pill">online</span></div>`).join('')}<p style="color:var(--soft);font-size:12.5px;margin:12px 0 0">Orari, ${C.etichette.attivita.toLowerCase()}${C.partite?', partite e risultati':''} si aggiornano da soli dai dati del gestionale.</p></div></div>`;
+B.sito=()=>$('#nn').onclick=()=>{modal(`<h2>Nuova notizia</h2><label class="f">Titolo<input id="tt" value="Nuovi orari da lunedì"></label><label class="f">Testo<textarea id="tx" rows="5">Da lunedì cambiano alcuni orari: trovate tutto nel calendario.</textarea></label><label class="f">Foto<input type="file" disabled></label><div class="end"><button class="btn" data-close>Annulla</button><button class="btn p" id="pub">Pubblica sul sito</button></div>`);$('#pub').onclick=()=>{C.notizie.unshift({titolo:$('#tt').value,data:giorni(0),testo:$('#tx').value});close();go('sito');toast('Notizia pubblicata sul sito')}};
+R.utenti=()=>{const ruoli=[['Segreteria','Anna (amministratrice)'],[C.partite?'Allenatori':'Istruttori',[...new Set(C.attivita.map(a=>a.istr))].filter(x=>x!=='—').slice(0,3).join(', ')],['Responsabile '+C.attivita[0].cat.toLowerCase(),'1 utente'],['Commercialista','solo lettura']];
+ const sez=['Iscritti','Calendario','Quote','Certificati','Avvisi','Sito'];const perm=[[1,1,1,1,1,1],[1,1,0,1,1,0],[1,1,1,1,1,1],[0,0,1,0,0,0]];
+ return head('Utenti e permessi','Utenti illimitati · ognuno vede solo le sezioni che decidi tu','<button class="btn p" id="nu">+ Nuovo utente</button>')+`<div class="tw perm"><table><thead><tr><th>Ruolo</th>${sez.map(s=>`<th style="text-align:center">${s}</th>`).join('')}</tr></thead><tbody>${ruoli.map((r,i)=>`<tr><td><b>${r[0]}</b><br><small style="color:var(--soft)">${esc(r[1])}</small></td>${perm[i].map(v=>`<td><input type="checkbox" ${v?'checked':''}></td>`).join('')}</tr>`).join('')}</tbody></table></div><p style="color:var(--soft);font-size:12.5px">Ogni accesso è registrato. L'assistenza entra solo se lo consenti tu.</p>`};
+B.utenti=()=>$('#nu').onclick=()=>toast('Invita istruttori e collaboratori con un link');
+R.impostazioni=()=>head('Impostazioni e backup','Dati dell\'associazione, colori e copie dei dati','')+
+ `<div class="grid g2"><div class="card"><h3>Dati dell'associazione</h3><div class="two"><label class="f">Denominazione<input value="${esc(C.nome)}"></label><label class="f">Tipo<input value="${esc(C.tipo)}"></label><label class="f">Indirizzo<input value="${esc(C.indirizzo)}"></label><label class="f">Telefono<input value="${esc(C.tel)}"></label></div>
+ <div class="two"><label class="f">Colore principale<input type="color" id="c1" value="${C.colori.p}"></label><label class="f">Colore secondario<input type="color" id="c2" value="${C.colori.s}"></label></div><p style="color:var(--soft);font-size:12.5px;margin:0">Prova a cambiare i colori: gestionale e sito si adeguano.</p></div>
+ <div class="card"><h3>Backup dei dati</h3><p style="color:var(--soft);margin:0 0 14px">Scarica in ogni momento una copia completa: i dati sono dell'associazione e restano sul suo hosting.</p><button class="btn p" id="bk">Scarica il backup</button><div class="kv" style="margin-top:16px"><span>Ultimo backup automatico</span><b>oggi, 03:00</b><span>Accesso assistenza</span><b>disattivato</b></div></div></div>`;
+B.impostazioni=()=>{$('#c1').oninput=e=>document.documentElement.style.setProperty('--ac',e.target.value);$('#c2').oninput=e=>document.documentElement.style.setProperty('--ac2',e.target.value);
+ $('#bk').onclick=()=>{const b=new Blob([JSON.stringify(C,null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='backup-'+C.id+'.json';a.click();toast('Backup scaricato')}};
+const q=new URLSearchParams(location.search).get('club');load(DATI[q]?q:'forma');
+})();
+</script>
+</body>
+</html>
