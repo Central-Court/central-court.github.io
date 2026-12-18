@@ -344,6 +344,8 @@ details.grp .grpb{background:#fff;border-radius:0 0 16px 16px;padding:4px 16px}
 .chip{border:0;box-shadow:inset 0 0 0 1px var(--g2);border-radius:12px}
 @media (max-width:1100px){.kpis.uguali{grid-template-columns:1fr 1fr}.due{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:860px){.card.box{height:auto;max-height:420px}.kpis.uguali .kpi{min-height:120px}.listino .lrow{flex-wrap:wrap}.listino .li{flex:1 1 100%}.listino .lp{text-align:left;min-width:0;flex:1}.voce .vd{min-width:0}}
+.navtop{display:flex;gap:8px;flex-wrap:wrap;margin:-4px 0 14px}.navtop .nb{display:inline-flex;align-items:center;gap:6px;border:0;background:#fff;box-shadow:0 1px 2px rgba(42,37,38,.05),inset 0 0 0 1px var(--g2);border-radius:99px;padding:8px 16px;font:600 13px Manrope;color:var(--bd);cursor:pointer;min-height:38px}.navtop .nb:hover{background:var(--bd-soft)}.navtop .nb.sec{color:var(--mut)}
+.mback{display:inline-flex;align-items:center;border:0;background:var(--g1);border-radius:99px;padding:7px 14px;font:600 12.5px Manrope;color:var(--bd);cursor:pointer;margin:-6px 0 12px}
 </style>
 </head>
 <body>
@@ -375,7 +377,7 @@ details.grp .grpb{background:#fff;border-radius:0 0 16px 16px;padding:4px 16px}
   <main id="main"></main>
 </div>
 
-<div class="ov" id="ov"><div class="mod" id="modBox"><button class="x" id="x" aria-label="Chiudi">×</button><div id="mb"></div></div></div>
+<div class="ov" id="ov"><div class="mod" id="modBox"><button class="mback" id="mback">‹ Indietro</button><button class="x" id="x" aria-label="Chiudi">×</button><div id="mb"></div></div></div>
 <div class="toast" id="toast"></div>
 <div id="stampa"></div>
 
@@ -451,8 +453,15 @@ function indietro(){var s=storia.pop();if(s)go(s[0],s[1],true);else go('clienti'
 document.getElementById('mbur').onclick=function(){document.body.classList.toggle('menu-on')};document.getElementById('velo').onclick=function(){document.body.classList.remove('menu-on')};
 function etichette(){main.querySelectorAll('table.tbl').forEach(function(t){var hr=null,lab=[];[].forEach.call(t.rows,function(r){if(r.querySelector('th')){hr=r;r.classList.add('hd');lab=[].map.call(r.cells,function(c){return c.textContent.trim()})}else[].forEach.call(r.cells,function(c,i){if(!c.hasAttribute('data-l'))c.setAttribute('data-l',c.colSpan>1?'':(lab[i]||''))})})});}
 var mq=matchMedia('(max-width:860px)');mq.addEventListener&&mq.addEventListener('change',function(){if(document.getElementById('app').classList.contains('on'))render()});
-function render(){try{renderMenu();({panoramica:vPan,calendario:vCal,prenotazioni:vPren,whatsapp:vWa,attesa:vAttesa,clienti:vClienti,cliente:vCliente,tessere:vTessere,scadenze:vScad,pacchetti:vPacchetti,incassi:vIncassi,classi:vClassi,istruttori:vIstr,impostazioni:vImp})[view]();bindCommon();etichette();}catch(err){mostraErrore(err);}}
+function render(){try{renderMenu();({panoramica:vPan,calendario:vCal,prenotazioni:vPren,whatsapp:vWa,attesa:vAttesa,clienti:vClienti,cliente:vCliente,tessere:vTessere,scadenze:vScad,pacchetti:vPacchetti,incassi:vIncassi,classi:vClassi,istruttori:vIstr,impostazioni:vImp})[view]();navTop();bindCommon();etichette();}catch(err){mostraErrore(err);}}
 function mostraErrore(err){main.innerHTML='<div class="card" style="margin-top:10px"><h3>Questa sezione non si è caricata</h3><p class="muted">I dati di prova salvati su questo dispositivo sembrano danneggiati. Puoi ripristinarli: la demo riparte con i dati di esempio.</p><button class="btn btn-p" id="fixdemo">Ripristina i dati della demo</button><p class="muted" style="margin-top:14px;font-size:11px">Dettaglio: '+esc(err&&err.message||err)+'</p></div>';document.getElementById('fixdemo').onclick=function(){st=EQ.reset();seedAll();go('panoramica');};}
+var NOMI={calendario:'Calendario classi',prenotazioni:'Prenotazioni',whatsapp:'WhatsApp',clienti:'Clienti',tessere:'Tessere soci',scadenze:'Scadenze',pacchetti:'Pacchetti e listino',incassi:'Pagamenti',classi:'Classi e orari',istruttori:'Insegnanti',impostazioni:'Impostazioni'};
+function navTop(){var b=document.getElementById('back');if(b)b.remove();if(view==='panoramica')return;var d=document.createElement('div');d.className='navtop';
+  var sub=view==='cliente',prev=storia[storia.length-1],dove=sub?(prev&&prev[0]!=='panoramica'?(prev[0]==='cliente'?'Indietro':NOMI[prev[0]]||'Indietro'):'Clienti'):'';
+  d.innerHTML=(sub?'<button class="nb" id="nbk">‹ Torna a '+esc(dove)+'</button>':'')+'<button class="nb'+(sub?' sec':'')+'" id="nhm">'+(sub?'⌂ Home':'‹ Torna alla Home')+'</button>';
+  main.insertBefore(d,main.firstChild);
+  if(sub)document.getElementById('nbk').onclick=function(){var p=storia.pop();if(p&&p[0]!=='panoramica')go(p[0],p[1],true);else go('clienti',null,true);};
+  document.getElementById('nhm').onclick=function(){storia=[];go('panoramica',null,true);};}
 function bindCommon(){
   main.querySelectorAll('[data-k]').forEach(function(x){x.onclick=function(){apriClasse(x.dataset.k)}});
   main.querySelectorAll('[data-go]').forEach(function(x){x.onclick=function(e){if(e.target.closest('a[href^="http"]'))return;e.preventDefault();go(x.dataset.go,x.dataset.p)}});
@@ -559,9 +568,10 @@ function vCal(){
 
 /* ---------- MODALE ---------- */
 var ov=document.getElementById('ov'),mb=document.getElementById('mb'),aperta=null;
-function chiudi(){ov.classList.remove('on');aperta=null;}
-function modale(html,w){document.getElementById('modBox').style.width=w?'min('+w+'px,100%)':'';mb.innerHTML=html;ov.classList.add('on');}
-document.getElementById('x').onclick=chiudi;ov.onclick=function(e){if(e.target===ov)chiudi()};
+function chiudi(){ov.classList.remove('on');aperta=null;modStack=[];}
+var modStack=[],wrapNow=null;
+function modale(html,w){if(!ov.classList.contains('on'))modStack=[];if(wrapNow||!modStack.length){var e=wrapNow||{n:null};if(e.n){for(var i=0;i<modStack.length;i++)if(modStack[i].n===e.n){modStack.length=i;break}}modStack.push(e);}wrapNow=null;document.getElementById('modBox').style.width=w?'min('+w+'px,100%)':'';mb.innerHTML=html;ov.classList.add('on');}
+document.getElementById('x').onclick=chiudi;document.getElementById('mback').onclick=function(){modStack.pop();var p=modStack.pop();if(p&&p.f){p.f.apply(null,p.a);document.getElementById('modBox').scrollTop=0;}else chiudi();};ov.onclick=function(e){if(e.target===ov)chiudi()};
 document.addEventListener('keydown',function(e){if(e.key==='Escape')chiudi()});
 function trovaClasse(key){var c=null;EQ.classi(st,key.split('|')[0]).forEach(function(x){if(x.key===key)c=x});return c;}
 
@@ -1266,9 +1276,9 @@ function vImp(){
 /* aggiornamento in tempo reale dal sito */
 addEventListener('storage',function(e){if(e.key!==EQ.K)return;var primaP=st.pren.map(function(p){return p.id}),primaA=st.attesa.map(function(a){return a.id}),primaC=st.clienti.length;st=EQ.load();
   st.pren.filter(function(p){return primaP.indexOf(p.id)<0&&p.origine==='sito'}).forEach(function(p){var c=classeDi(p);toast('Nuova prenotazione dal sito',nome(p.clienteId)+' · '+(c?c.nomeTipo+' '+c.ora:'')+' · '+EQ.fmtData(p.data,1),true);if(view!=='prenotazioni')nuove++;});
-  st.attesa.filter(function(a){return primaA.indexOf(a.id)<0}).forEach(function(a){toast('Nuova richiesta in lista d\'attesa',nome(a.clienteId));});
   if(st.clienti.length>primaC)toast('Nuovo socio dal sito','Scheda e tessera create in automatico');
   if(document.getElementById('app').classList.contains('on')){render();if(aperta)apriClasse(aperta);}});
+['apriClasse','creaClasseUI','disciplinaUI','incassaUI','insegnanteUI','nuovaPren','nuovoCliente','registraUI','scadenzaUI','annullaPren','mostraRicevuta'].forEach(function(n){var f=eval(n);var w=function(){if(n==='mostraRicevuta')modStack=[];wrapNow={n:n,f:w,a:[].slice.call(arguments)};try{return f.apply(this,arguments)}finally{wrapNow=null}};eval(n+'=w');});
 try{if(sessionStorage.getItem('eq_g2')==='1')entra();}catch(e){}
 })();
 </script>
