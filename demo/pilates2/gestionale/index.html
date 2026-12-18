@@ -354,6 +354,14 @@ details.grp .grpb{background:#fff;border-radius:0 0 16px 16px;padding:4px 16px}
 .btn.off{opacity:.5}
 .card.promo{display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap;background:linear-gradient(135deg,#fff 0%,#fbf3f4 100%)}.card.promo .pr-l{flex:1;min-width:240px}.card.promo .pr-k{font:700 11px Manrope;letter-spacing:.16em;text-transform:uppercase;color:var(--bd);margin-bottom:6px}.card.promo p{margin:6px 0;color:var(--mut);font-size:13.5px;max-width:720px}.card.promo .pr-a{display:flex;gap:8px;flex-wrap:wrap}
 .pill.bon{background:#eef3fb;color:#2f5592}.bonbox .pills button{text-align:left}.bonbox .hint{margin-top:8px}
+.bdb{background:linear-gradient(120deg,#fff7ee 0%,#fdf0f2 100%);border-radius:22px;padding:20px 22px;margin:6px 0 4px;box-shadow:0 10px 30px -20px rgba(107,26,43,.35),inset 0 0 0 1px #f4e2d8}
+.bdb-h{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:12px}.bdb-k{font:700 11px Manrope;letter-spacing:.16em;text-transform:uppercase;color:#9a5a14}.bdb h3{margin:4px 0 0;font-size:24px}
+.bdb-l{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.bdc{display:flex;align-items:center;gap:12px;background:#fff;border-radius:16px;padding:12px 14px;box-shadow:0 1px 2px rgba(42,37,38,.05)}.bdc .bdi{flex:1;min-width:0}.bdc .bdi b{display:block}.bdc .bdi span{font-size:12.5px;color:var(--mut)}
+.bdc.oggi{box-shadow:inset 0 0 0 2px #e9b97a,0 8px 20px -14px rgba(154,90,20,.5)}.bdc.oggi .av{background:#fdf1e3;color:#9a5a14}
+.bdok{font-weight:700;font-size:12.5px;color:var(--wa);white-space:nowrap}
+#bdpop .bdc{margin-bottom:10px}.bdpop-ic{font-size:46px;text-align:center;margin:-4px 0 4px}
+@media (max-width:860px){.bdb{padding:16px}.bdb-l{grid-template-columns:1fr}.bdc{flex-wrap:wrap}.bdc .btn{width:100%;justify-content:center}}
 </style>
 </head>
 <body>
@@ -459,7 +467,7 @@ function demoExtra(){var a=st.asd||(st.asd={});if(!a.iban){a.iban='IT60 X054 281
   var mm={'Carta':'Carta POS','Satispay':'Carta POS'};(st.pagamenti||[]).forEach(function(p){if(mm[p.metodo])p.metodo=mm[p.metodo]});
   if(st.msg&&st.msg.pagamento)st.msg.pagamento=st.msg.pagamento.replace('in contanti, con carta o Satispay','in contanti, con carta (POS) o con bonifico');if(!st.promo){st.promo={titolo:'Promo di Natale',testo:'Ciao {nome}! 🎁 Per le feste regala o regalati il benessere: Carnet 10 Reformer a € 199 invece di € 220, e una lezione di prova gratuita per chi porti con te. Offerta valida fino al {scadenza}. Prenota in studio o rispondi a questo messaggio!',scadenza:EQ.addDays(oggi,19),attiva:true};}
   if(!st.bdayDemo){var md=oggi.slice(5),md3=EQ.addDays(oggi,3).slice(5),cs=st.clienti.filter(function(c){return c.nascita});if(cs[4])cs[4].nascita=cs[4].nascita.slice(0,4)+'-'+md;if(cs[11])cs[11].nascita=cs[11].nascita.slice(0,4)+'-'+md3;st.bdayDemo=1;}EQ.save(st);}
-function entra(){ripara();demoExtra();try{EQ.generaAutomatiche(st);EQ.save(st);}catch(e){}document.getElementById('login').style.display='none';document.getElementById('app').classList.add('on');seedAll();go('panoramica');}
+function entra(){ripara();demoExtra();try{EQ.generaAutomatiche(st);EQ.save(st);}catch(e){}document.getElementById('login').style.display='none';document.getElementById('app').classList.add('on');seedAll();go('panoramica');try{if(localStorage.getItem('eq2_bdpop')!==oggi){localStorage.setItem('eq2_bdpop',oggi);setTimeout(compleanniOggiUI,500);}}catch(e){}}
 
 function go(v,p,noHist){if(!noHist&&view)storia.push([view,param]);view=v;param=p||null;if(v==='prenotazioni')nuove=0;render();scrollTo(0,0);}
 function indietro(){var s=storia.pop();if(s)go(s[0],s[1],true);else go('clienti',null,true);}
@@ -489,6 +497,7 @@ function vPan(){
   var attivi=st.clienti.filter(function(c){return tessStato(c).k!=='scaduto'}).length,conf=daConfermare(),prom=promemoriaDomani();
   var ora=new Date().getHours(),saluto=ora<13?'Buongiorno':ora<18?'Buon pomeriggio':'Buonasera';
   var h='<div class="topb"><div><h1>'+saluto+'</h1><p>'+cap1(EQ.fmtData(oggi))+'</p></div><div class="acts"><button class="btn" id="pcl">+ Crea classe</button><button class="btn btn-p grande" id="pvi">+ Vendi o incassa</button></div></div>';
+  h+=bdayBanner();
   h+='<div class="sez">In sintesi</div><div class="kpis uguali">'+
     '<div class="kpi" data-go="calendario"><div class="ki">◷</div><small>Classi di oggi</small><b>'+cls.filter(function(c){return !c.chiusa}).length+'</b><span>'+pren+' iscritti su '+posti+' posti</span></div>'+
     '<div class="kpi" data-go="clienti"><div class="ki">◎</div><small>Soci con tessera valida</small><b>'+attivi+'</b><span>su '+st.clienti.length+' soci</span></div>'+
@@ -503,7 +512,7 @@ function vPan(){
   var todo='';
   var scaduti=urg.filter(function(x){return EQ.statoScadenzaPag(st,x).k==='scaduta'});
   var bd=compleanniVicini(7),bd0=bd.filter(function(x){return x.g===0});
-  if(bd.length)todo+='<li id="pbday"><div class="ic b">🎂</div><div style="flex:1"><b>'+(bd0.length?bd0.length+(bd0.length===1?' compleanno oggi':' compleanni oggi'):bd.length+(bd.length===1?' compleanno':' compleanni')+' in settimana')+'</b><div class="t">'+esc(bd.slice(0,3).map(function(x){return x.c.nome+' '+x.c.cognome.charAt(0)+'.'}).join(', '))+' · fai gli auguri su WhatsApp</div></div><span class="t">›</span></li>';
+  if(false)todo+='<li id="pbday"><div class="ic b">🎂</div><div style="flex:1"><b>'+(bd0.length?bd0.length+(bd0.length===1?' compleanno oggi':' compleanni oggi'):bd.length+(bd.length===1?' compleanno':' compleanni')+' in settimana')+'</b><div class="t">'+esc(bd.slice(0,3).map(function(x){return x.c.nome+' '+x.c.cognome.charAt(0)+'.'}).join(', '))+' · fai gli auguri su WhatsApp</div></div><span class="t">›</span></li>';
   if(scaduti.length)todo+=td('€','r',scaduti.length+(scaduti.length===1?' pagamento scaduto':' pagamenti scaduti'),'Da sollecitare con un messaggio','incassi');
   if(urg.length-scaduti.length+lez.length)todo+=td('€','a',(urg.length-scaduti.length+lez.length)+' pagamenti da incassare','In scadenza e lezioni senza pacchetto','incassi');
   if(conf.length)todo+=td(WA,'g',conf.length+(conf.length===1?' conferma da inviare':' conferme da inviare'),'Prenotazioni nuove','whatsapp');
@@ -518,7 +527,7 @@ function vPan(){
   prossime=prossime.filter(function(x){return x.c}).sort(function(a,b){return (a.d||'0')<(b.d||'0')?-1:1});
   h+='<div class="card box"><h3>Tessere, certificati e abbonamenti <small><a href="#" data-go="scadenze">vedi tutte</a></small></h3><div class="scroll">'+(prossime.length?prossime.slice(0,8).map(function(x){return '<div class="mini"><div class="av">'+ini(x.c)+'</div><div class="mi"><b>'+esc(EQ.nomeCompleto(x.c))+'</b><div class="t">'+esc(x.t)+'</div></div><div class="mr"><span class="pill '+pStato(x.s)+'">'+(x.s.k==='manca'?'Mancante':x.s.t)+'</span></div></div>'}).join(''):'<div class="empty">Nessuna scadenza.</div>')+'</div></div></div>';
   main.innerHTML=h;
-  document.getElementById('pcl').onclick=function(){creaClasseUI({})};var pb=document.getElementById('pbday');if(pb)pb.onclick=compleanniUI;
+  document.getElementById('pcl').onclick=function(){creaClasseUI({})};bindBday();
   document.getElementById('pvi').onclick=function(){registraUI({})};
 }
 
@@ -800,11 +809,12 @@ function fissiDi(c){return st.template.filter(function(t){return t.attiva&&(t.fi
 function vClienti(){
   var mappa={};st.clienti.forEach(function(c){mappa[c.id]=discCliente(c)});
   var h='<div class="topb"><div><h1>Clienti</h1><p>Le schede dei soci, divise per disciplina.</p></div><div class="acts"><button class="btn" id="clprint">Stampa elenco</button><button class="btn btn-p grande" id="nuovoC">+ Nuovo socio</button></div></div>';
+  h+=bdayBanner();
   h+='<div class="tabs" id="dtabs"><button data-d="" class="'+(dC===''?'on':'')+'">Tutti <span class="cnt g2c">'+st.clienti.length+'</span></button>'+st.discipline.map(function(d){var n=st.clienti.filter(function(c){return mappa[c.id][d.id]}).length;return '<button data-d="'+d.id+'" class="'+(dC===d.id?'on':'')+'">'+esc(d.nome)+' <span class="cnt g2c">'+n+'</span></button>'}).join('')+'<button class="nuova" id="ndisc">+ Nuova disciplina</button></div>';
   if(dC){var D=st.discipline.find(function(x){return x.id===dC});var cls=st.template.filter(function(t){return t.attiva&&t.tipo===dC&&(t.ripeti!=='singola'||t.data>=oggi)}).sort(function(a,b){return (a.giorno||7)-(b.giorno||7)||(a.ora<b.ora?-1:1)});
     h+='<div class="card dinfo"><div>'+tagT(dC)+' <b style="font-size:16px">'+esc(D.nome)+'</b><div class="t">'+esc(D.sala)+' · '+D.cap+' posti · '+(D.durata||50)+' minuti · '+cls.length+' classi in programma</div><div class="t" style="margin-top:6px">'+(cls.map(function(t){return (t.ripeti==='singola'?EQ.fmtData(t.data,1):EQ.GIORNI_BREVI[t.giorno])+' '+t.ora}).join(' · ')||'Nessun orario')+'</div></div><button class="btn" id="ncl2">+ Crea classe di '+esc(D.nome)+'</button></div>';}
   h+='<div class="card"><div class="filters"><label class="fld grow">Cerca<input id="cq" placeholder="Nome, cellulare, email o n. tessera" value="'+esc(qC)+'"></label><label class="fld">Mostra<select id="cf"><option value="">Tutti</option><option value="fissi">Con classi fisse</option><option value="pk">Con pacchetto attivo</option><option value="nopk">Senza pacchetto attivo</option><option value="tess">Tessera da rinnovare</option><option value="cert">Certificato da sistemare</option></select></label></div><div class="tw" id="ctab"></div></div>';
-  main.innerHTML=h;document.getElementById('cf').value=fC;
+  main.innerHTML=h;bindBday();document.getElementById('cf').value=fC;
   function lista(){var q=qC.toLowerCase().trim(),qd=q.replace(/\D/g,'');return st.clienti.filter(function(c){
     if(dC&&!mappa[c.id][dC])return false;
     if(q&&!(EQ.nomeCompleto(c).toLowerCase().indexOf(q)>=0||c.email.indexOf(q)>=0||c.tessera.numero.toLowerCase().indexOf(q)>=0||(qd.length>2&&EQ.normTel(c.tel).indexOf(qd)>=0)))return false;
@@ -998,7 +1008,7 @@ function msgTess(c){var s=tessStato(c);return s.k==='scaduto'?'Ciao '+c.nome+', 
 function msgCert(c){var s=certStato(c);if(s.k==='manca')return 'Ciao '+c.nome+', non abbiamo ancora il tuo certificato medico per l\'attività sportiva. Puoi portarcelo alla prossima lezione? Grazie!';return s.k==='scaduto'?'Ciao '+c.nome+', il tuo certificato medico è scaduto il '+EQ.fmtDataCorta(c.certificato)+'. Per continuare le lezioni portaci quello nuovo appena puoi. Grazie!':EQ.testo(st,'certificato',{nome:c.nome,scadenza:EQ.fmtDataCorta(c.certificato)});}
 function waMini(tel,txt,tit){return '<a class="wa-mini" title="'+esc(tit||'Avvisa su WhatsApp')+'" target="_blank" rel="noopener" href="'+EQ.waUrl(tel,txt)+'">'+WA+'</a>';}
 var AUGURI=[['compleanno','🎂 Compleanno'],['natale','🎄 Buon Natale'],['anno','✨ Buon anno'],['pasqua','🌿 Buona Pasqua'],['feste','Buone feste']];
-function testoAuguri(k,c){var n=c?c.nome:'{nome}';return {
+function testoAuguri(k,c){var n=c?c.nome:'{nome}';if(k==='compleanno'&&st.msgCompleanno&&c&&c.nome!=='{nome}')return st.msgCompleanno.replace(/\{nome\}/g,n);return {
   compleanno:'Tanti auguri di buon compleanno, '+n+'! 🎂 Tutto lo staff di Equilibrio ti augura una giornata speciale. Ti aspettiamo in studio per festeggiare con una lezione in tuo onore!',
   natale:'Ciao '+n+'! 🎄 Tutto lo staff di Equilibrio ti augura un sereno e felice Natale. Grazie per averci scelto anche quest\'anno!',
   anno:'Ciao '+n+'! ✨ Ti auguriamo un felice anno nuovo, pieno di salute ed equilibrio. Ci vediamo presto in studio!',
@@ -1031,6 +1041,23 @@ function waUI(o){o=o||{};var c0=o.clienteId?cl(o.clienteId):null;
     mb.querySelectorAll('[data-pills=waug] button').forEach(function(b){b.onclick=function(){f.aug=b.dataset.v;f.txt=null;draw()}});
   }
   draw();}
+function msgCompleanno(c){var t=st.msgCompleanno||testoAuguri('compleanno',{nome:'{nome}'});return t.replace(/\{nome\}/g,c.nome);}
+function anniCompie(c,g){var y=+EQ.addDays(oggi,g).slice(0,4);return y-(+c.nascita.slice(0,4));}
+function auguriFatti(c){return (st.auguriInviati||{})[c.id]===oggi.slice(0,4)+'-'+c.nascita.slice(5);}
+function bdayBanner(){var l=compleanniVicini(7);if(!l.length)return '';
+  var oggiN=l.filter(function(x){return x.g===0}).length;
+  return '<div class="bdb"><div class="bdb-h"><div><div class="bdb-k">🎂 Compleanni</div><h3>'+(oggiN?(oggiN===1?'Oggi un socio compie gli anni':'Oggi '+oggiN+' soci compiono gli anni'):'Compleanni della settimana')+'</h3></div><button class="lnk" id="bdmsg">Modifica il messaggio di auguri</button></div><div class="bdb-l">'+
+  l.map(function(x){var c=x.c,fatto=auguriFatti(c);return '<div class="bdc'+(x.g===0?' oggi':'')+'"><div class="av">'+ini(c)+'</div><div class="bdi"><b>'+esc(EQ.nomeCompleto(c))+'</b><span>'+(x.g===0?'Oggi':x.g===1?'Domani':'Tra '+x.g+' giorni')+' · compie '+anniCompie(c,x.g)+' anni</span></div>'+
+    (fatto?'<span class="bdok">✓ Auguri inviati</span>':'<a class="btn btn-wa'+(x.g===0?' grande':' btn-s')+'" target="_blank" rel="noopener" data-bd="'+c.id+'" href="'+EQ.waUrl(c.tel,msgCompleanno(c))+'">'+WA+(x.g===0?'Invia gli auguri':'Auguri')+'</a>')+'</div>'}).join('')+'</div></div>';}
+function bindBday(){var m=document.getElementById('bdmsg');if(m)m.onclick=msgCompleannoUI;}
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-bd]');if(!a)return;var c=cl(+a.dataset.bd);if(!c)return;st.auguriInviati=st.auguriInviati||{};st.auguriInviati[c.id]=oggi.slice(0,4)+'-'+c.nascita.slice(5);EQ.save(st);toast('Auguri inviati 🎂',EQ.nomeCompleto(c));setTimeout(function(){if(ov.classList.contains('on')&&document.getElementById('bdpop'))compleanniOggiUI();render();},400);});
+function msgCompleannoUI(){modale('<h2>Messaggio di auguri</h2><div class="info">È il messaggio che parte con un tocco dal pulsante "Invia gli auguri". Scrivi {nome} dove vuoi il nome del socio.</div><label class="fld"><textarea id="mct" rows="5">'+esc(st.msgCompleanno||testoAuguri('compleanno',{nome:'{nome}'}))+'</textarea></label><div class="mfoot"><button class="btn" id="mcan">Annulla</button><button class="btn btn-p grande" id="mcok">Salva messaggio</button></div>',600);
+  document.getElementById('mcan').onclick=chiudi;document.getElementById('mcok').onclick=function(){st.msgCompleanno=val('mct').trim()||null;EQ.save(st);chiudi();toast('Messaggio salvato','Auguri di compleanno');render();};}
+function compleanniOggiUI(){var l=compleanniVicini(0).filter(function(x){return x.g===0});if(!l.length)return;
+  var h='<div id="bdpop"><div class="bdpop-ic">🎂</div><h2 style="text-align:center">'+(l.length===1?'Oggi è il compleanno di '+esc(l[0].c.nome)+'!':'Oggi '+l.length+' soci compiono gli anni!')+'</h2><p class="muted" style="text-align:center;margin:-4px 0 16px">Un tocco e gli auguri partono su WhatsApp, già scritti.</p>'+
+  l.map(function(x){var c=x.c;return '<div class="bdc oggi"><div class="av">'+ini(c)+'</div><div class="bdi"><b>'+esc(EQ.nomeCompleto(c))+'</b><span>compie '+anniCompie(c,0)+' anni</span></div>'+(auguriFatti(c)?'<span class="bdok">✓ Auguri inviati</span>':'<a class="btn btn-wa grande" target="_blank" rel="noopener" data-bd="'+c.id+'" href="'+EQ.waUrl(c.tel,msgCompleanno(c))+'">'+WA+'Invia gli auguri</a>')+'</div>'}).join('')+
+  '<div class="mfoot"><button class="lnk" id="bdmsg2">Modifica il messaggio</button><button class="btn" id="bdx">Più tardi</button></div></div>';
+  modale(h,560);document.getElementById('bdx').onclick=chiudi;document.getElementById('bdmsg2').onclick=msgCompleannoUI;}
 function compleanniUI(){var l=compleanniVicini(7);
   var h='<h2>Compleanni</h2><div class="info">I soci che compiono gli anni oggi e nei prossimi 7 giorni. Un messaggio di auguri fa sempre piacere!</div>';
   h+=l.length?l.map(function(x){return '<div class="mini"><div class="av">'+ini(x.c)+'</div><div class="mi"><b>'+esc(EQ.nomeCompleto(x.c))+'</b><div class="t">'+(x.g===0?'Oggi':x.g===1?'Domani':'Tra '+x.g+' giorni')+' · '+EQ.fmtDataCorta(x.c.nascita).slice(0,5)+'</div></div><div class="mr"><button class="btn btn-s btn-wa" data-aug="'+x.c.id+'">'+WA+'Fai gli auguri</button></div></div>'}).join(''):'<div class="empty">Nessun compleanno nei prossimi giorni.</div>';
@@ -1362,7 +1389,7 @@ addEventListener('storage',function(e){if(e.key!==EQ.K)return;var primaP=st.pren
   st.pren.filter(function(p){return primaP.indexOf(p.id)<0&&p.origine==='sito'}).forEach(function(p){var c=classeDi(p);toast('Nuova prenotazione dal sito',nome(p.clienteId)+' · '+(c?c.nomeTipo+' '+c.ora:'')+' · '+EQ.fmtData(p.data,1),true);if(view!=='prenotazioni')nuove++;});
   if(st.clienti.length>primaC)toast('Nuovo socio dal sito','Scheda e tessera create in automatico');
   if(document.getElementById('app').classList.contains('on')){render();if(aperta)apriClasse(aperta);}});
-['apriClasse','creaClasseUI','disciplinaUI','incassaUI','insegnanteUI','nuovaPren','nuovoCliente','registraUI','scadenzaUI','annullaPren','mostraRicevuta','waUI','compleanniUI','promoUI'].forEach(function(n){var f=eval(n);var w=function(){if(n==='mostraRicevuta')modStack=[];wrapNow={n:n,f:w,a:[].slice.call(arguments)};try{return f.apply(this,arguments)}finally{wrapNow=null}};eval(n+'=w');});
+['apriClasse','creaClasseUI','disciplinaUI','incassaUI','insegnanteUI','nuovaPren','nuovoCliente','registraUI','scadenzaUI','annullaPren','mostraRicevuta','waUI','compleanniUI','promoUI','msgCompleannoUI','compleanniOggiUI'].forEach(function(n){var f=eval(n);var w=function(){if(n==='mostraRicevuta')modStack=[];wrapNow={n:n,f:w,a:[].slice.call(arguments)};try{return f.apply(this,arguments)}finally{wrapNow=null}};eval(n+'=w');});
 try{if(sessionStorage.getItem('eq_g2')==='1')entra();}catch(e){}
 })();
 </script>
