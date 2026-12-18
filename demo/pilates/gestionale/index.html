@@ -393,7 +393,7 @@ function vPan(){
   function td(ic,col,t,s,goV){return '<li data-go="'+goV+'"><div class="ic" style="background:'+col[0]+';color:'+col[1]+'">'+ic+'</div><div style="flex:1"><b>'+t+'</b><div class="t">'+s+'</div></div><span class="t">›</span></li>'}
   var n=0;
   if(conf.length){n++;h+=td(WA,['var(--ok-soft)','var(--wa)'],conf.length+(conf.length===1?' conferma da inviare':' conferme da inviare'),'Prenotazioni nuove: un tocco e il messaggio è pronto','whatsapp');}
-  if(prom.length){n++;h+=td(WA,['var(--ok-soft)','var(--wa)'],prom.length+' promemoria per domani','Ricorda ali soci la classe di domani','whatsapp');}
+  if(prom.length){n++;h+=td(WA,['var(--ok-soft)','var(--wa)'],prom.length+' promemoria per domani','Ricorda ai soci la classe di domani','whatsapp');}
   if(att.length){n++;h+=td('⏳',['var(--warn-soft)','var(--warn)'],att.length+(att.length===1?' socio in attesa con posto libero':' soci in attesa con posto libero'),'Avvisa chi è in lista che si è liberato un posto','attesa');}
   if(sc.length){n++;h+=td('!',['#fbeef0','var(--bd)'],sc.length+(sc.length===1?' scadenza da gestire':' scadenze da gestire'),'Tessere e certificati scaduti o in scadenza','scadenze');}
   if(!n)h+='<li class="t" style="justify-content:center;padding:18px">Tutto in ordine. ✓</li>';

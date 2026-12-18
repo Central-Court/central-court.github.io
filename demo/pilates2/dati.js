@@ -23,7 +23,8 @@
     { id: 'L2', nome: 'Carnet 10 Reformer', tipo: 'reformer', ingressi: 10, giorni: 90, prezzo: 220 },
     { id: 'L3', nome: 'Lezione singola Pilates', tipo: 'pilates', ingressi: 1, giorni: 30, prezzo: 15 },
     { id: 'L4', nome: 'Carnet 10 Pilates', tipo: 'pilates', ingressi: 10, giorni: 90, prezzo: 130 },
-    { id: 'L5', nome: 'Mensile Pilates illimitato', tipo: 'pilates', ingressi: 99, giorni: 30, prezzo: 75 },
+    { id: 'L5', nome: 'Mensile Pilates illimitato', tipo: 'pilates', ingressi: 99, giorni: 30, prezzo: 75, mensile: true },
+    { id: 'L7', nome: 'Mensile Reformer 8 lezioni', tipo: 'reformer', ingressi: 8, giorni: 30, prezzo: 170, mensile: true },
     { id: 'L6', nome: 'Carnet 20 Open (Reformer e Pilates)', tipo: 'open', ingressi: 20, giorni: 120, prezzo: 380 }
   ];
   var QUOTA_TESSERA = 30;
@@ -33,7 +34,9 @@
     annullo: 'Ciao {nome}, la tua prenotazione per {classe} di {giorno} alle {ora} è stata annullata. Se vuoi, scegli un altro orario sul nostro sito.',
     attesa: 'Ciao {nome}! Si è liberato un posto nella classe di {classe} di {giorno} alle {ora}. Ti va di prenderlo? Rispondi a questo messaggio e te lo confermiamo.',
     tessera: 'Ciao {nome}, la tua tessera socio Equilibrio n. {tessera} scade il {scadenza}. Puoi rinnovarla in studio alla prossima lezione. Grazie!',
-    certificato: 'Ciao {nome}, il tuo certificato medico scade il {scadenza}. Ricordati di portarci quello nuovo alla prossima lezione. Grazie!'
+    certificato: 'Ciao {nome}, il tuo certificato medico scade il {scadenza}. Ricordati di portarci quello nuovo alla prossima lezione. Grazie!',
+    pagamento: 'Ciao {nome}, ti ricordiamo il pagamento di {importo} per {descrizione}, con scadenza {scadenza}. Puoi saldare in studio in contanti, con carta o Satispay. Grazie!',
+    scaduto: 'Ciao {nome}, risulta ancora da saldare il pagamento di {importo} per {descrizione}, scaduto il {scadenza}. Puoi passare in studio quando vuoi. Grazie!'
   };
 
   function pad(n, l) { n = String(n); while (n.length < (l || 2)) n = '0' + n; return n; }
@@ -108,7 +111,7 @@
 
   function statoBase() {
     var st = { v: 2, template: templateBase(), pren: [], clienti: [], pacchetti: [], pagamenti: [], attesa: [], seeded: {}, chiuse: {}, seq: 1, seqTessera: 0,
-      listino: JSON.parse(JSON.stringify(LISTINO)), msg: JSON.parse(JSON.stringify(MSG)), quotaTessera: QUOTA_TESSERA,
+      listino: JSON.parse(JSON.stringify(LISTINO)), msg: JSON.parse(JSON.stringify(MSG)), quotaTessera: QUOTA_TESSERA, scadenze: [], abbonamenti: [], preavviso: 7,
       istruttori: ISTRUTTORI.map(function (n, i) { return { nome: n, tel: ['347 210 4455', '338 902 1177', '329 554 8820'][i], discipline: i === 1 ? 'Pilates Matwork · Reformer' : 'Reformer · Pilates Matwork' }; }),
       asd: { denominazione: 'A.S.D. Equilibrio Movimento', sede: 'Via Flaminia 128 – 00196 Roma (RM)', cf: '99999990580', rasd: 'RASD n. 000000 (dato di esempio)', affiliazione: 'Affiliata a ente di promozione sportiva (dato di esempio)', presidente: 'Laura Bianchi', email: 'segreteria@equilibrio-demo.it', telefono: '379 320 2704',
         dicituraQuota: 'Quota associativa: operazione fuori campo IVA ai sensi dell\'art. 4 del D.P.R. 633/1972.',
@@ -117,6 +120,7 @@
       seqRicevuta: {},
       studio: { nome: 'Equilibrio', sottotitolo: 'Reformer & Pilates Studio', indirizzo: 'Via Flaminia 128', citta: '00196 Roma (RM)', telefono: '379 320 2704', whatsapp: '393793202704', email: 'info@equilibrio-demo.it' } };
     seedClienti(st);
+    seedPagamenti(st);
     return st;
   }
   function load() {
@@ -172,6 +176,101 @@
     else { var m = Math.floor(int / 1000), r = int % 1000; out = (m ? (m === 1 ? 'mille' : sotto1000(m) + 'mila') : '') + sotto1000(r); }
     return out + '/' + (cent < 10 ? '0' : '') + cent;
   }
+
+  /* ---------- SCADENZE DI PAGAMENTO, RATE, ABBONAMENTI ---------- */
+  function addMese(s, giorno) { var d = parse(s); var m = d.getMonth() + 1, y = d.getFullYear(); if (m > 11) { m = 0; y++; } return y + '-' + pad(m + 1) + '-' + pad(Math.min(giorno || d.getDate(), 28)); }
+  function creaScadenza(st, o) {
+    st.scadenze = st.scadenze || [];
+    var s = { id: st.seq++, clienteId: o.clienteId, descrizione: o.descrizione, importo: Math.round(Number(o.importo) * 100) / 100, scadenza: o.scadenza, stato: 'da pagare',
+      tipo: o.tipo || 'corrispettivo', pacchettoId: o.pacchettoId || null, abbonamentoId: o.abbonamentoId || null, listinoId: o.listinoId || null, rata: o.rata || null, pagamentoId: null, ts: Date.now() };
+    st.scadenze.push(s); return s;
+  }
+  function statoScadenzaPag(st, s) {
+    if (s.stato !== 'da pagare') return { k: s.stato, t: s.stato === 'pagata' ? 'Pagata' : 'Annullata' };
+    var g = diffGiorni(oggi(), s.scadenza), pv = st.preavviso || 7;
+    if (g < 0) return { k: 'scaduta', t: 'Scaduta da ' + (-g) + (g === -1 ? ' giorno' : ' giorni'), g: g };
+    if (g === 0) return { k: 'oggi', t: 'Scade oggi', g: 0 };
+    if (g <= pv) return { k: 'presto', t: 'Scade tra ' + g + (g === 1 ? ' giorno' : ' giorni'), g: g };
+    return { k: 'futura', t: 'Scade il ' + fmtDataCorta(s.scadenza), g: g };
+  }
+  // Vende un pacchetto: subito pagato, da pagare entro una data, oppure a rate
+  function vendi(st, o) {
+    var l = listino(st, o.listinoId); if (!l) return null;
+    var dal = o.dal || oggi(), prezzo = o.prezzo != null ? Number(o.prezzo) : l.prezzo;
+    var pk = vendiPacchetto(st, o.clienteId, l.id, dal, null); pk.prezzo = prezzo;
+    var descr = l.nome + ' (dal ' + fmtDataCorta(pk.dal) + ' al ' + fmtDataCorta(pk.al) + ')', out = { pacchetto: pk, pagamento: null, scadenze: [] };
+    if (o.modo === 'subito') out.pagamento = registraPagamento(st, { clienteId: o.clienteId, data: o.data || oggi(), importo: prezzo, metodo: o.metodo, tipo: 'corrispettivo', causale: descr, pacchettoId: pk.id, demo: o.demo });
+    else if (o.modo === 'dopo') out.scadenze.push(creaScadenza(st, { clienteId: o.clienteId, descrizione: descr, importo: prezzo, scadenza: o.entro, pacchettoId: pk.id }));
+    else (o.rate || []).forEach(function (r, i, a) {
+      if (r.pagaOra) { out.pagamento = registraPagamento(st, { clienteId: o.clienteId, data: o.data || oggi(), importo: r.importo, metodo: o.metodo, tipo: 'corrispettivo', causale: descr + ' · rata ' + (i + 1) + ' di ' + a.length, pacchettoId: pk.id, demo: o.demo }); }
+      else out.scadenze.push(creaScadenza(st, { clienteId: o.clienteId, descrizione: descr + ' · rata ' + (i + 1) + ' di ' + a.length, importo: r.importo, scadenza: r.data, pacchettoId: pk.id, rata: (i + 1) + '/' + a.length }));
+    });
+    return out;
+  }
+  // Abbonamento mensile: ogni mese crea da solo la scadenza del mese dopo
+  function creaAbbonamento(st, o) {
+    var l = listino(st, o.listinoId); st.abbonamenti = st.abbonamenti || [];
+    var a = { id: st.seq++, clienteId: o.clienteId, listinoId: l.id, nome: l.nome, importo: o.importo != null ? Number(o.importo) : l.prezzo, giorno: Math.min(28, Math.max(1, o.giorno || 1)), attivo: true, dal: o.inizio || oggi(), prossima: o.inizio || oggi() };
+    st.abbonamenti.push(a); generaAutomatiche(st); return a;
+  }
+  function meseNome(s) { var d = parse(s); return MESI[d.getMonth()] + ' ' + d.getFullYear(); }
+  function clienteAttivo(st, c) {
+    var limite = addDays(oggi(), -90);
+    return st.pren.some(function (p) { return p.clienteId === c.id && p.stato === 'confermata' && p.data >= limite; }) || st.pacchetti.some(function (p) { return p.clienteId === c.id && !p.annullato && p.al >= oggi(); }) || (st.abbonamenti || []).some(function (a) { return a.clienteId === c.id && a.attivo; });
+  }
+  function generaAutomatiche(st) {
+    st.scadenze = st.scadenze || []; st.abbonamenti = st.abbonamenti || [];
+    var limite = addDays(oggi(), st.preavviso || 7), nuove = 0;
+    st.abbonamenti.forEach(function (a) {
+      var giri = 0;
+      while (a.attivo && a.prossima <= limite && giri++ < 24) {
+        creaScadenza(st, { clienteId: a.clienteId, descrizione: a.nome + ' · ' + meseNome(a.prossima), importo: a.importo, scadenza: a.prossima, abbonamentoId: a.id, listinoId: a.listinoId }); nuove++;
+        a.prossima = addMese(a.prossima, a.giorno);
+      }
+    });
+    st.clienti.forEach(function (c) {
+      if (!c.tessera || c.tessera.scadenza > limite) return;
+      if (st.scadenze.some(function (s) { return s.clienteId === c.id && s.tipo === 'quota' && s.stato === 'da pagare'; })) return;
+      if (c.quotaGenerata === c.tessera.scadenza || !clienteAttivo(st, c)) return;
+      creaScadenza(st, { clienteId: c.id, descrizione: 'Quota associativa annuale (rinnovo tessera ' + c.tessera.numero + ')', importo: st.quotaTessera, scadenza: c.tessera.scadenza, tipo: 'quota' });
+      c.quotaGenerata = c.tessera.scadenza; nuove++;
+    });
+    return nuove;
+  }
+  // Incassa una scadenza: emette la ricevuta e fa da solo il resto (rinnovo tessera, mese di abbonamento)
+  function incassaScadenza(st, id, o) {
+    var s = null; (st.scadenze || []).forEach(function (x) { if (x.id == id) s = x; }); if (!s || s.stato !== 'da pagare') return null;
+    o = o || {}; var c = cliente(st, s.clienteId), data = o.data || oggi(), importo = o.importo != null ? Number(o.importo) : s.importo, causale = s.descrizione;
+    if (s.tipo === 'quota' && c) { c.tessera.scadenza = addDays(c.tessera.scadenza > data ? c.tessera.scadenza : data, 365); c.tessera.pagata = true; causale = 'Quota associativa annuale · tessera ' + c.tessera.numero + ' valida fino al ' + fmtDataCorta(c.tessera.scadenza); }
+    var pkId = s.pacchettoId;
+    if (s.abbonamentoId && s.listinoId) { var pk = vendiPacchetto(st, s.clienteId, s.listinoId, s.scadenza < data ? s.scadenza : data, null); pk.prezzo = importo; pkId = pk.id; s.pacchettoId = pk.id;
+      st.pren.forEach(function (x) { if (x.clienteId == s.clienteId && !x.pacchettoId && !x.pagamentoId && x.stato === 'confermata' && x.data >= pk.dal && x.data <= pk.al && pk.usati < pk.ingressi) { var t = trovaTemplate(st, x.cid); if (t && (pk.tipo === t.tipo || pk.tipo === 'open')) { x.pacchettoId = pk.id; pk.usati++; } } }); }
+    var p = registraPagamento(st, { clienteId: s.clienteId, data: data, importo: importo, metodo: o.metodo || 'Contanti', tipo: s.tipo, causale: causale, pacchettoId: pkId, note: o.note, demo: o.demo });
+    p.scadenzaId = s.id; s.stato = 'pagata'; s.pagamentoId = p.id; s.pagataIl = data;
+    return p;
+  }
+  function seedPagamenti(st) {
+    var r = rng('pagamenti-equilibrio'), oo = oggi(), metodi = ['Contanti', 'Carta', 'Satispay'], cl = st.clienti.slice();
+    // abbonamenti mensili
+    for (var i = 0; i < 9; i++) {
+      var c = cl[3 + i * 5]; if (!c) break;
+      var l = r() > 0.5 ? 'L5' : 'L7', g = 1 + Math.floor(r() * 27);
+      var inizio = addDays(oo, -40 - Math.floor(r() * 50)); inizio = inizio.slice(0, 8) + pad(Math.min(g, 28));
+      var a = creaAbbonamento(st, { clienteId: c.id, listinoId: l, giorno: g, inizio: inizio });
+      st.scadenze.filter(function (s) { return s.abbonamentoId === a.id; }).forEach(function (s) {
+        if (s.scadenza < oo && (r() < 0.8 || diffGiorni(s.scadenza, oo) > 20)) incassaScadenza(st, s.id, { data: s.scadenza, metodo: pick(r, metodi), demo: true });
+      });
+    }
+    // alcune tessere in scadenza o appena scadute, per mostrare le quote da rinnovare
+    [[2, 3], [9, -4], [16, 6], [23, -12]].forEach(function (x) { var c = cl[x[0]]; if (c) { c.tessera.scadenza = addDays(oo, x[1]); c.tessera.emessa = addDays(c.tessera.scadenza, -365); } });
+    // pacchetti a rate e da pagare più avanti
+    for (var j = 0; j < 8; j++) {
+      var c2 = cl[1 + j * 7]; if (!c2) break;
+      var dal = addDays(oo, -Math.floor(r() * 40) - 3), lst = j % 2 ? 'L6' : 'L2', pr = listino(st, lst).prezzo;
+      if (j % 3 === 2) vendi(st, { clienteId: c2.id, listinoId: lst, dal: dal, modo: 'dopo', entro: addDays(dal, 14 + Math.floor(r() * 20)), demo: true });
+      else { var meta = Math.round(pr / 2); vendi(st, { clienteId: c2.id, listinoId: lst, dal: dal, data: dal, modo: 'rate', metodo: pick(r, metodi), rate: [{ importo: meta, pagaOra: true }, { importo: pr - meta, data: addDays(dal, 30) }], demo: true }); }
+    }
+  }
   function pacchettoAttivo(st, clienteId, tipo, data) {
     var best = null;
     st.pacchetti.forEach(function (p) {
@@ -220,6 +319,7 @@
     });
     st.pren.forEach(function (p) { if (p.pagamentoId) st.pagamenti.forEach(function (g) { if (g.id === p.pagamentoId) g.prenId = p.id; }); });
     rinumeraDemo(st);
+    generaAutomatiche(st);
     st.seeded[data] = 1;
     return true;
   }
@@ -293,6 +393,6 @@
     load: load, save: save, reset: reset, oggi: oggi, addDays: addDays, diffGiorni: diffGiorni, dow: dow, fmtData: fmtData, fmtDataCorta: fmtDataCorta, euro: euro, passata: passata,
     ensureSeed: ensureSeed, classi: classi, prenotati: prenotati, inAttesa: inAttesa, prenota: prenota, mettiInAttesa: mettiInAttesa, annulla: annulla, trovaTemplate: trovaTemplate,
     normTel: normTel, oraFine: oraFine, cliente: cliente, nomeCompleto: nomeCompleto, trovaCliente: trovaCliente, creaCliente: creaCliente, clientePer: clientePer,
-    listino: listino, vendiPacchetto: vendiPacchetto, registraPagamento: registraPagamento, inLettere: inLettere, pacchettoAttivo: pacchettoAttivo, pacchetti: pacchetti, residuo: residuo, statoScadenza: statoScadenza,
+    listino: listino, vendiPacchetto: vendiPacchetto, creaScadenza: creaScadenza, statoScadenzaPag: statoScadenzaPag, vendi: vendi, creaAbbonamento: creaAbbonamento, generaAutomatiche: generaAutomatiche, incassaScadenza: incassaScadenza, addMese: addMese, meseNome: meseNome, registraPagamento: registraPagamento, inLettere: inLettere, pacchettoAttivo: pacchettoAttivo, pacchetti: pacchetti, residuo: residuo, statoScadenza: statoScadenza,
     nuovoNumeroTessera: nuovoNumeroTessera, testo: testo, varsPren: varsPren, waUrl: waUrl };
 })();
