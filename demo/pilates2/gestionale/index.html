@@ -1,0 +1,926 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gestionale · Equilibrio Reformer & Pilates Studio</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="../icona-192.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<link href="/fonts/fonts.css" rel="stylesheet">
+<style>
+:root{--bd:#6b1a2b;--bd2:#8a2a3e;--bd-soft:#f6eef0;--ink:#2a2526;--mut:#716a6b;--bg:#f3f2f1;--g1:#efedec;--g2:#e5e2e1;--g3:#d0cbca;--ok:#2f7a55;--ok-soft:#e8f3ed;--warn:#9a5f0c;--warn-soft:#fbf2e2;--wa:#1f8f4e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 14.5px/1.5 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--bd)}
+h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;margin:0;line-height:1.1}
+.btn{display:inline-flex;align-items:center;gap:7px;border:0;border-radius:10px;padding:10px 15px;font-weight:600;font-size:13px;cursor:pointer;background:#fff;box-shadow:inset 0 0 0 1px var(--g3);text-decoration:none;color:var(--ink);transition:.18s;white-space:nowrap}
+.btn:hover{box-shadow:inset 0 0 0 1px var(--bd);color:var(--bd)}
+.btn-p{background:var(--bd);color:#fff;box-shadow:none}.btn-p:hover{background:var(--bd2);color:#fff;box-shadow:none}
+.btn-s{padding:6px 10px;font-size:12px;border-radius:8px}
+.btn-wa{background:var(--ok-soft);color:var(--wa);box-shadow:none}.btn-wa:hover{box-shadow:inset 0 0 0 1px var(--wa);color:var(--wa)}
+.btn-wa.sent{background:#fff;color:var(--mut);box-shadow:inset 0 0 0 1px var(--g2)}
+.btn-x{color:var(--bd)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+svg.i{width:17px;height:17px;flex:none}
+.wa-ic{width:14px;height:14px}
+
+#login{min-height:100vh;display:grid;grid-template-columns:1.1fr 1fr}
+#login .ph{background:url(https://images.pexels.com/photos/18499505/pexels-photo-18499505.png?auto=compress&cs=tinysrgb&w=1400) center/cover;position:relative}
+#login .ph:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(42,37,38,.55),rgba(42,37,38,0) 60%)}
+#login .ph div{position:absolute;left:44px;bottom:40px;color:#fff;z-index:2;font:italic 400 40px/1.1 'Cormorant Garamond',serif;max-width:420px}
+#login .side{display:grid;place-items:center;padding:30px;background:#fff}
+.lcard{width:min(380px,100%)}
+.lg{display:flex;align-items:center;gap:12px;margin-bottom:34px}
+.lg svg{width:46px;height:46px;color:var(--bd)}
+.lg b{font:500 28px/1 'Cormorant Garamond',serif;display:block}.lg small{font-size:9.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--mut);font-weight:600}
+.lcard h1{font-size:38px;margin-bottom:6px}.lcard p{color:var(--mut);margin:0 0 24px}
+.fld{display:block;font-size:12px;font-weight:600;margin-bottom:12px;color:var(--mut)}
+.fld input,.fld select,.fld textarea{display:block;width:100%;margin-top:5px;padding:10px 12px;border:1px solid var(--g3);border-radius:10px;background:#fff;color:var(--ink);font-weight:500;outline:none}
+.fld textarea{min-height:84px;resize:vertical;font-weight:400;line-height:1.5}
+.fld input:focus,.fld select:focus,.fld textarea:focus{border-color:var(--bd);box-shadow:0 0 0 3px var(--bd-soft)}
+.lcard .btn{width:100%;justify-content:center;padding:14px;margin-top:6px}
+.lcard .demo{margin-top:18px;font-size:12.5px;color:var(--mut);background:var(--g1);border-radius:10px;padding:11px 13px}
+
+#app{display:none;min-height:100vh}
+#app.on{display:grid;grid-template-columns:248px 1fr}
+aside{background:#fff;border-right:1px solid var(--g2);padding:20px 14px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;overflow-y:auto}
+.brand{display:flex;align-items:center;gap:11px;padding:0 8px 18px;border-bottom:1px solid var(--g2);margin-bottom:12px}
+.brand svg{width:38px;height:38px;color:var(--bd)}.brand b{font:500 23px/1 'Cormorant Garamond',serif;display:block}
+.brand small{font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--mut);font-weight:600}
+.menu{display:flex;flex-direction:column;gap:2px}
+.menu .gr{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#a29b9c;font-weight:700;padding:14px 12px 5px}
+.menu button{display:flex;align-items:center;gap:11px;border:0;background:none;text-align:left;padding:9px 12px;border-radius:9px;cursor:pointer;font-weight:500;color:var(--mut)}
+.menu button:hover{background:var(--g1);color:var(--ink)}
+.menu button.on{background:var(--bd-soft);color:var(--bd);font-weight:700}
+.menu .cnt{margin-left:auto;background:var(--bd);color:#fff;border-radius:99px;font-size:10.5px;padding:1px 7px;font-weight:700}
+.menu .cnt.g{background:var(--wa)}
+.side-foot{margin-top:auto;font-size:12px;color:var(--mut);padding:14px 8px 0;border-top:1px solid var(--g2)}
+.side-foot a{display:flex;align-items:center;gap:8px;text-decoration:none;font-weight:600;margin-bottom:8px}
+main{padding:26px 32px 70px;min-width:0}
+.topb{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:22px;flex-wrap:wrap}
+.topb h1{font-size:38px}.topb p{margin:2px 0 0;color:var(--mut)}
+.back{display:inline-flex;align-items:center;gap:6px;color:var(--mut);text-decoration:none;font-weight:600;font-size:13px;margin-bottom:8px;cursor:pointer;background:none;border:0;padding:0}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.card{background:#fff;border:1px solid var(--g2);border-radius:16px;padding:20px}
+.card+.card{margin-top:18px}
+.card h3{font-size:23px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.card h3 small{font:500 12.5px Manrope;color:var(--mut)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+.kpi{background:#fff;border:1px solid var(--g2);border-radius:16px;padding:16px 18px;cursor:default}
+.kpi[data-go]{cursor:pointer}.kpi[data-go]:hover{border-color:var(--bd)}
+.kpi small{display:block;color:var(--mut);font-size:12px;font-weight:600}
+.kpi b{display:block;font:500 38px/1.15 'Cormorant Garamond',serif;margin:5px 0 1px}
+.kpi span{font-size:12px;color:var(--mut)}.kpi.acc b{color:var(--bd)}.kpi.wa b{color:var(--wa)}
+.g2{display:grid;grid-template-columns:1.2fr 1fr;gap:18px;align-items:start}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.bar{height:7px;background:var(--g1);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--bd);border-radius:9px}
+.bar.ok i{background:var(--ok)}
+.row{display:grid;grid-template-columns:58px 1fr 110px 64px;gap:14px;align-items:center;padding:10px 8px;border-bottom:1px solid var(--g1);cursor:pointer;border-radius:8px}
+.row:hover{background:var(--g1)}.row:last-child{border-bottom:0}
+.row .o{font:500 21px/1 'Cormorant Garamond',serif}.row .n{font-weight:700}.row .m{font-size:12px;color:var(--mut)}.row .c{text-align:right;font-weight:700;font-size:13px}
+.tag{display:inline-block;font:700 9.5px/1 Manrope;letter-spacing:.1em;text-transform:uppercase;padding:4px 7px;border-radius:6px;background:var(--bd-soft);color:var(--bd)}
+.tag.p{background:var(--g1);color:#4b4546}
+.pill{display:inline-block;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--g1);color:var(--mut);white-space:nowrap}
+.pill.ok{background:var(--ok-soft);color:var(--ok)}.pill.no{background:#fbeef0;color:var(--bd)}.pill.w{background:var(--warn-soft);color:var(--warn)}
+.feed{list-style:none;margin:0;padding:0}
+.feed li{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--g1);align-items:center}.feed li:last-child{border:0}
+.av{width:36px;height:36px;border-radius:50%;background:var(--bd-soft);color:var(--bd);display:grid;place-items:center;font-weight:700;font-size:12.5px;flex:none}
+.av.big{width:64px;height:64px;font:500 26px 'Cormorant Garamond',serif}
+.t{font-size:12px;color:var(--mut)}
+.empty{padding:22px;text-align:center;color:var(--mut)}
+.todo li{cursor:pointer}.todo li:hover b{color:var(--bd)}
+.todo .ic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;flex:none}
+
+.wk{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.wk b{font:500 22px 'Cormorant Garamond',serif;min-width:200px;text-align:center}
+.cal{overflow-x:auto}
+.cal table{border-collapse:separate;border-spacing:6px;width:100%;min-width:820px}
+.cal th{font-size:12px;font-weight:700;color:var(--mut);text-align:left;padding:4px 6px}
+.cal th.today,.cal th.today b{color:var(--bd)}
+.cal th b{display:block;font:500 22px/1 'Cormorant Garamond',serif;color:var(--ink)}
+.cal td.h{font:500 20px 'Cormorant Garamond',serif;color:var(--mut);width:60px;vertical-align:top;padding-top:10px}
+.cal td{vertical-align:top}
+.cal .sep td{padding:4px 0}.cal .sep span{display:block;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--mut);font-weight:700;border-top:1px dashed var(--g3);padding-top:8px}
+.chip{display:block;width:100%;text-align:left;border:1px solid var(--g2);background:#fff;border-radius:10px;padding:7px 9px;margin-bottom:5px;cursor:pointer;transition:.15s}
+.chip:hover{border-color:var(--bd)}
+.chip .l1{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:700;gap:4px}
+.chip .bar{height:5px;margin-top:6px}
+.chip.full{background:var(--bd-soft);border-color:#ead4d9}
+.chip.chiusa{opacity:.55;background:var(--g1)}
+.chip.past{opacity:.6}
+.chip .att{font-size:10px;color:var(--warn);font-weight:700}
+.cal .closed{font-size:12px;color:var(--mut);padding:10px;background:var(--g1);border-radius:10px;text-align:center}
+
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;align-items:end}
+.filters .fld{margin:0;min-width:140px}.filters .fld.grow{flex:1;min-width:200px}
+.tbl{width:100%;border-collapse:collapse;font-size:13.5px}
+.tbl th{text-align:left;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);font-weight:700;padding:10px;border-bottom:1px solid var(--g2);background:#fff}
+.tbl td{padding:10px;border-bottom:1px solid var(--g1);vertical-align:middle}
+.tbl tr.cl{cursor:pointer}.tbl tr.cl:hover td{background:#fbfafa}
+.tbl .r{text-align:right;white-space:nowrap}
+.tbl tfoot td{font-weight:700;border-top:1px solid var(--g2)}
+.tw{overflow-x:auto}
+.muted{color:var(--mut);font-size:12.5px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.tabs button{border:1px solid var(--g2);background:#fff;border-radius:99px;padding:8px 15px;font-weight:600;cursor:pointer;color:var(--mut);font-size:13px}
+.tabs button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.tabs button .cnt{display:inline-block;margin-left:6px;background:var(--bd);color:#fff;border-radius:99px;font-size:10.5px;padding:0 6px}
+.tbl input[type=number]{width:76px;padding:7px 9px;border:1px solid var(--g3);border-radius:8px}
+.tbl input[type=text],.tbl select{padding:7px 9px;border:1px solid var(--g3);border-radius:8px;background:#fff;min-width:120px}
+.sw{position:relative;display:inline-block;width:40px;height:23px}
+.sw input{opacity:0;width:0;height:0}.sw span{position:absolute;inset:0;background:var(--g3);border-radius:99px;cursor:pointer;transition:.2s}
+.sw span:before{content:"";position:absolute;width:17px;height:17px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s}
+.sw input:checked+span{background:var(--bd)}.sw input:checked+span:before{transform:translateX(17px)}
+
+/* scheda cliente */
+.shead{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.shead h1{font-size:40px}.shead .meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.sgrid{display:grid;grid-template-columns:1fr 1.3fr;gap:18px;align-items:start;margin-top:20px}
+.dl{display:grid;grid-template-columns:130px 1fr;gap:8px 14px;font-size:14px}
+.dl dt{color:var(--mut);font-size:12.5px;padding-top:2px}.dl dd{margin:0;font-weight:600;word-break:break-word}
+.tessera{position:relative;aspect-ratio:1.586;border-radius:16px;background:linear-gradient(135deg,#7d2235 0%,#5a1424 50%,#3d0b16 100%);color:#fff;padding:22px 24px;overflow:hidden;box-shadow:0 24px 50px -28px rgba(74,15,28,.7);max-width:420px}
+.tessera:after{content:"";position:absolute;right:-70px;top:-70px;width:220px;height:220px;border-radius:50%;border:1px solid rgba(255,255,255,.15);box-shadow:0 0 0 30px rgba(255,255,255,.03)}
+.tessera .t1 b{font:500 24px/1 'Cormorant Garamond',serif;letter-spacing:.08em}.tessera .t1 small{display:block;font-size:8px;letter-spacing:.3em;text-transform:uppercase;opacity:.7;margin-top:5px;font-weight:600}
+.tessera .nm{position:absolute;left:24px;bottom:20px}.tessera .nm small,.tessera .no small{display:block;font-size:8px;letter-spacing:.28em;text-transform:uppercase;opacity:.65;font-weight:600}
+.tessera .nm b{display:block;font:500 22px/1.2 'Cormorant Garamond',serif;margin-top:2px}
+.tessera .no{position:absolute;right:24px;bottom:20px;text-align:right;font-size:12px;letter-spacing:.16em;font-weight:600}
+.tessera .sc{position:absolute;right:24px;top:22px;font-size:10px;letter-spacing:.14em;text-align:right}
+.tessera .bc{position:absolute;right:24px;top:66px;display:flex;gap:1.5px;height:26px;opacity:.85}.tessera .bc i{background:#fff;display:block}
+.pk{border:1px solid var(--g2);border-radius:12px;padding:12px 14px;margin-bottom:8px}
+.pk .l1{display:flex;justify-content:space-between;gap:8px;align-items:center;font-weight:700}
+.pk .bar{margin:8px 0 5px}
+.pk.old{opacity:.6}
+.stat{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:10px;background:var(--g1);font-size:13.5px;margin-bottom:8px}
+.stat.ok{background:var(--ok-soft);color:var(--ok)}.stat.scade{background:var(--warn-soft);color:var(--warn)}.stat.scaduto,.stat.manca{background:#fbeef0;color:var(--bd)}
+.stat b{font-weight:700}
+
+.ov{position:fixed;inset:0;background:rgba(42,37,38,.35);display:none;align-items:flex-start;justify-content:center;z-index:50;padding:40px 16px;overflow:auto}
+.ov.on{display:flex}
+.mod{background:#fff;border-radius:18px;width:min(640px,100%);padding:26px;position:relative;box-shadow:0 30px 80px -30px rgba(0,0,0,.4)}
+.mod .x{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;border:0;background:var(--g1);font-size:20px;cursor:pointer;color:var(--mut)}
+.mod h2{font-size:32px;margin-bottom:4px;padding-right:40px}
+.info{display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--mut);font-size:13px;margin:6px 0 16px}.info b{color:var(--ink)}
+.plist{list-style:none;margin:14px 0;padding:0;border:1px solid var(--g2);border-radius:12px}
+.plist li{display:flex;align-items:center;gap:10px;padding:9px 12px;border-bottom:1px solid var(--g1);flex-wrap:wrap}.plist li:last-child{border:0}
+.plist .nm{flex:1;min-width:150px;cursor:pointer}.plist .nm b{display:block;font-weight:700}.plist .nm span{font-size:12px;color:var(--mut)}
+.plist input[type=checkbox]{width:18px;height:18px;accent-color:var(--ok)}
+.plist .num{width:22px;color:var(--mut);font-size:12px;text-align:center}
+.addp{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:end;background:var(--g1);border-radius:12px;padding:12px}
+.addp .fld{margin:0}
+.msg{font-size:13px;padding:9px 12px;border-radius:9px;margin-top:10px;display:none}
+.msg.e{display:block;background:#fbeef0;color:var(--bd)}.msg.k{display:block;background:var(--ok-soft);color:var(--ok)}
+.mfoot{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:16px;padding-top:16px;border-top:1px solid var(--g2)}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px;margin:12px 0}
+.slots button{border:1px solid var(--g2);background:#fff;border-radius:10px;padding:10px;text-align:left;cursor:pointer}
+.slots button.on{border-color:var(--bd);background:var(--bd-soft)}
+.slots button:disabled{opacity:.45;cursor:not-allowed}
+.slots b{display:block}.slots span{font-size:12px;color:var(--mut)}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.srch{position:relative}.srch .res{position:absolute;left:0;right:0;top:100%;background:#fff;border:1px solid var(--g2);border-radius:10px;box-shadow:0 18px 30px -18px rgba(0,0,0,.3);z-index:5;max-height:240px;overflow:auto}
+.srch .res div{padding:9px 12px;cursor:pointer;border-bottom:1px solid var(--g1)}.srch .res div:hover{background:var(--g1)}
+.wabox{background:#f0f7f2;border:1px solid #d6eadc;border-radius:12px;padding:12px 14px;font-size:13.5px;white-space:pre-wrap;margin:10px 0}
+.hint{background:var(--g1);border-radius:12px;padding:12px 14px;font-size:13px;color:var(--mut);margin-bottom:16px}
+
+.toast{position:fixed;right:20px;bottom:20px;z-index:80;display:flex;flex-direction:column;gap:10px}
+.toast div{background:#fff;border:1px solid var(--g2);border-left:4px solid var(--bd);border-radius:12px;padding:12px 16px;box-shadow:0 20px 40px -20px rgba(0,0,0,.35);font-size:13.5px;max-width:350px;animation:tin .35s}
+.toast div.g{border-left-color:var(--wa)}
+.toast div b{display:block}
+@keyframes tin{from{transform:translateY(12px);opacity:0}}
+.ricw{border:1px solid var(--g2);border-radius:12px;padding:6px;background:var(--g1);margin:6px 0 4px;overflow:auto}
+.ric{position:relative;background:#fff;color:#2a2526;padding:26px 28px;font-size:13px;line-height:1.45;border-radius:8px;overflow:hidden}
+.ric-h{display:flex;justify-content:space-between;gap:18px;border-bottom:2px solid var(--bd);padding-bottom:14px;margin-bottom:14px}
+.ric-h b{display:block;font:500 22px/1.15 'Cormorant Garamond',serif;color:var(--bd)}
+.ric-h span{display:block;font-size:11.5px;color:#716a6b}
+.ric-n{text-align:right;flex:none}.ric-n small{display:block;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#716a6b;font-weight:700}.ric-n b{font:500 26px 'Cormorant Garamond',serif;color:#2a2526}
+.ric-b p{margin:10px 0 2px;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#716a6b;font-weight:700}
+.ric-l{font-size:15px;font-weight:600;border-bottom:1px dotted #bbb;padding-bottom:3px}
+.ric-s{font-size:12px;color:#716a6b;margin-top:2px}
+.ric-imp{font:500 30px 'Cormorant Garamond',serif;color:var(--bd)}.ric-imp span{font:400 13px Manrope;color:#2a2526}
+.ric-f{display:flex;gap:16px;align-items:flex-end;margin-top:18px;padding-top:12px;border-top:1px solid #e5e2e1;flex-wrap:wrap}
+.ric-dic{flex:1 1 260px;font-size:10.5px;color:#716a6b}
+.ric-bollo{width:74px;height:84px;border:1px dashed #a69f9d;display:grid;place-items:center;text-align:center;font-size:9.5px;color:#a69f9d;flex:none}
+.ric-firma{display:flex;flex-direction:column;gap:22px;text-align:right;font-size:12px;flex:none;min-width:150px}.ric-firma span:last-child{border-top:1px solid #2a2526;padding-top:4px}
+.ric-demo{margin-top:12px;font-size:9.5px;color:#a69f9d;text-align:center;letter-spacing:.08em}
+.ric-ann{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-18deg);font:700 54px Manrope;color:rgba(107,26,43,.16);letter-spacing:.1em;pointer-events:none}
+.ric.copia:before{content:"Copia per l'associazione";position:absolute;left:28px;bottom:8px;font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:#a69f9d}
+#stampa{display:none}
+
+@media (max-width:1150px){.kpis{grid-template-columns:1fr 1fr}.g2,.sgrid{grid-template-columns:1fr}.g3{grid-template-columns:1fr}}
+.mbar{display:none}.velo{display:none}
+@media (max-width:860px){
+  html,body{overflow-x:hidden;max-width:100%}
+  #login{grid-template-columns:1fr}#login .ph{display:none}
+  #app.on{display:block}
+  .mbar{display:flex;position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid var(--g2);align-items:center;gap:10px;padding:8px 12px;height:56px}
+  .mbar svg.mlogo{width:32px;height:32px;color:var(--bd);flex:none}
+  .mbar b{font:500 21px/1 'Cormorant Garamond',serif;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .mbar .cntm{background:var(--bd);color:#fff;border-radius:99px;font-size:11px;font-weight:700;padding:1px 7px}
+  .mbar button{border:0;background:var(--g1);width:42px;height:42px;border-radius:10px;display:grid;place-items:center;cursor:pointer;flex:none}
+  .mbar button span{display:block;width:18px;height:1.6px;background:var(--ink);box-shadow:0 -5.5px 0 var(--ink),0 5.5px 0 var(--ink)}
+  aside{position:fixed;left:0;top:0;bottom:0;width:min(300px,84vw);height:100%;z-index:60;transform:translateX(-102%);transition:transform .35s cubic-bezier(.2,.8,.2,1);box-shadow:20px 0 50px -20px rgba(0,0,0,.35);overflow-y:auto}
+  body.menu-on aside{transform:none}
+  .velo{position:fixed;inset:0;background:rgba(42,37,38,.35);z-index:55;display:none}
+  body.menu-on .velo{display:block}
+  .side-foot{display:block}
+  main{padding:16px 12px 70px}
+  .topb{margin-bottom:16px}.topb h1{font-size:30px}.topb .acts{width:100%}.topb .acts .btn{flex:1;justify-content:center}
+  .kpis{grid-template-columns:1fr 1fr;gap:10px}.kpi{padding:12px 14px}.kpi b{font-size:30px}
+  .g2,.g3,.sgrid{grid-template-columns:1fr}
+  .card{padding:16px;border-radius:14px}
+  .addp,.f2{grid-template-columns:1fr}
+  .row{grid-template-columns:50px 1fr 56px;gap:10px}.row .bar{display:none}
+  .dl{grid-template-columns:1fr;gap:2px}.dl dd{margin-bottom:8px}
+  .filters .fld,.filters .fld.grow{min-width:0;flex:1 1 140px}
+  .tw{overflow:visible}
+  /* tabelle trasformate in schede */
+  .tbl,.tbl tbody,.tbl tr,.tbl td,.tbl tfoot{display:block;width:100%}
+  .tbl tr.hd{display:none}
+  .tbl tr{border:1px solid var(--g2);border-radius:12px;padding:8px 12px;margin-bottom:10px;background:#fff}
+  .tbl td{border:0;padding:5px 0;display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:right;min-height:30px}
+  .tbl td:before{content:attr(data-l);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);font-weight:700;text-align:left;flex:none}
+  .tbl td[data-l=""]:before{display:none}
+  .tbl td.r{justify-content:flex-end;flex-wrap:wrap;gap:6px}
+  .tbl td.t{max-width:none!important;text-align:left;display:block}
+  .tbl td.t:before{display:block;margin-bottom:3px}
+  .tbl tr.cl:hover td{background:transparent}
+  .tbl input[type=text],.tbl select{min-width:0;width:60%}
+  .tbl tfoot tr{background:var(--bd-soft)}
+  /* calendario a giorni */
+  .calm .dtabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:12px;scrollbar-width:none}.calm .dtabs::-webkit-scrollbar{display:none}
+  .calm .dtabs button{flex:0 0 auto;border:1px solid var(--g2);background:#fff;border-radius:12px;width:54px;padding:6px 0;text-align:center;cursor:pointer;font-size:11px;font-weight:700;color:var(--mut)}
+  .calm .dtabs button b{display:block;font:500 21px/1.1 'Cormorant Garamond',serif;color:var(--ink)}
+  .calm .dtabs button.on{background:var(--bd);border-color:var(--bd);color:#fff}.calm .dtabs button.on b{color:#fff}
+  .calm .fh{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--mut);font-weight:700;margin:14px 0 6px}
+  .wk{width:100%;justify-content:space-between}.wk b{min-width:0;font-size:18px;flex:1}
+  .ov{padding:0;align-items:flex-end}
+  .mod{border-radius:18px 18px 0 0;width:100%!important;max-height:92vh;overflow-y:auto;padding:22px 16px}
+  .plist li{gap:8px}.plist .nm{min-width:0;flex:1 1 60%}
+  .shead h1{font-size:30px}.av.big{width:52px;height:52px;font-size:21px}
+  .tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}.tabs button{flex:0 0 auto}
+  .toast{left:12px;right:12px;bottom:12px}.toast div{max-width:none}
+  .ric{padding:16px 14px}.ric-h{flex-direction:column}.ric-n{text-align:left}
+  .tessera{padding:16px 18px}.tessera .nm{left:18px;bottom:14px}.tessera .no{right:18px;bottom:14px}.tessera .sc{right:18px;top:16px}.tessera .bc{right:18px;top:56px}.tessera .nm b{font-size:18px}
+}
+@media print{
+  body{background:#fff}body>*:not(#stampa){display:none!important}
+  #stampa{display:block;font:12px/1.45 Manrope,sans-serif;color:#000}
+  #stampa h1{font:500 26px 'Cormorant Garamond',serif;margin:0 0 4px}
+  #stampa .sub{color:#555;margin-bottom:14px}
+  #stampa table{width:100%;border-collapse:collapse}#stampa th,#stampa td{border-bottom:1px solid #ccc;padding:6px 5px;text-align:left}
+  #stampa th{font-size:10px;text-transform:uppercase;letter-spacing:.05em;color:#555}
+  #stampa .box{display:inline-block;width:13px;height:13px;border:1px solid #444}
+  #stampa .tessera{width:85.6mm;height:54mm;max-width:none;aspect-ratio:auto;-webkit-print-color-adjust:exact;print-color-adjust:exact;box-shadow:none}
+  #stampa .ric{border:1px solid #ccc;border-radius:0;padding:18px 22px;-webkit-print-color-adjust:exact;print-color-adjust:exact;page-break-inside:avoid}
+  #stampa .taglio{border-top:1px dashed #999;margin:10px 0}
+  #stampa .ric-h{flex-direction:row!important}#stampa .ric-n{text-align:right!important}
+  #stampa .ric{padding:14px 20px!important;font-size:11.5px}#stampa .ric-b p{margin:6px 0 1px}#stampa .ric-imp{font-size:24px}#stampa .ric-f{margin-top:10px;padding-top:8px}#stampa .ric-firma{gap:14px}#stampa .ric-bollo{height:64px}
+  @page{margin:14mm}
+}
+</style>
+</head>
+<body>
+
+<div id="login">
+  <div class="ph"><div>Il gestionale del tuo studio, elegante come le tue classi.</div></div>
+  <div class="side"><div class="lcard">
+    <div class="lg"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22.5" fill="none" stroke="currentColor" stroke-width=".9"/><path d="M11 29.5h26" stroke="currentColor" stroke-width=".9"/><circle cx="24" cy="21.5" r="6.5" fill="currentColor"/></svg><div><b>Equilibrio</b><small>Gestionale dello studio</small></div></div>
+    <h1>Bentornato</h1>
+    <p>Accedi per gestire classi, soci e prenotazioni.</p>
+    <label class="fld">Email<input value="segreteria@equilibrio-demo.it" readonly></label>
+    <label class="fld">Password<input type="password" value="demodemo" readonly></label>
+    <button class="btn btn-p" id="entra">Entra nel gestionale</button>
+    <div class="demo">Versione dimostrativa Central Court: puoi provare tutto liberamente. I dati restano nel tuo browser.</div>
+  </div></div>
+</div>
+
+<div id="app">
+  <div class="mbar"><svg class="mlogo" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22.5" fill="none" stroke="currentColor" stroke-width=".9"/><path d="M11 29.5h26" stroke="currentColor" stroke-width=".9"/><circle cx="24" cy="21.5" r="6.5" fill="currentColor"/></svg><b id="mtit">Panoramica</b><span class="cntm" id="mcnt" style="display:none"></span><button id="mbur" aria-label="Menu"><span></span></button></div>
+  <div class="velo" id="velo"></div>
+  <aside>
+    <div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22.5" fill="none" stroke="currentColor" stroke-width=".9"/><path d="M11 29.5h26" stroke="currentColor" stroke-width=".9"/><circle cx="24" cy="21.5" r="6.5" fill="currentColor"/></svg><div><b>Equilibrio</b><small>Gestionale</small></div></div>
+    <nav class="menu" id="menu"></nav>
+    <div class="side-foot">
+      <a href="../" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M14 3h7v7M10 14L21 3M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/></svg>Apri il sito dello studio</a>
+      Demo Central Court · Reformer &amp; Pilates
+    </div>
+  </aside>
+  <main id="main"></main>
+</div>
+
+<div class="ov" id="ov"><div class="mod" id="modBox"><button class="x" id="x" aria-label="Chiudi">×</button><div id="mb"></div></div></div>
+<div class="toast" id="toast"></div>
+<div id="stampa"></div>
+
+<script src="../dati.js?v=1"></script>
+<script>
+(function(){
+var st=EQ.load(),oggi=EQ.oggi(),view='panoramica',param=null,wkStart=lunedi(oggi),filtroGiorno=1,nuove=0,storia=[];
+var main=document.getElementById('main');
+var WA='<svg class="wa-ic" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>';
+var MENU=[['gr','Studio'],['panoramica','Panoramica','<rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/>'],
+ ['calendario','Calendario classi','<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>'],
+ ['prenotazioni','Prenotazioni','<path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/>'],
+ ['whatsapp','WhatsApp','<path d="M20.5 3.5A11 11 0 0 0 3.3 17.2L2 22l4.9-1.3A11 11 0 1 0 20.5 3.5z"/>'],
+ ['attesa','Lista d\'attesa','<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'],
+ ['gr','Soci'],['clienti','Clienti','<circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M16 4a4 4 0 0 1 0 8M22 21c0-3-2-5-4-5.6"/>'],
+ ['tessere','Tessere soci','<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/>'],
+ ['scadenze','Scadenze','<path d="M12 9v4M12 17h.01M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/>'],
+ ['gr','Amministrazione'],['pacchetti','Pacchetti e listino','<path d="M21 8l-9-5-9 5 9 5 9-5zM3 8v8l9 5 9-5V8"/>'],
+ ['incassi','Pagamenti e ricevute','<path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>'],
+ ['classi','Classi e orari','<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18"/>'],
+ ['istruttori','Insegnanti','<circle cx="12" cy="7" r="4"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/>'],
+ ['impostazioni','Impostazioni','<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/>']];
+
+function lunedi(d){var w=EQ.dow(d);return EQ.addDays(d,w===0?-6:1-w);}
+function seedAll(){var ch=false;for(var i=-7;i<=13;i++)if(EQ.ensureSeed(st,EQ.addDays(oggi,i)))ch=true;if(ch)EQ.save(st);}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function ini(c){if(!c)return '?';return (((c.nome||' ')[0]||'')+((c.cognome||' ')[0]||'')).toUpperCase()}
+function pct(a,b){return b?Math.round(a/b*100):0}
+function cap1(s){return s.replace(/^./,function(c){return c.toUpperCase()})}
+function quando(ts){var m=Math.round((Date.now()-ts)/60000);if(m<1)return 'adesso';if(m<60)return m+' min fa';var h=Math.round(m/60);if(h<24)return h+' h fa';return Math.round(h/24)+' g fa';}
+function tagT(t){return '<span class="tag'+(t==='pilates'?' p':'')+'">'+EQ.TIPI[t].sigla+'</span>'}
+function classeDi(p){var t=EQ.trovaTemplate(st,p.cid);return t?{nomeTipo:EQ.TIPI[t.tipo].nome,ora:t.ora,tipo:t.tipo,sala:EQ.TIPI[t.tipo].sala,istr:t.istr}:null;}
+function cl(id){return EQ.cliente(st,id)}
+function nome(id){return EQ.nomeCompleto(cl(id))}
+function stampa(titolo,sub,html){var s=document.getElementById('stampa');s.innerHTML='<h1>'+titolo+'</h1><div class="sub">'+sub+' · Equilibrio Reformer &amp; Pilates Studio · stampato il '+EQ.fmtDataCorta(oggi)+'</div>'+html;window.print();}
+function toast(t,m,g){var d=document.createElement('div');if(g)d.className='g';d.innerHTML='<b>'+esc(t)+'</b>'+esc(m||'');document.getElementById('toast').appendChild(d);setTimeout(function(){d.remove()},4800);}
+function pStato(s){return {ok:'ok',scade:'w',scaduto:'no',manca:'no'}[s.k]}
+function tessStato(c){return EQ.statoScadenza(c.tessera.scadenza)}
+function certStato(c){return EQ.statoScadenza(c.certificato)}
+function pacchettiAttivi(c){return EQ.pacchetti(st,c.id).filter(function(p){return !p.annullato&&p.al>=oggi&&p.usati<p.ingressi})}
+
+/* WhatsApp: il messaggio è già scritto, basta un tocco */
+function waBtn(tel,txt,label,azione,sent){return '<a class="btn btn-s btn-wa'+(sent?' sent':'')+'" target="_blank" rel="noopener" href="'+EQ.waUrl(tel,txt)+'"'+(azione?' data-wa="'+azione+'"':'')+'>'+WA+(label||'WhatsApp')+'</a>';}
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-wa]');if(!a)return;var k=a.dataset.wa.split(':'),id=k[1];
+  if(k[0]==='conf'||k[0]==='prom'){st.pren.forEach(function(p){if(p.id==id){if(k[0]==='conf')p.waConferma=true;else p.waPromemoria=true;}})}
+  if(k[0]==='att')st.attesa.forEach(function(x){if(x.id==id)x.avvisato=Date.now()});
+  if(k[0]==='tess'||k[0]==='cert'){var c=cl(id);if(c)c[k[0]==='tess'?'avvisoTessera':'avvisoCert']=oggi;}
+  EQ.save(st);a.classList.add('sent');setTimeout(function(){updCnt();if(view!=='cliente')render()},400);});
+
+/* contatori del menu */
+function daConfermare(){return st.pren.filter(function(p){return p.stato==='confermata'&&!p.waConferma&&p.data>=oggi})}
+function promemoriaDomani(){var d=EQ.addDays(oggi,1);return st.pren.filter(function(p){return p.stato==='confermata'&&p.data===d&&!p.waPromemoria})}
+function attesaConPosto(){return st.attesa.filter(function(a){return a.stato==='in attesa'&&a.data>=oggi&&EQ.prenotati(st,a.data,a.cid)<(EQ.trovaTemplate(st,a.cid)||{cap:0}).cap})}
+function scadenze(){var out=[];st.clienti.forEach(function(c){var t=tessStato(c),k=certStato(c);if(t.k!=='ok')out.push({c:c,tipo:'tess',s:t});if(k.k!=='ok')out.push({c:c,tipo:'cert',s:k});});return out;}
+function renderMenu(){
+  var cnt={incassi:daIncassare().length,whatsapp:daConfermare().length+promemoriaDomani().length,attesa:attesaConPosto().length,scadenze:scadenze().filter(function(x){return x.s.k!=='manca'||x.tipo==='tess'}).length,prenotazioni:nuove};
+  document.getElementById('menu').innerHTML=MENU.map(function(m){if(m[0]==='gr')return '<div class="gr">'+m[1]+'</div>';
+    return '<button data-v="'+m[0]+'" class="'+((view===m[0]||(view==='cliente'&&m[0]==='clienti'))?'on':'')+'"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">'+m[2]+'</svg>'+m[1]+(cnt[m[0]]?'<span class="cnt'+(m[0]==='whatsapp'?' g':'')+'">'+cnt[m[0]]+'</span>':'')+'</button>'}).join('');
+  document.querySelectorAll('#menu button').forEach(function(b){b.onclick=function(){document.body.classList.remove('menu-on');go(b.dataset.v)}});
+  var tit={cliente:'Scheda socio'};MENU.forEach(function(m){if(m[0]!=='gr')tit[m[0]]=m[1]});document.getElementById('mtit').textContent=tit[view]||'Equilibrio';
+  var tot=(cnt.whatsapp||0)+(cnt.attesa||0)+(cnt.prenotazioni||0),mc=document.getElementById('mcnt');mc.style.display=tot?'inline-block':'none';mc.textContent=tot;
+}
+function updCnt(){renderMenu();}
+
+/* login */
+document.getElementById('entra').onclick=function(){try{sessionStorage.setItem('eq_g2','1')}catch(e){}entra();};
+function ripara(){var ok=false;try{if(!Array.isArray(st.clienti)||!Array.isArray(st.pren)||!Array.isArray(st.template))throw 0;var ids={};st.clienti.forEach(function(c){ids[c.id]=1;if(!c.tessera)c.tessera={numero:EQ.nuovoNumeroTessera(st),emessa:oggi,scadenza:EQ.addDays(oggi,365)};c.email=c.email||'';c.tel=c.tel||'';c.nome=c.nome||'';c.cognome=c.cognome||'';});
+  st.pren=st.pren.filter(function(p){return ids[p.clienteId]&&EQ.trovaTemplate(st,p.cid)});st.attesa=(st.attesa||[]).filter(function(a){return ids[a.clienteId]&&EQ.trovaTemplate(st,a.cid)});st.pacchetti=st.pacchetti||[];st.pagamenti=(st.pagamenti||[]).filter(function(p){return ids[p.clienteId]});st.msg=st.msg||JSON.parse(JSON.stringify(EQ.MSG));st.seqRicevuta=st.seqRicevuta||{};st.pagamenti.forEach(function(p){if(!p.ricevuta){var an=p.data.slice(0,4);st.seqRicevuta[an]=(st.seqRicevuta[an]||0)+1;p.ricevuta=st.seqRicevuta[an]+'/'+an;}});st.istruttori=st.istruttori||[];st.listino=st.listino||[];ok=true;}catch(e){}
+  if(!ok)st=EQ.reset();EQ.save(st);}
+function entra(){ripara();document.getElementById('login').style.display='none';document.getElementById('app').classList.add('on');seedAll();go('panoramica');}
+
+function go(v,p,noHist){if(!noHist&&view)storia.push([view,param]);view=v;param=p||null;if(v==='prenotazioni')nuove=0;render();scrollTo(0,0);}
+function indietro(){var s=storia.pop();if(s)go(s[0],s[1],true);else go('clienti',null,true);}
+document.getElementById('mbur').onclick=function(){document.body.classList.toggle('menu-on')};document.getElementById('velo').onclick=function(){document.body.classList.remove('menu-on')};
+function etichette(){main.querySelectorAll('table.tbl').forEach(function(t){var hr=null,lab=[];[].forEach.call(t.rows,function(r){if(r.querySelector('th')){hr=r;r.classList.add('hd');lab=[].map.call(r.cells,function(c){return c.textContent.trim()})}else[].forEach.call(r.cells,function(c,i){if(!c.hasAttribute('data-l'))c.setAttribute('data-l',c.colSpan>1?'':(lab[i]||''))})})});}
+var mq=matchMedia('(max-width:860px)');mq.addEventListener&&mq.addEventListener('change',function(){if(document.getElementById('app').classList.contains('on'))render()});
+function render(){try{renderMenu();({panoramica:vPan,calendario:vCal,prenotazioni:vPren,whatsapp:vWa,attesa:vAttesa,clienti:vClienti,cliente:vCliente,tessere:vTessere,scadenze:vScad,pacchetti:vPacchetti,incassi:vIncassi,classi:vClassi,istruttori:vIstr,impostazioni:vImp})[view]();bindCommon();etichette();}catch(err){mostraErrore(err);}}
+function mostraErrore(err){main.innerHTML='<div class="card" style="margin-top:10px"><h3>Questa sezione non si è caricata</h3><p class="muted">I dati di prova salvati su questo dispositivo sembrano danneggiati. Puoi ripristinarli: la demo riparte con i dati di esempio.</p><button class="btn btn-p" id="fixdemo">Ripristina i dati della demo</button><p class="muted" style="margin-top:14px;font-size:11px">Dettaglio: '+esc(err&&err.message||err)+'</p></div>';document.getElementById('fixdemo').onclick=function(){st=EQ.reset();seedAll();go('panoramica');};}
+function bindCommon(){
+  main.querySelectorAll('[data-k]').forEach(function(x){x.onclick=function(){apriClasse(x.dataset.k)}});
+  main.querySelectorAll('[data-go]').forEach(function(x){x.onclick=function(e){if(e.target.closest('a[href^="http"]'))return;e.preventDefault();go(x.dataset.go,x.dataset.p)}});
+  main.querySelectorAll('[data-cli]').forEach(function(x){x.onclick=function(e){if(e.target.closest('a,button:not([data-cli]),input'))return;go('cliente',x.dataset.cli)}});
+}
+
+/* ---------- PANORAMICA ---------- */
+function vPan(){
+  var cls=EQ.classi(st,oggi),posti=0,pren=0;cls.forEach(function(c){if(!c.chiusa){posti+=c.cap;pren+=c.prenotati}});
+  var mese=oggi.slice(0,7),inc=0;st.pagamenti.forEach(function(p){if(p.data.slice(0,7)===mese&&!p.annullata)inc+=p.importo});
+  var conf=daConfermare(),prom=promemoriaDomani(),att=attesaConPosto(),sc=scadenze().filter(function(x){return x.s.k==='scade'||x.s.k==='scaduto'});
+  var ora=new Date().getHours(),saluto=ora<13?'Buongiorno':ora<18?'Buon pomeriggio':'Buonasera';
+  var h='<div class="topb"><div><h1>'+saluto+'</h1><p>'+cap1(EQ.fmtData(oggi))+' · panoramica dello studio</p></div><div class="acts"><button class="btn" id="nuovoC">+ Nuovo socio</button><button class="btn btn-p" id="nuovaP">+ Nuova prenotazione</button></div></div>';
+  h+='<div class="kpis"><div class="kpi acc" data-go="calendario"><small>Classi di oggi</small><b>'+cls.filter(function(c){return !c.chiusa}).length+'</b><span>'+pren+' iscritti su '+posti+' posti · '+pct(pren,posti)+'%</span></div>'+
+     '<div class="kpi wa" data-go="whatsapp"><small>Conferme WhatsApp da inviare</small><b>'+conf.length+'</b><span>'+prom.length+' promemoria per domani</span></div>'+
+     '<div class="kpi" data-go="incassi"><small>Incassi di '+EQ.MESI[+mese.slice(5)-1]+'</small><b>'+EQ.euro(inc)+'</b><span>pacchetti e tessere</span></div>'+
+     '<div class="kpi" data-go="clienti"><small>Soci</small><b>'+st.clienti.length+'</b><span>'+st.clienti.filter(function(c){return tessStato(c).k!=='scaduto'}).length+' con tessera valida</span></div></div>';
+  h+='<div class="g2"><div class="card"><h3>Classi di oggi <small>clicca per iscritti e presenze</small></h3>';
+  if(!cls.length)h+='<div class="empty">Oggi lo studio è chiuso.</div>';
+  cls.forEach(function(c){h+='<div class="row" data-k="'+c.key+'" style="'+(c.passata?'opacity:.55':'')+'"><div class="o">'+c.ora+'</div><div><div class="n">'+tagT(c.tipo)+' '+c.nomeTipo+'</div><div class="m">'+esc(c.livello)+' · '+esc(c.istr)+(c.chiusa?' · <b style="color:var(--bd)">annullata</b>':'')+(c.attesa?' · <b style="color:var(--warn)">'+c.attesa+' in attesa</b>':'')+'</div></div><div class="bar'+(c.liberi?' ok':'')+'"><i style="width:'+pct(c.prenotati,c.cap)+'%"></i></div><div class="c">'+c.prenotati+'/'+c.cap+'</div></div>'});
+  h+='</div><div><div class="card"><h3>Da fare oggi</h3><ul class="feed todo">';
+  function td(ic,col,t,s,goV){return '<li data-go="'+goV+'"><div class="ic" style="background:'+col[0]+';color:'+col[1]+'">'+ic+'</div><div style="flex:1"><b>'+t+'</b><div class="t">'+s+'</div></div><span class="t">›</span></li>'}
+  var n=0;
+  if(conf.length){n++;h+=td(WA,['var(--ok-soft)','var(--wa)'],conf.length+(conf.length===1?' conferma da inviare':' conferme da inviare'),'Prenotazioni nuove: un tocco e il messaggio è pronto','whatsapp');}
+  if(prom.length){n++;h+=td(WA,['var(--ok-soft)','var(--wa)'],prom.length+' promemoria per domani','Ricorda ali soci la classe di domani','whatsapp');}
+  if(att.length){n++;h+=td('⏳',['var(--warn-soft)','var(--warn)'],att.length+(att.length===1?' socio in attesa con posto libero':' soci in attesa con posto libero'),'Avvisa chi è in lista che si è liberato un posto','attesa');}
+  if(sc.length){n++;h+=td('!',['#fbeef0','var(--bd)'],sc.length+(sc.length===1?' scadenza da gestire':' scadenze da gestire'),'Tessere e certificati scaduti o in scadenza','scadenze');}
+  if(!n)h+='<li class="t" style="justify-content:center;padding:18px">Tutto in ordine. ✓</li>';
+  h+='</ul></div><div class="card"><h3>Ultime prenotazioni <small><a href="#" data-go="prenotazioni">vedi tutte</a></small></h3><ul class="feed">';
+  st.pren.slice().sort(function(a,b){return b.ts-a.ts}).slice(0,6).forEach(function(p){var c=classeDi(p),k=cl(p.clienteId);
+    h+='<li data-cli="'+p.clienteId+'" style="cursor:pointer"><div class="av">'+ini(k)+'</div><div style="flex:1;min-width:0"><b>'+esc(EQ.nomeCompleto(k))+'</b><div class="t">'+(c?c.nomeTipo+' · ':'')+EQ.fmtData(p.data,1)+' '+(c?c.ora:'')+'</div></div><div style="text-align:right"><span class="pill '+(p.stato==='annullata'?'no':p.origine==='sito'?'ok':'')+'">'+(p.stato==='annullata'?'annullata':p.origine==='sito'?'dal sito':'segreteria')+'</span><div class="t">'+quando(p.ts)+'</div></div></li>'});
+  h+='</ul></div></div></div>';
+  main.innerHTML=h;
+  document.getElementById('nuovaP').onclick=function(){nuovaPren()};
+  document.getElementById('nuovoC').onclick=function(){nuovoCliente()};
+}
+
+/* ---------- CALENDARIO ---------- */
+var calDay=null;
+function vCalM(){
+  var giorni=[];for(var i=0;i<6;i++)giorni.push(EQ.addDays(wkStart,i));
+  giorni.forEach(function(d){if(EQ.ensureSeed(st,d))EQ.save(st)});
+  if(!calDay||giorni.indexOf(calDay)<0)calDay=giorni.indexOf(oggi)>=0?oggi:giorni[0];
+  var h='<div class="topb"><div><h1>Calendario</h1><p>Tocca una classe per iscritti e presenze.</p></div><div class="wk"><button class="btn btn-s" id="wp">‹</button><b>'+EQ.fmtData(wkStart,1)+' – '+EQ.fmtData(EQ.addDays(wkStart,5),1)+'</b><button class="btn btn-s" id="wn">›</button><button class="btn btn-s" id="wo">Oggi</button></div></div>';
+  h+='<div class="calm"><div class="dtabs">'+giorni.map(function(d){return '<button data-d="'+d+'" class="'+(d===calDay?'on':'')+'">'+EQ.GIORNI_BREVI[EQ.dow(d)]+'<b>'+(+d.split('-')[2])+'</b></button>'}).join('')+'</div>';
+  var cls=EQ.classi(st,calDay);
+  [['Mattina',function(c){return c.ora<'13:00'}],['Pomeriggio',function(c){return c.ora>='13:00'}]].forEach(function(f){var l=cls.filter(f[1]);
+    h+='<div class="fh">'+f[0]+'</div><div class="card" style="padding:6px 10px">';
+    if(!l.length)h+='<div class="empty">'+(EQ.dow(calDay)===6&&f[0]==='Pomeriggio'?'Chiuso':'Nessuna classe')+'</div>';
+    l.forEach(function(c){h+='<div class="row" data-k="'+c.key+'" style="'+(c.passata?'opacity:.55':'')+'"><div class="o">'+c.ora+'</div><div><div class="n">'+tagT(c.tipo)+' '+(c.tipo==='reformer'?'Reformer':'Pilates')+'</div><div class="m">'+esc(c.istr)+(c.chiusa?' · <b style="color:var(--bd)">annullata</b>':'')+(c.attesa?' · <b style="color:var(--warn)">'+c.attesa+' in attesa</b>':'')+'</div></div><div class="c" style="color:'+(c.liberi?'var(--ok)':'var(--bd)')+'">'+c.prenotati+'/'+c.cap+'</div></div>'});
+    h+='</div>';});
+  main.innerHTML=h+'</div>';
+  main.querySelectorAll('.dtabs button').forEach(function(b){b.onclick=function(){calDay=b.dataset.d;render()}});
+  document.getElementById('wp').onclick=function(){wkStart=EQ.addDays(wkStart,-7);calDay=null;render()};
+  document.getElementById('wn').onclick=function(){wkStart=EQ.addDays(wkStart,7);calDay=null;render()};
+  document.getElementById('wo').onclick=function(){wkStart=lunedi(oggi);calDay=null;render()};
+}
+function vCal(){
+  if(mq.matches)return vCalM();
+  var giorni=[];for(var i=0;i<6;i++)giorni.push(EQ.addDays(wkStart,i));
+  giorni.forEach(function(d){if(EQ.ensureSeed(st,d))EQ.save(st)});
+  var fine=EQ.addDays(wkStart,5);
+  var h='<div class="topb"><div><h1>Calendario classi</h1><p>Posti occupati per ogni classe. Clicca per iscritti, presenze e lista d\'attesa.</p></div><div class="wk"><button class="btn btn-s" id="wp">‹</button><b>'+EQ.fmtData(wkStart,1)+' – '+EQ.fmtData(fine,1)+'</b><button class="btn btn-s" id="wn">›</button><button class="btn btn-s" id="wo">Oggi</button><button class="btn btn-s" id="wprint">Stampa</button></div></div>';
+  h+='<div class="card cal"><table><tr><th></th>';
+  giorni.forEach(function(d){var p=d.split('-');h+='<th class="'+(d===oggi?'today':'')+'">'+EQ.GIORNI_BREVI[EQ.dow(d)]+'<b>'+(+p[2])+'</b></th>'});
+  h+='</tr>';
+  var mappa={};giorni.forEach(function(d){EQ.classi(st,d).forEach(function(c){(mappa[d+c.ora]=mappa[d+c.ora]||[]).push(c)})});
+  EQ.ORE_MATTINA.concat(['sep'],EQ.ORE_POMERIGGIO).forEach(function(ora){
+    if(ora==='sep'){h+='<tr class="sep"><td colspan="7"><span>Pomeriggio</span></td></tr>';return;}
+    if(ora==='09:00')h+='<tr class="sep"><td colspan="7"><span>Mattina</span></td></tr>';
+    h+='<tr><td class="h">'+ora+'</td>';
+    giorni.forEach(function(d){var cs=mappa[d+ora]||[];
+      if(!cs.length){h+='<td><div class="closed">'+(EQ.dow(d)===6&&ora>'12'?'Chiuso':'—')+'</div></td>';return;}
+      h+='<td>';cs.forEach(function(c){h+='<button class="chip'+(c.chiusa?' chiusa':c.liberi===0?' full':'')+(c.passata?' past':'')+'" data-k="'+c.key+'"><div class="l1"><span>'+tagT(c.tipo)+' '+(c.tipo==='reformer'?'Reformer':'Pilates')+'</span><span>'+(c.chiusa?'annullata':c.prenotati+'/'+c.cap)+'</span></div><div class="bar'+(c.liberi?' ok':'')+'"><i style="width:'+pct(c.prenotati,c.cap)+'%"></i></div>'+(c.attesa?'<div class="att">'+c.attesa+' in attesa</div>':'')+'</button>'});h+='</td>';
+    });
+    h+='</tr>';
+  });
+  h+='</table></div>';
+  main.innerHTML=h;
+  document.getElementById('wp').onclick=function(){wkStart=EQ.addDays(wkStart,-7);render()};
+  document.getElementById('wn').onclick=function(){wkStart=EQ.addDays(wkStart,7);render()};
+  document.getElementById('wo').onclick=function(){wkStart=lunedi(oggi);render()};
+  document.getElementById('wprint').onclick=function(){var t='<table><tr><th>Giorno</th><th>Ora</th><th>Classe</th><th>Insegnante</th><th>Iscritti</th><th>Liberi</th><th>In attesa</th></tr>';
+    giorni.forEach(function(d){EQ.classi(st,d).forEach(function(c){t+='<tr><td>'+EQ.fmtData(d)+'</td><td>'+c.ora+'</td><td>'+c.nomeTipo+(c.chiusa?' (annullata)':'')+'</td><td>'+esc(c.istr)+'</td><td>'+c.prenotati+'/'+c.cap+'</td><td>'+c.liberi+'</td><td>'+(c.attesa||'')+'</td></tr>'})});
+    stampa('Calendario classi','Settimana '+EQ.fmtData(wkStart,1)+' – '+EQ.fmtData(fine,1),t+'</table>');};
+}
+
+/* ---------- MODALE ---------- */
+var ov=document.getElementById('ov'),mb=document.getElementById('mb'),aperta=null;
+function chiudi(){ov.classList.remove('on');aperta=null;}
+function modale(html,w){document.getElementById('modBox').style.width=w?'min('+w+'px,100%)':'';mb.innerHTML=html;ov.classList.add('on');}
+document.getElementById('x').onclick=chiudi;ov.onclick=function(e){if(e.target===ov)chiudi()};
+document.addEventListener('keydown',function(e){if(e.key==='Escape')chiudi()});
+function trovaClasse(key){var c=null;EQ.classi(st,key.split('|')[0]).forEach(function(x){if(x.key===key)c=x});return c;}
+
+/* campo di ricerca socio, con creazione al volo */
+function campoCliente(id){return '<div class="srch"><label class="fld">Socio<input id="'+id+'" placeholder="Cerca per nome, cellulare o email" autocomplete="off"></label><div class="res" id="'+id+'R" style="display:none"></div></div><div id="'+id+'N" style="display:none" class="f2"><label class="fld">Nome<input id="'+id+'n"></label><label class="fld">Cognome<input id="'+id+'c"></label><label class="fld">Cellulare<input id="'+id+'t" type="tel"></label><label class="fld">Email<input id="'+id+'e" type="email"></label></div>';}
+function legaCampo(id,onSel){var inp=document.getElementById(id),res=document.getElementById(id+'R'),nw=document.getElementById(id+'N'),scelto={v:null,nuovo:false};
+  inp.oninput=function(){scelto.v=null;scelto.nuovo=false;nw.style.display='none';var q=inp.value.toLowerCase().trim(),qd=q.replace(/\D/g,'');if(q.length<2){res.style.display='none';return;}
+    var l=st.clienti.filter(function(c){return EQ.nomeCompleto(c).toLowerCase().indexOf(q)>=0||c.email.indexOf(q)>=0||(qd.length>2&&EQ.normTel(c.tel).indexOf(qd)>=0)}).slice(0,7);
+    res.innerHTML=l.map(function(c){return '<div data-id="'+c.id+'"><b>'+esc(EQ.nomeCompleto(c))+'</b> <span class="t">'+esc(c.tel)+' · '+c.tessera.numero+'</span></div>'}).join('')+'<div data-new="1" style="color:var(--bd);font-weight:700">+ Nuovo socio</div>';res.style.display='block';
+    res.querySelectorAll('div').forEach(function(d){d.onclick=function(){res.style.display='none';if(d.dataset.new){scelto.nuovo=true;nw.style.display='grid';var p=inp.value.trim().split(' ');document.getElementById(id+'n').value=p[0]||'';document.getElementById(id+'c').value=p.slice(1).join(' ');inp.value='Nuovo socio';}else{scelto.v=+d.dataset.id;inp.value=nome(scelto.v);}if(onSel)onSel(scelto)}});};
+  return function(){if(scelto.v)return {clienteId:scelto.v};if(scelto.nuovo)return {nome:document.getElementById(id+'n').value,cognome:document.getElementById(id+'c').value,tel:document.getElementById(id+'t').value,email:document.getElementById(id+'e').value};return null;};}
+
+function apriClasse(key){
+  var c=trovaClasse(key);if(!c)return;aperta=key;
+  var lista=st.pren.filter(function(p){return p.data===c.data&&p.cid===c.id&&p.stato!=='annullata'}).sort(function(a,b){return a.ts-b.ts});
+  var att=EQ.inAttesa(st,c.data,c.id);
+  var h='<div style="margin-bottom:6px">'+tagT(c.tipo)+' <span class="muted">'+c.sala+'</span></div><h2>'+c.nomeTipo+' · '+c.ora+'</h2>'+
+    '<div class="info"><span>'+cap1(EQ.fmtData(c.data))+' · '+c.ora+'–'+c.fine+'</span><span>Insegnante <b>'+esc(c.istr)+'</b></span><span>Livello <b>'+esc(c.livello)+'</b></span></div>'+
+    (c.chiusa?'<div class="msg e" style="margin:0 0 12px">Classe annullata: sul sito non è prenotabile.</div>':'')+
+    '<div style="display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:700"><span>'+c.prenotati+' iscritti su '+c.cap+' posti · '+lista.filter(function(p){return p.presente}).length+' presenti</span><span style="color:'+(c.liberi?'var(--ok)':'var(--bd)')+'">'+(c.liberi?c.liberi+' liberi':'Al completo')+'</span></div>'+
+    '<div class="bar'+(c.liberi?' ok':'')+'" style="margin-top:8px"><i style="width:'+pct(c.prenotati,c.cap)+'%"></i></div><ul class="plist">';
+  if(!lista.length)h+='<li class="muted" style="justify-content:center;padding:18px">Nessun iscritto per ora.</li>';
+  lista.forEach(function(p,i){var k=cl(p.clienteId),pk=p.pacchettoId?st.pacchetti.find(function(x){return x.id===p.pacchettoId}):null;
+    h+='<li><span class="num">'+(i+1)+'</span><label title="Presente" style="display:flex"><input type="checkbox" data-pres="'+p.id+'"'+(p.presente?' checked':'')+'></label><div class="nm" data-vai="'+p.clienteId+'"><b>'+esc(EQ.nomeCompleto(k))+'</b><span>'+esc(k.tel)+' · '+(pk?esc(pk.nome)+' ('+EQ.residuo(pk)+' rimasti)':p.pagamentoId?'lezione pagata · ric. '+esc((pagamento(p.pagamentoId)||{}).ricevuta||''):'<b style="color:var(--warn)">lezione da pagare</b>')+'</span></div>'+(!pk&&!p.pagamentoId?'<button class="btn btn-s btn-p" data-inc="'+p.id+'">Incassa</button>':'')+
+      waBtn(k.tel,EQ.testo(st,'conferma',EQ.varsPren(st,p)),p.waConferma?'Inviata':'Conferma','conf:'+p.id,p.waConferma)+'<button class="btn btn-s btn-x" data-ann="'+p.id+'">Annulla</button></li>'});
+  h+='</ul>';
+  if(att.length){h+='<div style="font-weight:700;font-size:13px;margin:4px 0 6px">Lista d\'attesa</div><ul class="plist" style="margin-top:0">';
+    att.forEach(function(a,i){var k=cl(a.clienteId);h+='<li><span class="num">'+(i+1)+'</span><div class="nm" data-vai="'+a.clienteId+'"><b>'+esc(EQ.nomeCompleto(k))+'</b><span>in attesa da '+quando(a.ts)+(a.avvisato?' · avvisato':'')+'</span></div>'+(c.liberi?waBtn(k.tel,EQ.testo(st,'attesa',{nome:k.nome,classe:c.nomeTipo,giorno:EQ.fmtData(c.data),ora:c.ora}),'Avvisa','att:'+a.id,!!a.avvisato)+'<button class="btn btn-s btn-p" data-promuovi="'+a.id+'">Iscrivi</button>':'')+'<button class="btn btn-s" data-rimuovi="'+a.id+'">Togli</button></li>'});
+    h+='</ul>';}
+  if(!c.chiusa)h+='<div class="addp" style="grid-template-columns:1fr auto">'+campoCliente('ac')+'<button class="btn btn-p" id="aadd" style="align-self:start;margin-top:22px">'+(c.liberi?'Iscrivi':'In attesa')+'</button></div><div class="msg" id="amsg"></div>';
+  h+='<div class="mfoot"><button class="btn" id="cchiudi">'+(c.chiusa?'Riattiva la classe':'Annulla la classe')+'</button><button class="btn" id="cprint">Stampa registro presenze</button></div>';
+  modale(h,680);
+  var get=document.getElementById('ac')?legaCampo('ac'):null;
+  mb.querySelectorAll('[data-vai]').forEach(function(x){x.onclick=function(){chiudi();go('cliente',x.dataset.vai)}});
+  mb.querySelectorAll('[data-inc]').forEach(function(x){x.onclick=function(){var p=st.pren.find(function(q){return q.id==x.dataset.inc});registraUI({clienteId:p.clienteId,prenId:p.id,tipo:'lezione',dopo:function(){apriClasse(key)}})}});
+  mb.querySelectorAll('[data-pres]').forEach(function(x){x.onchange=function(){var p=st.pren.find(function(q){return q.id==x.dataset.pres});p.presente=x.checked;EQ.save(st);}});
+  mb.querySelectorAll('[data-ann]').forEach(function(x){x.onclick=function(){annullaPren(x.dataset.ann,function(){apriClasse(key)})}});
+  mb.querySelectorAll('[data-promuovi]').forEach(function(x){x.onclick=function(){var a=st.attesa.find(function(q){return q.id==x.dataset.promuovi});var r=EQ.prenota(st,{data:a.data,cid:a.cid,clienteId:a.clienteId,origine:'gestionale'});if(!r.ok)return toast('Non è stato possibile',r.err);toast('Iscrizione dalla lista d\'attesa',nome(a.clienteId));apriClasse(key);render();}});
+  mb.querySelectorAll('[data-rimuovi]').forEach(function(x){x.onclick=function(){var a=st.attesa.find(function(q){return q.id==x.dataset.rimuovi});a.stato='rimossa';EQ.save(st);apriClasse(key);render();}});
+  var ad=document.getElementById('aadd');if(ad)ad.onclick=function(){var m=document.getElementById('amsg'),d=get();if(!d){m.className='msg e';m.textContent='Scegli un socio o creane uno nuovo.';return;}
+    d.data=c.data;d.cid=c.id;d.origine='gestionale';var r=c.liberi?EQ.prenota(st,d):EQ.mettiInAttesa(st,d);
+    if(!r.ok){m.className='msg e';m.textContent=r.err;return;}apriClasse(key);render();};
+  document.getElementById('cchiudi').onclick=function(){if(st.chiuse[key])delete st.chiuse[key];else st.chiuse[key]=1;EQ.save(st);apriClasse(key);render();};
+  document.getElementById('cprint').onclick=function(){var t='<table><tr><th>#</th><th>Socio</th><th>Cellulare</th><th>Pacchetto</th><th>Presente</th></tr>';
+    lista.forEach(function(p,i){var k=cl(p.clienteId),pk=p.pacchettoId?st.pacchetti.find(function(x){return x.id===p.pacchettoId}):null;t+='<tr><td>'+(i+1)+'</td><td>'+esc(EQ.nomeCompleto(k))+'</td><td>'+esc(k.tel)+'</td><td>'+(pk?esc(pk.nome):'Da pagare')+'</td><td><span class="box"></span></td></tr>'});
+    for(var q=lista.length;q<c.cap;q++)t+='<tr><td>'+(q+1)+'</td><td>&nbsp;</td><td></td><td></td><td><span class="box"></span></td></tr>';
+    stampa(c.nomeTipo+' · '+c.ora,EQ.fmtData(c.data)+' · '+c.sala+' · '+esc(c.istr),t+'</table>');};
+}
+function annullaPren(id,dopo){
+  var r=EQ.annulla(st,id);if(!r)return;var p=r.pren,k=cl(p.clienteId),v=EQ.varsPren(st,p);
+  var h='<h2>Prenotazione annullata</h2><div class="info">'+esc(EQ.nomeCompleto(k))+' · '+v.classe+' · '+v.giorno+' alle '+v.ora+(p.pacchettoId?' · ingresso restituito al pacchetto':'')+'</div>'+
+    '<p style="margin:0 0 6px;font-weight:600">Vuoi avvisarlo?</p><div class="wabox">'+esc(EQ.testo(st,'annullo',v))+'</div>'+waBtn(k.tel,EQ.testo(st,'annullo',v),'Invia su WhatsApp');
+  if(r.primoInAttesa){var a=r.primoInAttesa,ka=cl(a.clienteId);h+='<div class="hint" style="margin-top:18px"><b style="color:var(--ink)">Si è liberato un posto.</b> Primo in lista d\'attesa: <b style="color:var(--ink)">'+esc(EQ.nomeCompleto(ka))+'</b></div>'+waBtn(ka.tel,EQ.testo(st,'attesa',{nome:ka.nome,classe:v.classe,giorno:v.giorno,ora:v.ora}),'Avvisa '+ka.nome,'att:'+a.id)+' <button class="btn btn-s btn-p" id="prom">Iscrivi subito</button>';}
+  h+='<div class="mfoot"><span></span><button class="btn" id="fatto">Fatto</button></div>';
+  modale(h,560);render();
+  document.getElementById('fatto').onclick=function(){if(dopo)dopo();else chiudi();};
+  var pr=document.getElementById('prom');if(pr)pr.onclick=function(){var a=r.primoInAttesa;var x=EQ.prenota(st,{data:a.data,cid:a.cid,clienteId:a.clienteId,origine:'gestionale'});toast(x.ok?'Iscrizione dalla lista d\'attesa':'Non è stato possibile',x.ok?nome(a.clienteId):x.err);render();if(dopo)dopo();else chiudi();};
+}
+
+/* ---------- NUOVA PRENOTAZIONE ---------- */
+function nuovaPren(clienteId){
+  var data=oggi,cid=null;
+  function draw(){
+    var cls=EQ.classi(st,data);
+    var h='<h2>Nuova prenotazione</h2><div class="info">Il posto viene tolto subito anche dal sito. Se il socio ha un pacchetto attivo, la lezione viene scalata in automatico.</div>'+
+      (clienteId?'<div class="hint">Socio: <b style="color:var(--ink)">'+esc(nome(clienteId))+'</b></div>':campoCliente('np'))+
+      '<label class="fld">Giorno<input type="date" id="nd" value="'+data+'"></label><div class="slots">';
+    if(!cls.length)h+='<div class="muted">Nessuna classe in questo giorno.</div>';
+    cls.forEach(function(c){var dis=c.liberi===0||c.chiusa;h+='<button data-c="'+c.id+'" class="'+(cid===c.id?'on':'')+'" '+(dis?'disabled':'')+'><b>'+c.ora+' · '+(c.tipo==='reformer'?'Reformer':'Pilates')+'</b><span>'+(c.chiusa?'annullata':c.liberi?c.liberi+(c.liberi===1?' posto libero':' posti liberi'):'completo')+'</span></button>'});
+    h+='</div><div class="msg" id="nmsg"></div><div class="mfoot"><span></span><button class="btn btn-p" id="nok">Prenota</button></div>';
+    modale(h,620);
+    var get=clienteId?function(){return {clienteId:clienteId}}:legaCampo('np');
+    document.getElementById('nd').onchange=function(e){data=e.target.value||oggi;cid=null;if(EQ.ensureSeed(st,data))EQ.save(st);draw();};
+    mb.querySelectorAll('[data-c]').forEach(function(b){b.onclick=function(){cid=b.dataset.c;mb.querySelectorAll('[data-c]').forEach(function(x){x.classList.toggle('on',x===b)})}});
+    document.getElementById('nok').onclick=function(){var m=document.getElementById('nmsg'),d=get();if(!d){m.className='msg e';m.textContent='Scegli un socio.';return;}if(!cid){m.className='msg e';m.textContent='Scegli una classe.';return;}
+      d.data=data;d.cid=cid;d.origine='gestionale';var r=EQ.prenota(st,d);
+      if(!r.ok){m.className='msg e';m.textContent=r.err;return;}
+      var v=EQ.varsPren(st,r.pren);
+      modale('<h2>Prenotazione registrata</h2><div class="info">'+esc(EQ.nomeCompleto(r.cliente))+' · '+v.classe+' · '+v.giorno+' alle '+v.ora+'</div>'+(r.pacchetto?'<div class="stat ok">Lezione scalata da <b>'+esc(r.pacchetto.nome)+'</b> · rimasti '+EQ.residuo(r.pacchetto)+'</div>':'<div class="stat scade">Nessun pacchetto attivo: lezione da pagare</div>')+
+        '<p style="margin:14px 0 6px;font-weight:600">Invia la conferma:</p><div class="wabox">'+esc(EQ.testo(st,'conferma',v))+'</div>'+waBtn(r.cliente.tel,EQ.testo(st,'conferma',v),'Invia conferma su WhatsApp','conf:'+r.pren.id)+'<div class="mfoot"><span></span><button class="btn" id="fatto">Chiudi</button></div>',560);
+      document.getElementById('fatto').onclick=chiudi;render();};
+  }
+  draw();
+}
+
+/* ---------- PRENOTAZIONI ---------- */
+var fP={dal:oggi,al:EQ.addDays(oggi,6),tipo:'',stato:'',q:''};
+function vPren(){
+  var h='<div class="topb"><div><h1>Prenotazioni</h1><p>Dal sito e dalla segreteria, con lo stato della conferma WhatsApp.</p></div><div class="acts"><button class="btn" id="pprint">Stampa</button><button class="btn btn-p" id="nuovaP">+ Nuova prenotazione</button></div></div>';
+  h+='<div class="card"><div class="filters"><label class="fld">Dal<input type="date" id="fdal" value="'+fP.dal+'"></label><label class="fld">Al<input type="date" id="fal" value="'+fP.al+'"></label>'+
+    '<label class="fld">Classe<select id="ftipo"><option value="">Tutte</option><option value="reformer"'+(fP.tipo==='reformer'?' selected':'')+'>Reformer</option><option value="pilates"'+(fP.tipo==='pilates'?' selected':'')+'>Pilates</option></select></label>'+
+    '<label class="fld">Stato<select id="fstato"><option value="">Tutti</option><option value="confermata"'+(fP.stato==='confermata'?' selected':'')+'>Confermate</option><option value="annullata"'+(fP.stato==='annullata'?' selected':'')+'>Annullate</option><option value="nowa"'+(fP.stato==='nowa'?' selected':'')+'>Conferma da inviare</option></select></label>'+
+    '<label class="fld grow">Cerca<input id="fq" placeholder="Nome, cellulare o email" value="'+esc(fP.q)+'"></label></div><div class="tw" id="ptab"></div></div>';
+  main.innerHTML=h;
+  ['fdal','fal','ftipo','fstato','fq'].forEach(function(id){document.getElementById(id).addEventListener('input',function(){fP={dal:val('fdal'),al:val('fal'),tipo:val('ftipo'),stato:val('fstato'),q:val('fq')};for(var d=fP.dal;d&&d<=fP.al&&d<=EQ.addDays(oggi,13);d=EQ.addDays(d,1)){if(EQ.ensureSeed(st,d))EQ.save(st)}tab();})});
+  document.getElementById('nuovaP').onclick=function(){nuovaPren()};
+  document.getElementById('pprint').onclick=function(){stampa('Prenotazioni','Dal '+EQ.fmtDataCorta(fP.dal)+' al '+EQ.fmtDataCorta(fP.al),'<table>'+righe(true)+'</table>')};
+  tab();
+}
+function val(id){return document.getElementById(id).value}
+function filtrate(){var q=fP.q.toLowerCase().trim(),qd=q.replace(/\D/g,'');return st.pren.filter(function(p){var c=classeDi(p),k=cl(p.clienteId);if(!c||!k)return false;
+  return p.data>=fP.dal&&p.data<=fP.al&&(!fP.tipo||c.tipo===fP.tipo)&&(!fP.stato||(fP.stato==='nowa'?(p.stato==='confermata'&&!p.waConferma):p.stato===fP.stato))&&(!q||EQ.nomeCompleto(k).toLowerCase().indexOf(q)>=0||k.email.indexOf(q)>=0||(qd.length>2&&EQ.normTel(k.tel).indexOf(qd)>=0));
+}).sort(function(a,b){var ca=classeDi(a),cb=classeDi(b);return a.data<b.data?-1:a.data>b.data?1:ca.ora<cb.ora?-1:ca.ora>cb.ora?1:0});}
+function righe(pr){var l=filtrate(),h='<tr><th>Giorno</th><th>Ora</th><th>Classe</th><th>Socio</th><th>Cellulare</th><th>Origine</th><th>Stato</th>'+(pr?'':'<th></th>')+'</tr>';
+  if(!l.length)return h+'<tr><td colspan="8" class="empty">Nessuna prenotazione con questi filtri.</td></tr>';
+  l.forEach(function(p){var c=classeDi(p),k=cl(p.clienteId);h+='<tr'+(pr?'':' class="cl" data-cli="'+k.id+'"')+'><td>'+EQ.fmtData(p.data,1)+'</td><td><b>'+c.ora+'</b></td><td>'+(pr?c.nomeTipo:tagT(c.tipo)+' '+c.nomeTipo)+'</td><td><b>'+esc(EQ.nomeCompleto(k))+'</b></td><td>'+esc(k.tel)+'</td><td>'+(p.origine==='sito'?'Sito':'Segreteria')+'</td><td>'+(pr?p.stato:'<span class="pill '+(p.stato==='annullata'?'no':'ok')+'">'+p.stato+'</span>')+'</td>'+
+    (pr?'':'<td class="r">'+(p.stato==='annullata'?'<button class="btn btn-s" data-rip="'+p.id+'">Ripristina</button>':waBtn(k.tel,EQ.testo(st,'conferma',EQ.varsPren(st,p)),p.waConferma?'Inviata':'Conferma','conf:'+p.id,p.waConferma)+' <button class="btn btn-s btn-x" data-ann="'+p.id+'">Annulla</button>')+'</td>')+'</tr>'});
+  return h;}
+function tab(){var el=document.getElementById('ptab');el.innerHTML='<table class="tbl">'+righe(false)+'</table><div class="muted" style="margin-top:10px">'+filtrate().length+' prenotazioni</div>';bindCommon();etichette();
+  el.querySelectorAll('[data-ann]').forEach(function(b){b.onclick=function(){annullaPren(b.dataset.ann)}});
+  el.querySelectorAll('[data-rip]').forEach(function(b){b.onclick=function(){var p=st.pren.find(function(q){return q.id==b.dataset.rip});var t=EQ.trovaTemplate(st,p.cid);
+    if(EQ.prenotati(st,p.data,p.cid)>=t.cap){toast('Classe al completo','Non ci sono posti liberi per ripristinarla.');return;}p.stato='confermata';var pk=EQ.pacchettoAttivo(st,p.clienteId,t.tipo,p.data);p.pacchettoId=pk?pk.id:null;if(pk)pk.usati++;EQ.save(st);tab();renderMenu();}});}
+
+/* ---------- WHATSAPP ---------- */
+var waTab='conferme';
+function vWa(){
+  var conf=daConfermare().sort(function(a,b){return b.ts-a.ts}),prom=promemoriaDomani();
+  var h='<div class="topb"><div><h1>WhatsApp</h1><p>Messaggi già scritti: tocca il pulsante e WhatsApp si apre con il testo pronto da inviare.</p></div></div>';
+  h+='<div class="tabs" id="wtabs">'+[['conferme','Conferme',conf.length],['promemoria','Promemoria di domani',prom.length],['gruppo','Messaggio a più soci',0]].map(function(t){return '<button data-t="'+t[0]+'" class="'+(waTab===t[0]?'on':'')+'">'+t[1]+(t[2]?'<span class="cnt">'+t[2]+'</span>':'')+'</button>'}).join('')+'</div>';
+  if(waTab==='conferme'||waTab==='promemoria'){
+    var l=waTab==='conferme'?conf:prom;
+    h+='<div class="card"><h3>'+(waTab==='conferme'?'Conferme da inviare':'Promemoria per '+EQ.fmtData(EQ.addDays(oggi,1)))+'<small>'+l.length+' messaggi</small></h3>';
+    if(!l.length)h+='<div class="empty">Nessun messaggio da inviare. ✓</div>';
+    else h+='<table class="tbl"><tr><th>Socio</th><th>Classe</th><th>Messaggio</th><th></th></tr>'+l.map(function(p){var k=cl(p.clienteId),v=EQ.varsPren(st,p),txt=EQ.testo(st,waTab==='conferme'?'conferma':'promemoria',v);
+      return '<tr class="cl" data-cli="'+k.id+'"><td><b>'+esc(EQ.nomeCompleto(k))+'</b><div class="t">'+esc(k.tel)+'</div></td><td>'+v.classe+'<div class="t">'+EQ.fmtData(p.data,1)+' · '+v.ora+'</div></td><td class="t" style="max-width:380px">'+esc(txt)+'</td><td class="r">'+waBtn(k.tel,txt,'Invia',(waTab==='conferme'?'conf:':'prom:')+p.id)+'</td></tr>'}).join('')+'</table>';
+    h+='</div>';
+  }else{
+    h+='<div class="card"><h3>Messaggio a più soci</h3><div class="filters"><label class="fld">Destinatarie<select id="gdest"><option value="tutte">Tutti i soci</option><option value="domani">Iscritti alle classi di domani</option><option value="reformer">Soci con pacchetto Reformer attivo</option><option value="pilates">Soci con pacchetto Pilates attivo</option><option value="nopk">Soci senza pacchetto attivo</option></select></label></div>'+
+      '<label class="fld">Testo (usa {nome} per il nome del socio)<textarea id="gtxt">Ciao {nome}! Da lunedì apriamo una nuova classe di Reformer alle 18:00. Prenota il tuo posto sul nostro sito. A presto, Equilibrio</textarea></label><div id="glist"></div></div>';
+  }
+  main.innerHTML=h;
+  document.querySelectorAll('#wtabs button').forEach(function(b){b.onclick=function(){waTab=b.dataset.t;render()}});
+  if(waTab==='gruppo'){var dr=function(){var d=val('gdest'),txt=val('gtxt'),dom=EQ.addDays(oggi,1),l=st.clienti.filter(function(c){
+      if(d==='tutte')return true;if(d==='domani')return st.pren.some(function(p){return p.clienteId===c.id&&p.data===dom&&p.stato==='confermata'});
+      var at=pacchettiAttivi(c);if(d==='nopk')return !at.length;return at.some(function(p){return p.tipo===d||p.tipo==='open'});}).sort(function(a,b){return a.cognome.localeCompare(b.cognome)});
+      document.getElementById('glist').innerHTML='<div class="muted" style="margin:4px 0 10px">'+l.length+' destinatarie · WhatsApp normale: un messaggio alla volta, già scritto.</div><table class="tbl">'+l.map(function(c){return '<tr><td><b>'+esc(EQ.nomeCompleto(c))+'</b></td><td>'+esc(c.tel)+'</td><td class="r">'+waBtn(c.tel,txt.replace(/\{nome\}/g,c.nome),'Invia')+'</td></tr>'}).join('')+'</table>';etichette();};
+    document.getElementById('gdest').onchange=dr;document.getElementById('gtxt').oninput=dr;dr();}
+}
+
+/* ---------- LISTA D'ATTESA ---------- */
+function vAttesa(){
+  var l=st.attesa.filter(function(a){return a.stato==='in attesa'&&a.data>=oggi}).sort(function(a,b){return a.data<b.data?-1:a.data>b.data?1:a.ts-b.ts});
+  var h='<div class="topb"><div><h1>Lista d\'attesa</h1><p>Chi aspetta un posto nelle classi al completo. Quando si libera un posto, la primo in lista è evidenziata.</p></div></div><div class="card tw">';
+  if(!l.length)h+='<div class="empty">Nessun socio in lista d\'attesa.</div>';
+  else{h+='<table class="tbl"><tr><th>Classe</th><th>Socio</th><th>In lista da</th><th>Posti</th><th></th></tr>';
+    l.forEach(function(a){var t=EQ.trovaTemplate(st,a.cid),k=cl(a.clienteId),n=EQ.prenotati(st,a.data,a.cid),lib=t.cap-n,primo=EQ.inAttesa(st,a.data,a.cid)[0].id===a.id,v={nome:k.nome,classe:EQ.TIPI[t.tipo].nome,giorno:EQ.fmtData(a.data),ora:t.ora};
+      h+='<tr class="cl" data-cli="'+k.id+'"><td>'+tagT(t.tipo)+' <b>'+EQ.TIPI[t.tipo].nome+'</b><div class="t">'+EQ.fmtData(a.data,1)+' · '+t.ora+'</div></td><td><b>'+esc(EQ.nomeCompleto(k))+'</b>'+(primo?' <span class="pill w">primo in lista</span>':'')+'<div class="t">'+esc(k.tel)+'</div></td><td>'+quando(a.ts)+(a.avvisato?'<div class="t">avvisato '+quando(a.avvisato)+'</div>':'')+'</td><td>'+(lib>0?'<span class="pill ok">'+lib+' liberi</span>':'<span class="pill no">completo</span>')+'</td><td class="r">'+(lib>0?waBtn(k.tel,EQ.testo(st,'attesa',v),'Avvisa','att:'+a.id,!!a.avvisato)+' <button class="btn btn-s btn-p" data-pr="'+a.id+'">Iscrivi</button>':'')+' <button class="btn btn-s" data-rm="'+a.id+'">Togli</button></td></tr>'});
+    h+='</table>';}
+  main.innerHTML=h+'</div>';
+  main.querySelectorAll('[data-pr]').forEach(function(b){b.onclick=function(){var a=st.attesa.find(function(x){return x.id==b.dataset.pr});var r=EQ.prenota(st,{data:a.data,cid:a.cid,clienteId:a.clienteId,origine:'gestionale'});toast(r.ok?'Iscrizione fatta':'Non è stato possibile',r.ok?nome(a.clienteId):r.err);render();}});
+  main.querySelectorAll('[data-rm]').forEach(function(b){b.onclick=function(){st.attesa.find(function(x){return x.id==b.dataset.rm}).stato='rimossa';EQ.save(st);render();}});
+}
+
+/* ---------- CLIENTI ---------- */
+var qC='',fC='';
+function vClienti(){
+  var h='<div class="topb"><div><h1>Clienti</h1><p>Le schede deli soci: si creano da sole quando prenotano dal sito.</p></div><div class="acts"><button class="btn" id="clprint">Stampa elenco</button><button class="btn btn-p" id="nuovoC">+ Nuovo socio</button></div></div>';
+  h+='<div class="card"><div class="filters"><label class="fld grow">Cerca<input id="cq" placeholder="Nome, cellulare, email o n. tessera" value="'+esc(qC)+'"></label><label class="fld">Mostra<select id="cf"><option value="">Tutte</option><option value="pk">Con pacchetto attivo</option><option value="nopk">Senza pacchetto attivo</option><option value="tess">Tessera da rinnovare</option><option value="cert">Certificato da sistemare</option></select></label></div><div class="tw" id="ctab"></div></div>';
+  main.innerHTML=h;document.getElementById('cf').value=fC;
+  function lista(){var q=qC.toLowerCase().trim(),qd=q.replace(/\D/g,'');return st.clienti.filter(function(c){
+    if(q&&!(EQ.nomeCompleto(c).toLowerCase().indexOf(q)>=0||c.email.indexOf(q)>=0||c.tessera.numero.toLowerCase().indexOf(q)>=0||(qd.length>2&&EQ.normTel(c.tel).indexOf(qd)>=0)))return false;
+    var at=pacchettiAttivi(c).length;if(fC==='pk'&&!at)return false;if(fC==='nopk'&&at)return false;if(fC==='tess'&&tessStato(c).k==='ok')return false;if(fC==='cert'&&certStato(c).k==='ok')return false;return true;
+  }).sort(function(a,b){return (a.cognome+a.nome).localeCompare(b.cognome+b.nome)});}
+  function tb(){var l=lista(),t='<table class="tbl"><tr><th>Socio</th><th>Contatti</th><th>Tessera</th><th>Certificato</th><th>Pacchetto attivo</th><th></th></tr>';
+    l.forEach(function(c){var ts=tessStato(c),cs=certStato(c),pk=pacchettiAttivi(c)[0];
+      t+='<tr class="cl" data-cli="'+c.id+'"><td><div style="display:flex;gap:10px;align-items:center"><div class="av">'+ini(c)+'</div><div><b>'+esc(EQ.nomeCompleto(c))+'</b><div class="t">'+c.tessera.numero+'</div></div></div></td><td>'+esc(c.tel)+'<div class="t">'+esc(c.email||'—')+'</div></td><td><span class="pill '+pStato(ts)+'">'+(ts.k==='ok'?'Valida':ts.k==='scade'?'In scadenza':'Scaduta')+'</span></td><td><span class="pill '+pStato(cs)+'">'+(cs.k==='ok'?'Valido':cs.k==='scade'?'In scadenza':cs.k==='manca'?'Mancante':'Scaduto')+'</span></td><td>'+(pk?esc(pk.nome)+'<div class="t">'+EQ.residuo(pk)+' ingressi · fino al '+EQ.fmtDataCorta(pk.al)+'</div>':'<span class="t">—</span>')+'</td><td class="r">'+waBtn(c.tel,'Ciao '+c.nome+'! ','')+'</td></tr>'});
+    document.getElementById('ctab').innerHTML=t+'</table><div class="muted" style="margin-top:10px">'+l.length+' soci</div>';bindCommon();etichette();return l;}
+  tb();document.getElementById('cq').oninput=function(e){qC=e.target.value;tb()};document.getElementById('cf').onchange=function(e){fC=e.target.value;tb()};
+  document.getElementById('nuovoC').onclick=function(){nuovoCliente()};
+  document.getElementById('clprint').onclick=function(){var t='<table><tr><th>Socio</th><th>Tessera</th><th>Cellulare</th><th>Email</th><th>Certificato</th></tr>';lista().forEach(function(c){t+='<tr><td>'+esc(EQ.nomeCompleto(c))+'</td><td>'+c.tessera.numero+'</td><td>'+esc(c.tel)+'</td><td>'+esc(c.email)+'</td><td>'+EQ.fmtDataCorta(c.certificato)+'</td></tr>'});stampa('Elenco soci',lista().length+' soci',t+'</table>');};
+}
+function formCliente(c){c=c||{};return '<div class="f2"><label class="fld">Nome<input id="kn" value="'+esc(c.nome||'')+'"></label><label class="fld">Cognome<input id="kc" value="'+esc(c.cognome||'')+'"></label>'+
+  '<label class="fld">Cellulare (WhatsApp)<input id="kt" type="tel" value="'+esc(c.tel||'')+'"></label><label class="fld">Email<input id="ke" type="email" value="'+esc(c.email||'')+'"></label>'+
+  '<label class="fld">Data di nascita<input id="kb" type="date" value="'+esc(c.nascita||'')+'"></label><label class="fld">Città<input id="ki" value="'+esc(c.indirizzo||'')+'"></label>'+
+  '<label class="fld">Codice fiscale<input id="kf" value="'+esc(c.cf||'')+'" style="text-transform:uppercase"></label><label class="fld">Certificato medico valido fino al<input id="kd" type="date" value="'+esc(c.certificato||'')+'"></label></div>'+
+  '<label class="fld">Note (esigenze, postura, infortuni)<textarea id="ko">'+esc(c.note||'')+'</textarea></label>';}
+function leggiForm(){return {nome:val('kn').trim(),cognome:val('kc').trim(),tel:val('kt').trim(),email:val('ke').trim().toLowerCase(),nascita:val('kb'),indirizzo:val('ki').trim(),cf:val('kf').trim().toUpperCase(),certificato:val('kd'),note:val('ko').trim()};}
+function nuovoCliente(){
+  modale('<h2>Nuovo socio</h2><div class="info">La tessera socio viene creata in automatico con il numero successivo.</div>'+formCliente()+
+    '<label class="fld" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="kq" checked style="width:auto;margin:0"> Quota tessera pagata ('+EQ.euro(st.quotaTessera)+')</label><label class="fld">Metodo<select id="km"><option>Contanti</option><option>Carta</option><option>Satispay</option><option>Bonifico</option></select></label><div class="msg" id="kmsg"></div><div class="mfoot"><span></span><button class="btn btn-p" id="ksalva">Crea socio</button></div>',640);
+  document.getElementById('ksalva').onclick=function(){var d=leggiForm(),m=document.getElementById('kmsg');
+    if(d.nome.length<2||d.cognome.length<2){m.className='msg e';m.textContent='Scrivi nome e cognome.';return;}
+    if(EQ.normTel(d.tel).length<9){m.className='msg e';m.textContent='Scrivi un cellulare valido.';return;}
+    if(EQ.trovaCliente(st,d.tel,d.email)){m.className='msg e';m.textContent='Esiste già un socio con questo cellulare o email.';return;}
+    d.tesseraPagata=document.getElementById('kq').checked;var c=EQ.creaCliente(st,d);
+    var pq=d.tesseraPagata?EQ.registraPagamento(st,{clienteId:c.id,data:oggi,importo:st.quotaTessera,metodo:val('km'),tipo:'quota',causale:'Quota associativa annuale · tessera '+c.tessera.numero}):null;
+    EQ.save(st);go('cliente',c.id);toast('Socio creato','Tessera n. '+c.tessera.numero);if(pq)mostraRicevuta(pq);else chiudi();};
+}
+
+/* ---------- SCHEDA CLIENTE ---------- */
+function tesseraHtml(c){var bars='';for(var i=0;i<26;i++)bars+='<i style="width:'+(1+(c.tessera.numero.charCodeAt(i%c.tessera.numero.length)+i)%3)+'px"></i>';
+  return '<div class="tessera"><div class="t1"><b>EQUILIBRIO</b><small>Tessera socio</small></div><div class="sc">VALIDA FINO AL<br><b style="font-size:13px">'+EQ.fmtDataCorta(c.tessera.scadenza)+'</b></div><div class="bc">'+bars+'</div><div class="nm"><small>Socio</small><b>'+esc(EQ.nomeCompleto(c))+'</b></div><div class="no"><small>N. tessera</small>'+c.tessera.numero+'</div></div>';}
+function vCliente(){
+  var c=cl(param);if(!c){go('clienti');return;}
+  var ts=tessStato(c),cs=certStato(c),pks=EQ.pacchetti(st,c.id),pag=st.pagamenti.filter(function(p){return p.clienteId===c.id}).sort(function(a,b){return a.data<b.data?1:-1});
+  var pr=st.pren.filter(function(p){return p.clienteId===c.id}).sort(function(a,b){return a.data<b.data?1:-1}),fut=pr.filter(function(p){return p.data>=oggi&&p.stato==='confermata'}).reverse(),pas=pr.filter(function(p){return p.data<oggi&&p.stato==='confermata'});
+  var tot=pag.reduce(function(s,p){return s+(p.annullata?0:p.importo)},0);
+  var h='<button class="back" id="back">‹ Indietro</button><div class="topb"><div class="shead"><div class="av big">'+ini(c)+'</div><div><h1>'+esc(EQ.nomeCompleto(c))+'</h1><div class="meta"><span class="pill">'+c.tessera.numero+'</span><span class="pill '+pStato(ts)+'">Tessera '+(ts.k==='ok'?'valida':ts.k==='scade'?'in scadenza':'scaduta')+'</span><span class="pill '+pStato(cs)+'">Certificato '+(cs.k==='ok'?'valido':cs.k==='scade'?'in scadenza':cs.k==='manca'?'mancante':'scaduto')+'</span><span class="pill">'+pas.length+' lezioni fatte</span></div></div></div>'+
+    '<div class="acts">'+waBtn(c.tel,'Ciao '+c.nome+'! ','Scrivi su WhatsApp')+'<a class="btn" href="mailto:'+esc(c.email)+'">Email</a><button class="btn" id="kmod">Modifica</button><button class="btn btn-p" id="kpren">+ Prenota</button></div></div>';
+  h+='<div class="sgrid"><div>';
+  h+='<div class="card"><h3>Contatti e dati</h3><dl class="dl"><dt>Cellulare</dt><dd>'+esc(c.tel)+'</dd><dt>Email</dt><dd>'+(c.email?'<a href="mailto:'+esc(c.email)+'">'+esc(c.email)+'</a>':'—')+'</dd><dt>Data di nascita</dt><dd>'+EQ.fmtDataCorta(c.nascita)+'</dd><dt>Città</dt><dd>'+esc(c.indirizzo||'—')+'</dd><dt>Codice fiscale</dt><dd>'+esc(c.cf||'—')+'</dd><dt>Socio dal</dt><dd>'+EQ.fmtDataCorta(c.creato)+' · '+(c.origine==='sito'?'iscrizione dal sito':'segreteria')+'</dd><dt>Note</dt><dd style="font-weight:400">'+(c.note?esc(c.note).replace(/\n/g,'<br>'):'<span class="t">Nessuna nota</span>')+'</dd></dl></div>';
+  h+='<div class="card"><h3>Tessera socio <small>emessa il '+EQ.fmtDataCorta(c.tessera.emessa)+'</small></h3>'+tesseraHtml(c)+
+    '<div class="stat '+ts.k+'" style="margin-top:14px">'+ts.t+'</div><div class="acts"><button class="btn btn-p" id="krin">Rinnova tessera ('+EQ.euro(st.quotaTessera)+')</button><button class="btn" id="ktp">Stampa tessera</button>'+(ts.k!=='ok'?waBtn(c.tel,EQ.testo(st,'tessera',{nome:c.nome,tessera:c.tessera.numero,scadenza:EQ.fmtDataCorta(c.tessera.scadenza)}),'Avvisa','tess:'+c.id,c.avvisoTessera===oggi):'')+'</div></div>';
+  h+='<div class="card"><h3>Certificato medico</h3><div class="stat '+cs.k+'">'+(cs.k==='manca'?'Certificato non consegnato':cs.t)+'</div><div class="acts"><label class="fld" style="margin:0;flex:1">Nuova scadenza<input type="date" id="kcert" value="'+esc(c.certificato)+'"></label><button class="btn" id="kcs" style="align-self:end">Aggiorna</button>'+(cs.k!=='ok'?'<span style="align-self:end">'+waBtn(c.tel,EQ.testo(st,'certificato',{nome:c.nome,scadenza:EQ.fmtDataCorta(c.certificato)}),'Avvisa','cert:'+c.id,c.avvisoCert===oggi)+'</span>':'')+'</div></div>';
+  h+='</div><div>';
+  h+='<div class="card"><h3>Pacchetti <button class="btn btn-s btn-p" id="kvend">+ Vendi pacchetto</button></h3>';
+  if(!pks.length)h+='<div class="empty">Nessun pacchetto.</div>';
+  pks.forEach(function(p){var att=!p.annullato&&p.al>=oggi&&p.usati<p.ingressi,ill=p.ingressi>=99;h+='<div class="pk'+(att?'':' old')+'"><div class="l1"><span>'+esc(p.nome)+'</span><span class="pill '+(att?'ok':'')+'">'+(att?'attivo':p.annullato?'annullato':p.al<oggi?'scaduto':'esaurito')+'</span></div>'+(ill?'':'<div class="bar"><i style="width:'+pct(p.usati,p.ingressi)+'%"></i></div>')+'<div class="t">'+(ill?'Ingressi illimitati · '+p.usati+' usati':p.usati+' usati su '+p.ingressi+' · '+(p.ingressi-p.usati)+' rimasti')+' · dal '+EQ.fmtDataCorta(p.dal)+' al '+EQ.fmtDataCorta(p.al)+'</div></div>'});
+  h+='</div>';
+  h+='<div class="card"><h3>Prossime lezioni <small>'+fut.length+'</small></h3>';
+  if(!fut.length)h+='<div class="empty">Nessuna lezione prenotata.</div>';
+  fut.forEach(function(p){var k=classeDi(p),v=EQ.varsPren(st,p);h+='<div class="row" style="grid-template-columns:58px 1fr auto;cursor:default"><div class="o">'+k.ora+'</div><div><div class="n">'+tagT(k.tipo)+' '+k.nomeTipo+'</div><div class="m">'+EQ.fmtData(p.data)+' · '+esc(k.istr)+'</div></div><div class="acts">'+waBtn(c.tel,EQ.testo(st,'conferma',v),p.waConferma?'Inviata':'Conferma','conf:'+p.id,p.waConferma)+'<button class="btn btn-s btn-x" data-ann="'+p.id+'">Annulla</button></div></div>'});
+  h+='</div>';
+  h+='<div class="card"><h3>Pagamenti <small>totale '+EQ.euro(tot)+'</small><button class="btn btn-s btn-p" id="kpag">+ Registra pagamento</button></h3>';
+  if(!pag.length)h+='<div class="empty">Nessun pagamento.</div>';else h+='<table class="tbl"><tr><th>Ricevuta</th><th>Data</th><th>Causale</th><th>Metodo</th><th class="r">Importo</th><th></th></tr>'+pag.map(function(p){return '<tr'+(p.annullata?' style="opacity:.5"':'')+'><td><b>n. '+esc(p.ricevuta||'—')+'</b>'+(p.annullata?' <span class="pill no">annullata</span>':'')+'</td><td>'+EQ.fmtDataCorta(p.data)+'</td><td>'+esc(p.causale)+'</td><td>'+p.metodo+'</td><td class="r"><b>'+EQ.euro(p.importo)+'</b></td><td class="r"><button class="btn btn-s" data-ric="'+p.id+'">Ricevuta</button></td></tr>'}).join('')+'</table>';
+  h+='</div>';
+  h+='<div class="card"><h3>Storico lezioni <small>'+pas.length+' fatte · '+pas.filter(function(p){return p.presente}).length+' presenze</small></h3>';
+  if(!pas.length)h+='<div class="empty">Nessuna lezione passata.</div>';else h+='<table class="tbl">'+pas.slice(0,12).map(function(p){var k=classeDi(p);return '<tr><td>'+EQ.fmtData(p.data,1)+'</td><td>'+k.ora+'</td><td>'+k.nomeTipo+'</td><td class="r"><span class="pill '+(p.presente?'ok':'no')+'">'+(p.presente?'presente':'assente')+'</span></td></tr>'}).join('')+'</table>';
+  h+='</div></div></div>';
+  main.innerHTML=h;
+  document.getElementById('back').onclick=indietro;
+  document.getElementById('kpren').onclick=function(){nuovaPren(c.id)};
+  main.querySelectorAll('[data-ann]').forEach(function(b){b.onclick=function(){annullaPren(b.dataset.ann)}});
+  document.getElementById('kmod').onclick=function(){modale('<h2>Modifica scheda</h2>'+formCliente(c)+'<div class="msg" id="kmsg"></div><div class="mfoot"><span></span><button class="btn btn-p" id="ksalva">Salva</button></div>',640);
+    document.getElementById('ksalva').onclick=function(){var d=leggiForm(),m=document.getElementById('kmsg');if(d.nome.length<2||d.cognome.length<2||EQ.normTel(d.tel).length<9){m.className='msg e';m.textContent='Controlla nome, cognome e cellulare.';return;}
+      var dup=st.clienti.find(function(x){return x.id!==c.id&&(EQ.normTel(x.tel)===EQ.normTel(d.tel)||(d.email&&x.email===d.email))});if(dup){m.className='msg e';m.textContent='Cellulare o email già usati da '+EQ.nomeCompleto(dup)+'.';return;}
+      Object.keys(d).forEach(function(k){c[k]=d[k]});EQ.save(st);chiudi();render();toast('Scheda aggiornata',EQ.nomeCompleto(c));};};
+  document.getElementById('krin').onclick=function(){modale('<h2>Rinnova tessera</h2><div class="info">'+esc(EQ.nomeCompleto(c))+' · '+c.tessera.numero+'</div><div class="stat ok">Nuova scadenza: <b>'+EQ.fmtDataCorta(EQ.addDays(c.tessera.scadenza>oggi?c.tessera.scadenza:oggi,365))+'</b></div><label class="fld">Metodo di pagamento ('+EQ.euro(st.quotaTessera)+')<select id="rm"><option>Contanti</option><option>Carta</option><option>Satispay</option><option>Bonifico</option></select></label><div class="mfoot"><span></span><button class="btn btn-p" id="rok">Rinnova ed emetti ricevuta</button></div>',480);
+    document.getElementById('rok').onclick=function(){var base=c.tessera.scadenza>oggi?c.tessera.scadenza:oggi;c.tessera.scadenza=EQ.addDays(base,365);c.tessera.pagata=true;var pq=EQ.registraPagamento(st,{clienteId:c.id,data:oggi,importo:st.quotaTessera,metodo:val('rm'),tipo:'quota',causale:'Quota associativa annuale · rinnovo tessera '+c.tessera.numero});EQ.save(st);render();toast('Tessera rinnovata','Valida fino al '+EQ.fmtDataCorta(c.tessera.scadenza));mostraRicevuta(pq);};};
+  document.getElementById('ktp').onclick=function(){stampa('Tessera socio',esc(EQ.nomeCompleto(c)),tesseraHtml(c))};
+  document.getElementById('kcs').onclick=function(){c.certificato=val('kcert');EQ.save(st);render();toast('Certificato aggiornato',c.certificato?'Valido fino al '+EQ.fmtDataCorta(c.certificato):'Rimosso');};
+  document.getElementById('kvend').onclick=function(){vendi(c.id)};
+  document.getElementById('kpag').onclick=function(){registraUI({clienteId:c.id})};
+  main.querySelectorAll('[data-ric]').forEach(function(b){b.onclick=function(){mostraRicevuta(pagamento(b.dataset.ric))}});
+}
+function vendi(clienteId){
+  modale('<h2>Vendi pacchetto</h2><div class="info">'+esc(nome(clienteId))+'</div><label class="fld">Pacchetto<select id="vl">'+st.listino.map(function(l){return '<option value="'+l.id+'">'+esc(l.nome)+' · '+EQ.euro(l.prezzo)+'</option>'}).join('')+'</select></label><div class="f2"><label class="fld">Valido dal<input id="vd" type="date" value="'+oggi+'"></label><label class="fld">Metodo<select id="vm"><option>Contanti</option><option>Carta</option><option>Satispay</option><option>Bonifico</option></select></label></div><div class="hint">Le lezioni già prenotate senza pacchetto vengono collegate in automatico.</div><div class="mfoot"><span></span><button class="btn btn-p" id="vok">Vendi ed emetti ricevuta</button></div>',520);
+  document.getElementById('vok').onclick=function(){var p=EQ.vendiPacchetto(st,clienteId,val('vl'),val('vd')||oggi,val('vm'));
+    st.pren.forEach(function(x){if(x.clienteId==clienteId&&!x.pacchettoId&&x.stato==='confermata'&&x.data>=p.dal&&x.data<=p.al&&p.usati<p.ingressi){var t=EQ.trovaTemplate(st,x.cid);if(t&&(p.tipo===t.tipo||p.tipo==='open')){x.pacchettoId=p.id;p.usati++;}}});
+    EQ.save(st);render();toast('Pacchetto venduto',p.nome+' · '+EQ.euro(p.prezzo));var pg=st.pagamenti.filter(function(x){return x.pacchettoId===p.id})[0];if(pg)mostraRicevuta(pg);else chiudi();};
+}
+
+/* ---------- TESSERE ---------- */
+function vTessere(){
+  var l=st.clienti.slice().sort(function(a,b){return a.tessera.numero<b.tessera.numero?-1:1});
+  var h='<div class="topb"><div><h1>Tessere soci</h1><p>Numerazione automatica, rinnovo annuale e stampa formato carta di credito.</p></div><div class="acts"><button class="btn" id="tprint">Stampa elenco</button></div></div>';
+  h+='<div class="kpis"><div class="kpi acc"><small>Tessere valide</small><b>'+l.filter(function(c){return tessStato(c).k==='ok'}).length+'</b></div><div class="kpi"><small>In scadenza (30 giorni)</small><b>'+l.filter(function(c){return tessStato(c).k==='scade'}).length+'</b></div><div class="kpi"><small>Scadute</small><b>'+l.filter(function(c){return tessStato(c).k==='scaduto'}).length+'</b></div><div class="kpi"><small>Quota annuale</small><b>'+EQ.euro(st.quotaTessera)+'</b></div></div>';
+  h+='<div class="card tw"><table class="tbl"><tr><th>N. tessera</th><th>Socio</th><th>Emessa</th><th>Scadenza</th><th>Stato</th></tr>'+l.map(function(c){var s=tessStato(c);return '<tr class="cl" data-cli="'+c.id+'"><td><b>'+c.tessera.numero+'</b></td><td>'+esc(EQ.nomeCompleto(c))+'</td><td>'+EQ.fmtDataCorta(c.tessera.emessa)+'</td><td>'+EQ.fmtDataCorta(c.tessera.scadenza)+'</td><td><span class="pill '+pStato(s)+'">'+s.t+'</span></td></tr>'}).join('')+'</table></div>';
+  main.innerHTML=h;
+  document.getElementById('tprint').onclick=function(){stampa('Tessere soci',l.length+' tessere','<table><tr><th>N.</th><th>Socio</th><th>Emessa</th><th>Scadenza</th></tr>'+l.map(function(c){return '<tr><td>'+c.tessera.numero+'</td><td>'+esc(EQ.nomeCompleto(c))+'</td><td>'+EQ.fmtDataCorta(c.tessera.emessa)+'</td><td>'+EQ.fmtDataCorta(c.tessera.scadenza)+'</td></tr>'}).join('')+'</table>')};
+}
+
+/* ---------- SCADENZE ---------- */
+function vScad(){
+  var l=scadenze().sort(function(a,b){return (a.s.k==='scaduto'?0:a.s.k==='scade'?1:2)-(b.s.k==='scaduto'?0:b.s.k==='scade'?1:2)});
+  var pkSc=st.pacchetti.filter(function(p){var g=EQ.diffGiorni(oggi,p.al);return g>=0&&g<=10&&p.usati<p.ingressi});
+  var h='<div class="topb"><div><h1>Scadenze</h1><p>Tessere, certificati medici e pacchetti da rinnovare, con il messaggio WhatsApp già pronto.</p></div></div>';
+  h+='<div class="card tw"><h3>Tessere e certificati <small>'+l.length+'</small></h3>';
+  if(!l.length)h+='<div class="empty">Nessuna scadenza. ✓</div>';
+  else h+='<table class="tbl"><tr><th>Socio</th><th>Cosa</th><th>Stato</th><th></th></tr>'+l.map(function(x){var c=x.c,isT=x.tipo==='tess',txt=EQ.testo(st,isT?'tessera':'certificato',{nome:c.nome,tessera:c.tessera.numero,scadenza:EQ.fmtDataCorta(isT?c.tessera.scadenza:c.certificato)});
+    return '<tr class="cl" data-cli="'+c.id+'"><td><b>'+esc(EQ.nomeCompleto(c))+'</b><div class="t">'+esc(c.tel)+'</div></td><td>'+(isT?'Tessera socio':'Certificato medico')+'</td><td><span class="pill '+pStato(x.s)+'">'+x.s.t+'</span></td><td class="r">'+waBtn(c.tel,txt,'Avvisa',(isT?'tess:':'cert:')+c.id,(isT?c.avvisoTessera:c.avvisoCert)===oggi)+'</td></tr>'}).join('')+'</table>';
+  h+='</div><div class="card tw"><h3>Pacchetti in scadenza nei prossimi 10 giorni <small>'+pkSc.length+'</small></h3>';
+  if(!pkSc.length)h+='<div class="empty">Nessun pacchetto in scadenza.</div>';
+  else h+='<table class="tbl"><tr><th>Socio</th><th>Pacchetto</th><th>Rimasti</th><th>Scade</th><th></th></tr>'+pkSc.map(function(p){var c=cl(p.clienteId);return '<tr class="cl" data-cli="'+c.id+'"><td><b>'+esc(EQ.nomeCompleto(c))+'</b></td><td>'+esc(p.nome)+'</td><td>'+EQ.residuo(p)+'</td><td>'+EQ.fmtDataCorta(p.al)+'</td><td class="r">'+waBtn(c.tel,'Ciao '+c.nome+', il tuo '+p.nome+' scade il '+EQ.fmtDataCorta(p.al)+' e hai ancora '+EQ.residuo(p)+' ingressi. Prenota sul nostro sito per non perderli!','Avvisa')+'</td></tr>'}).join('')+'</table>';
+  main.innerHTML=h+'</div>';
+}
+
+/* ---------- PACCHETTI E LISTINO ---------- */
+function vPacchetti(){
+  var vend=st.pacchetti.slice().sort(function(a,b){return a.dal<b.dal?1:-1}),att=vend.filter(function(p){return p.al>=oggi&&p.usati<p.ingressi});
+  var h='<div class="topb"><div><h1>Pacchetti e listino</h1><p>Carnet e abbonamenti: ogni prenotazione scala da sola un ingresso dal pacchetto giusto.</p></div><div class="acts"><button class="btn btn-p" id="pvend">+ Vendi pacchetto</button></div></div>';
+  h+='<div class="g2"><div class="card tw"><h3>Pacchetti attivi <small>'+att.length+'</small></h3><table class="tbl"><tr><th>Socio</th><th>Pacchetto</th><th>Usati</th><th>Scadenza</th></tr>'+att.map(function(p){var c=cl(p.clienteId);return '<tr class="cl" data-cli="'+c.id+'"><td><b>'+esc(EQ.nomeCompleto(c))+'</b></td><td>'+esc(p.nome)+'</td><td>'+(p.ingressi>=99?p.usati+' (illimitato)':p.usati+'/'+p.ingressi)+'</td><td>'+EQ.fmtDataCorta(p.al)+'</td></tr>'}).join('')+'</table></div>';
+  h+='<div class="card"><h3>Listino <small>modificabile · visibile sul sito</small></h3><table class="tbl"><tr><th>Pacchetto</th><th>Ingressi</th><th>Giorni</th><th>Prezzo €</th></tr>'+st.listino.map(function(l,i){return '<tr><td><input type="text" data-l="'+i+'" data-f="nome" value="'+esc(l.nome)+'" style="min-width:200px"></td><td><input type="number" data-l="'+i+'" data-f="ingressi" value="'+l.ingressi+'"></td><td><input type="number" data-l="'+i+'" data-f="giorni" value="'+l.giorni+'"></td><td><input type="number" data-l="'+i+'" data-f="prezzo" value="'+l.prezzo+'"></td></tr>'}).join('')+'</table><p class="muted">Ingressi 99 = illimitato. Quota tessera annuale: <input type="number" id="qt" value="'+st.quotaTessera+'" style="width:70px;padding:5px 7px;border:1px solid var(--g3);border-radius:7px"> €</p></div></div>';
+  main.innerHTML=h;
+  main.querySelectorAll('[data-l]').forEach(function(x){x.onchange=function(){var l=st.listino[+x.dataset.l],f=x.dataset.f;l[f]=f==='nome'?x.value:Math.max(0,parseFloat(x.value)||0);EQ.save(st);toast('Listino aggiornato','Anche sul sito.');}});
+  document.getElementById('qt').onchange=function(e){st.quotaTessera=Math.max(0,parseFloat(e.target.value)||0);EQ.save(st);toast('Quota aggiornata',EQ.euro(st.quotaTessera));};
+  document.getElementById('pvend').onclick=function(){modale('<h2>Vendi pacchetto</h2>'+campoCliente('vc')+'<div class="msg" id="vmsg"></div><div class="mfoot"><span></span><button class="btn btn-p" id="vnext">Avanti</button></div>',520);var g=legaCampo('vc');
+    document.getElementById('vnext').onclick=function(){var d=g();if(!d){var m=document.getElementById('vmsg');m.className='msg e';m.textContent='Scegli un socio.';return;}var c=d.clienteId?cl(d.clienteId):EQ.clientePer(st,d);if(!c||c.err){var m2=document.getElementById('vmsg');m2.className='msg e';m2.textContent=c?c.err:'Errore';return;}EQ.save(st);vendi(c.id);};};
+}
+
+/* ---------- PAGAMENTI E RICEVUTE ---------- */
+var mInc=oggi.slice(0,7),tabInc='pagamenti';
+var METODI=['Contanti','Carta','Satispay','Bonifico'];
+function pagamento(id){for(var i=0;i<st.pagamenti.length;i++)if(st.pagamenti[i].id==id)return st.pagamenti[i];return null;}
+function daIncassare(){return st.pren.filter(function(p){return p.stato==='confermata'&&!p.pacchettoId&&!p.pagamentoId&&p.data<=oggi}).sort(function(a,b){return a.data<b.data?-1:1});}
+function prezzoLezione(tipo){var l=st.listino.filter(function(x){return x.ingressi===1&&x.tipo===tipo})[0];return l?l.prezzo:20;}
+function euroIt(n){return Number(n||0).toLocaleString('it-IT',{minimumFractionDigits:2,maximumFractionDigits:2});}
+
+/* finestra unica per registrare qualsiasi pagamento: crea in automatico ricevuta, pacchetto o rinnovo tessera */
+function registraUI(o){
+  o=o||{};var tipo=o.tipo||'pacchetto';
+  function draw(){
+    var pr=o.prenId?st.pren.find(function(p){return p.id==o.prenId}):null,cp=pr?classeDi(pr):null;
+    var h='<h2>Registra pagamento</h2><div class="info">La ricevuta viene numerata ed emessa in automatico.</div>'+(o.clienteId?'<div class="hint">Socio: <b style="color:var(--ink)">'+esc(nome(o.clienteId))+'</b></div>':campoCliente('rc'))+
+      '<label class="fld">Per cosa<select id="rt"><option value="quota"'+(tipo==='quota'?' selected':'')+'>Quota associativa annuale (rinnova la tessera)</option><option value="pacchetto"'+(tipo==='pacchetto'?' selected':'')+'>Pacchetto o abbonamento</option><option value="lezione"'+(tipo==='lezione'?' selected':'')+'>Lezione singola</option><option value="altro"'+(tipo==='altro'?' selected':'')+'>Altro</option></select></label>';
+    if(tipo==='pacchetto')h+='<label class="fld">Pacchetto<select id="rl">'+st.listino.filter(function(l){return l.ingressi>1}).map(function(l){return '<option value="'+l.id+'" data-p="'+l.prezzo+'">'+esc(l.nome)+' · '+EQ.euro(l.prezzo)+'</option>'}).join('')+'</select></label>';
+    if(tipo==='lezione')h+=cp?'<div class="stat ok">Lezione: <b>'+cp.nomeTipo+'</b> · '+EQ.fmtData(pr.data)+' alle '+cp.ora+'</div>':'<label class="fld">Disciplina<select id="rd"><option value="reformer">Reformer</option><option value="pilates">Pilates Matwork</option></select></label>';
+    if(tipo==='altro')h+='<label class="fld">Causale<input id="rcz" placeholder="Es. noleggio tappetino, evento, stage"></label>';
+    var imp=tipo==='quota'?st.quotaTessera:tipo==='lezione'?prezzoLezione(cp?cp.tipo:'reformer'):tipo==='pacchetto'?(st.listino.filter(function(l){return l.ingressi>1})[0]||{prezzo:0}).prezzo:'';
+    h+='<div class="f2"><label class="fld">Importo (€)<input id="ri" type="number" min="0" step="0.5" value="'+imp+'"></label><label class="fld">Metodo<select id="rm">'+METODI.map(function(m){return '<option>'+m+'</option>'}).join('')+'</select></label><label class="fld">Data<input id="rdt" type="date" value="'+oggi+'"></label><label class="fld">Note sulla ricevuta (facoltative)<input id="rn"></label></div>'+
+      '<div class="msg" id="rmsg"></div><div class="mfoot"><span class="muted">Ricevuta n. '+((st.seqRicevuta||{})[oggi.slice(0,4)]+1||1)+'/'+oggi.slice(0,4)+'</span><button class="btn btn-p" id="rok">Registra ed emetti ricevuta</button></div>';
+    modale(h,600);
+    var get=o.clienteId?function(){return {clienteId:o.clienteId}}:legaCampo('rc',function(x){if(x.v){o.clienteId=x.v;draw();}});
+    document.getElementById('rt').onchange=function(e){tipo=e.target.value;draw()};
+    var rl=document.getElementById('rl');if(rl)rl.onchange=function(){document.getElementById('ri').value=rl.selectedOptions[0].dataset.p};
+    var rd=document.getElementById('rd');if(rd)rd.onchange=function(){document.getElementById('ri').value=prezzoLezione(rd.value)};
+    document.getElementById('rok').onclick=function(){
+      var m=document.getElementById('rmsg'),d=get();function err(t){m.className='msg e';m.textContent=t;}
+      if(!d)return err('Scegli un socio.');var c=d.clienteId?cl(d.clienteId):EQ.clientePer(st,d);if(!c||c.err)return err(c?c.err:'Socio non trovato.');
+      var imp=parseFloat(val('ri'));if(!(imp>0))return err('Scrivi l\'importo.');
+      var data=val('rdt')||oggi,met=val('rm'),note=val('rn'),p;
+      if(tipo==='quota'){var base=c.tessera.scadenza>data?c.tessera.scadenza:data;c.tessera.scadenza=EQ.addDays(base,365);c.tessera.pagata=true;
+        p=EQ.registraPagamento(st,{clienteId:c.id,data:data,importo:imp,metodo:met,tipo:'quota',causale:'Quota associativa annuale · tessera '+c.tessera.numero+' valida fino al '+EQ.fmtDataCorta(c.tessera.scadenza),note:note});}
+      else if(tipo==='pacchetto'){var l=EQ.listino(st,val('rl'));var pk=EQ.vendiPacchetto(st,c.id,l.id,data,null);pk.prezzo=imp;
+        p=EQ.registraPagamento(st,{clienteId:c.id,data:data,importo:imp,metodo:met,tipo:'corrispettivo',causale:l.nome+' · valido dal '+EQ.fmtDataCorta(pk.dal)+' al '+EQ.fmtDataCorta(pk.al),note:note,pacchettoId:pk.id});
+        st.pren.forEach(function(x){if(x.clienteId==c.id&&!x.pacchettoId&&!x.pagamentoId&&x.stato==='confermata'&&x.data>=pk.dal&&x.data<=pk.al&&pk.usati<pk.ingressi){var t=EQ.trovaTemplate(st,x.cid);if(t&&(pk.tipo===t.tipo||pk.tipo==='open')){x.pacchettoId=pk.id;pk.usati++;}}});}
+      else if(tipo==='lezione'){var cz=cp?'Lezione di '+cp.nomeTipo+' del '+EQ.fmtDataCorta(pr.data)+' ore '+cp.ora:'Lezione singola di '+(val('rd')==='pilates'?'Pilates Matwork':'Reformer');
+        p=EQ.registraPagamento(st,{clienteId:c.id,data:data,importo:imp,metodo:met,tipo:'corrispettivo',causale:cz,note:note,prenId:pr?pr.id:null});if(pr)pr.pagamentoId=p.id;}
+      else{var cz2=(val('rcz')||'').trim();if(!cz2)return err('Scrivi la causale.');p=EQ.registraPagamento(st,{clienteId:c.id,data:data,importo:imp,metodo:met,tipo:'corrispettivo',causale:cz2,note:note});}
+      EQ.save(st);render();toast('Pagamento registrato','Ricevuta n. '+p.ricevuta+' · '+EQ.euro(imp));mostraRicevuta(p,o.dopo);
+    };
+  }
+  draw();
+}
+
+function ricevutaHtml(p){
+  var a=st.asd,c=cl(p.clienteId)||{},quota=p.tipo==='quota';
+  return '<div class="ric'+(p.annullata?' ann':'')+'">'+(p.annullata?'<div class="ric-ann">ANNULLATA</div>':'')+
+   '<div class="ric-h"><div><b>'+esc(a.denominazione)+'</b><span>Associazione Sportiva Dilettantistica</span><span>'+esc(a.sede)+'</span><span>C.F. '+esc(a.cf)+' · '+esc(a.rasd)+'</span><span>'+esc(a.affiliazione)+'</span></div><div class="ric-n"><small>Ricevuta</small><b>n. '+esc(p.ricevuta)+'</b><span>del '+EQ.fmtDataCorta(p.data)+'</span></div></div>'+
+   '<div class="ric-b"><p>Si dichiara di aver ricevuto da</p><div class="ric-l"><b>'+esc(EQ.nomeCompleto(c))+'</b>'+(c.cf?' · C.F. '+esc(c.cf):'')+'</div><div class="ric-s">Socio · tessera n. '+esc(c.tessera?c.tessera.numero:'—')+(c.indirizzo?' · '+esc(c.indirizzo):'')+'</div>'+
+   '<p>la somma di</p><div class="ric-imp">€ '+euroIt(p.importo)+' <span>('+EQ.inLettere(p.importo)+' euro)</span></div>'+
+   '<p>a titolo di</p><div class="ric-l">'+(quota?'Quota associativa annuale':'Corrispettivo specifico per attività sportiva dilettantistica')+'</div><div class="ric-s">'+esc(p.causale)+(p.note?' · '+esc(p.note):'')+'</div>'+
+   '<p>modalità di pagamento</p><div class="ric-l">'+esc(p.metodo)+'</div></div>'+
+   '<div class="ric-f"><div class="ric-dic">'+esc(quota?a.dicituraQuota:a.dicituraCorrispettivo)+(p.bollo?'<br>Imposta di bollo assolta sull\'originale (importo superiore a € 77,47).':'')+'</div>'+(p.bollo?'<div class="ric-bollo">Marca da bollo<br>€ 2,00</div>':'')+
+   '<div class="ric-firma"><span>Roma, '+EQ.fmtDataCorta(p.data)+'</span><span>Il Presidente<br><i>'+esc(a.presidente)+'</i></span></div></div>'+
+   '<div class="ric-demo">Documento dimostrativo · dati dell\'associazione inventati</div></div>';
+}
+function testoRicevuta(p){var c=cl(p.clienteId)||{};return 'Ciao '+(c.nome||'')+', ti confermiamo il pagamento di € '+euroIt(p.importo)+' ('+p.causale+'). Ricevuta n. '+p.ricevuta+' del '+EQ.fmtDataCorta(p.data)+' emessa da '+st.asd.denominazione+'. Grazie!';}
+function mostraRicevuta(p,dopo){
+  if(!p)return;var c=cl(p.clienteId)||{};
+  modale('<h2>Ricevuta n. '+esc(p.ricevuta)+'</h2><div class="info">'+esc(EQ.nomeCompleto(c))+' · '+EQ.euro(p.importo)+' · '+esc(p.metodo)+'</div><div class="ricw">'+ricevutaHtml(p)+'</div>'+
+    '<div class="mfoot"><div class="acts"><button class="btn btn-p" id="rprint">Stampa / salva PDF</button>'+(c.tel?waBtn(c.tel,testoRicevuta(p),'Invia su WhatsApp'):'')+(c.email?'<a class="btn" href="mailto:'+esc(c.email)+'?subject='+encodeURIComponent('Ricevuta n. '+p.ricevuta+' – '+st.asd.denominazione)+'&body='+encodeURIComponent(testoRicevuta(p))+'">Email</a>':'')+'</div><div class="acts">'+(p.annullata?'':'<button class="btn btn-x" id="rann">Annulla ricevuta</button>')+'<button class="btn" id="rclose">Chiudi</button></div></div>',720);
+  document.getElementById('rprint').onclick=function(){var s=document.getElementById('stampa');s.innerHTML=ricevutaHtml(p)+'<div class="taglio"></div>'+ricevutaHtml(p).replace('<div class="ric','<div class="ric copia');window.print();};
+  document.getElementById('rclose').onclick=function(){chiudi();if(dopo)dopo();};
+  var an=document.getElementById('rann');if(an)an.onclick=function(){if(an.dataset.ok!=='1'){an.dataset.ok='1';an.textContent='Conferma annullamento';an.classList.add('btn-p');return;}
+    p.annullata=true;p.annullataIl=oggi;if(p.prenId){var pr=st.pren.find(function(x){return x.id==p.prenId});if(pr)pr.pagamentoId=null;}if(p.pacchettoId){var pk=st.pacchetti.find(function(x){return x.id===p.pacchettoId});if(pk){pk.annullato=true;st.pren.forEach(function(x){if(x.pacchettoId===pk.id){x.pacchettoId=null;}});}}if(p.tipo==='quota'){var cq=cl(p.clienteId);if(cq)cq.tessera.scadenza=EQ.addDays(cq.tessera.scadenza,-365);}EQ.save(st);render();toast('Ricevuta annullata','n. '+p.ricevuta+' · resta in elenco come annullata');mostraRicevuta(p,dopo);};
+}
+
+function vIncassi(){
+  var mesi=[];for(var i=0;i<12;i++){var d=new Date();d.setDate(1);d.setMonth(d.getMonth()-i);mesi.push(d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'));}
+  var l=st.pagamenti.filter(function(p){return p.data.slice(0,7)===mInc}).sort(function(a,b){return a.data<b.data?1:a.data>b.data?-1:b.id-a.id}),val_=l.filter(function(p){return !p.annullata}),tot=0,quote=0,corr=0,per={};
+  val_.forEach(function(p){tot+=p.importo;if(p.tipo==='quota')quote+=p.importo;else corr+=p.importo;per[p.metodo]=(per[p.metodo]||0)+p.importo});
+  var dai=daIncassare();
+  var h='<div class="topb"><div><h1>Pagamenti e ricevute</h1><p>Ogni pagamento genera una ricevuta numerata dell\'A.S.D., da stampare o inviare al socio.</p></div><div class="acts"><button class="btn btn-p" id="nreg">+ Registra pagamento</button></div></div>';
+  h+='<div class="tabs" id="itabs">'+[['pagamenti','Pagamenti e ricevute',0],['daincassare','Da incassare',dai.length],['asd','Dati A.S.D.',0]].map(function(t){return '<button data-t="'+t[0]+'" class="'+(tabInc===t[0]?'on':'')+'">'+t[1]+(t[2]?'<span class="cnt">'+t[2]+'</span>':'')+'</button>'}).join('')+'</div>';
+  if(tabInc==='pagamenti'){
+    h+='<div class="kpis"><div class="kpi acc"><small>Totale del mese</small><b>'+EQ.euro(tot)+'</b><span>'+val_.length+' ricevute valide</span></div><div class="kpi"><small>Quote associative</small><b>'+EQ.euro(quote)+'</b></div><div class="kpi"><small>Corrispettivi (pacchetti e lezioni)</small><b>'+EQ.euro(corr)+'</b></div><div class="kpi"><small>Per metodo</small><span style="display:block;margin-top:8px;font-size:13px;line-height:1.7;color:var(--ink)">'+METODI.map(function(m){return m+': <strong>'+EQ.euro(per[m]||0)+'</strong>'}).join('<br>')+'</span></div></div>';
+    h+='<div class="card"><div class="filters"><label class="fld">Mese<select id="mi">'+mesi.map(function(m){return '<option value="'+m+'"'+(m===mInc?' selected':'')+'>'+cap1(EQ.MESI[+m.slice(5)-1])+' '+m.slice(0,4)+'</option>'}).join('')+'</select></label><span style="flex:1"></span><button class="btn" id="iprint" style="align-self:end">Stampa registro</button></div><div class="tw"><table class="tbl"><tr><th>Ricevuta</th><th>Data</th><th>Socio</th><th>Causale</th><th>Metodo</th><th class="r">Importo</th><th></th></tr>'+
+      (l.length?l.map(function(p){return '<tr'+(p.annullata?' style="opacity:.5"':'')+'><td><b>n. '+esc(p.ricevuta)+'</b>'+(p.annullata?' <span class="pill no">annullata</span>':'')+'</td><td>'+EQ.fmtDataCorta(p.data)+'</td><td><a href="#" data-go="cliente" data-p="'+p.clienteId+'" style="color:var(--ink);font-weight:700;text-decoration:none">'+esc(nome(p.clienteId))+'</a></td><td>'+(p.tipo==='quota'?'<span class="pill">quota</span> ':'')+esc(p.causale)+'</td><td>'+p.metodo+'</td><td class="r"><b>'+EQ.euro(p.importo)+'</b></td><td class="r"><button class="btn btn-s" data-ric="'+p.id+'">Ricevuta</button></td></tr>'}).join(''):'<tr><td colspan="7" class="empty">Nessun pagamento in questo mese.</td></tr>')+
+      '<tfoot><tr><td colspan="5">Totale del mese (ricevute valide)</td><td class="r">'+EQ.euro(tot)+'</td><td></td></tr></tfoot></table></div></div>';
+  }else if(tabInc==='daincassare'){
+    h+='<div class="card"><h3>Lezioni da incassare <small>lezioni di oggi e dei giorni passati senza pacchetto e non ancora pagate</small></h3>';
+    if(!dai.length)h+='<div class="empty">Nessuna lezione da incassare. ✓</div>';
+    else h+='<div class="tw"><table class="tbl"><tr><th>Lezione</th><th>Socio</th><th>Importo</th><th></th></tr>'+dai.map(function(p){var k=classeDi(p),c=cl(p.clienteId);return '<tr><td>'+tagT(k.tipo)+' <b>'+k.nomeTipo+'</b><div class="t">'+EQ.fmtData(p.data,1)+' · '+k.ora+'</div></td><td><b>'+esc(EQ.nomeCompleto(c))+'</b><div class="t">'+esc(c.tel)+'</div></td><td>'+EQ.euro(prezzoLezione(k.tipo))+'</td><td class="r">'+waBtn(c.tel,'Ciao '+c.nome+', ti ricordiamo il pagamento della lezione di '+k.nomeTipo+' del '+EQ.fmtDataCorta(p.data)+' ('+EQ.euro(prezzoLezione(k.tipo))+'). Puoi saldare in studio, anche con carta o Satispay. Grazie!','Ricorda')+' <button class="btn btn-s btn-p" data-inc="'+p.id+'">Incassa</button></td></tr>'}).join('')+'</table></div>';
+    h+='</div>';
+  }else{
+    var a=st.asd,f=[['denominazione','Denominazione'],['sede','Sede legale'],['cf','Codice fiscale'],['rasd','Iscrizione al Registro (RASD)'],['affiliazione','Affiliazione'],['presidente','Presidente / legale rappresentante'],['email','Email'],['telefono','Telefono']];
+    h+='<div class="g2"><div class="card"><h3>Intestazione delle ricevute</h3><div class="hint">Dati inventati per la demo: nella versione reale si inseriscono quelli dell\'associazione.</div>'+f.map(function(x){return '<label class="fld">'+x[1]+'<input data-asd="'+x[0]+'" value="'+esc(a[x[0]])+'"></label>'}).join('')+'</div>'+
+      '<div class="card"><h3>Diciture fiscali</h3><label class="fld">Ricevuta per quota associativa<textarea data-asd="dicituraQuota">'+esc(a.dicituraQuota)+'</textarea></label><label class="fld">Ricevuta per corrispettivi (pacchetti, lezioni)<textarea data-asd="dicituraCorrispettivo">'+esc(a.dicituraCorrispettivo)+'</textarea></label>'+
+      '<label class="fld" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="abollo" style="width:auto;margin:0"'+(a.bollo?' checked':'')+'> Segnala la marca da bollo da € 2,00 sopra € 77,47</label><div class="hint">Le diciture e il bollo vanno sempre verificati con il commercialista dell\'associazione.</div>'+
+      '<h3 style="margin-top:18px">Anteprima</h3><div class="ricw">'+ricevutaHtml(st.pagamenti.filter(function(p){return !p.annullata}).slice(-1)[0]||{id:0,clienteId:st.clienti[0].id,data:oggi,importo:220,metodo:'Carta',tipo:'corrispettivo',causale:'Carnet 10 Reformer',ricevuta:'1/'+oggi.slice(0,4),bollo:true})+'</div></div></div>';
+  }
+  main.innerHTML=h;
+  document.querySelectorAll('#itabs button').forEach(function(b){b.onclick=function(){tabInc=b.dataset.t;render()}});
+  document.getElementById('nreg').onclick=function(){registraUI({})};
+  main.querySelectorAll('[data-ric]').forEach(function(b){b.onclick=function(){mostraRicevuta(pagamento(b.dataset.ric))}});
+  main.querySelectorAll('[data-inc]').forEach(function(b){b.onclick=function(){var p=st.pren.find(function(q){return q.id==b.dataset.inc});registraUI({clienteId:p.clienteId,prenId:p.id,tipo:'lezione'})}});
+  main.querySelectorAll('[data-asd]').forEach(function(x){x.onchange=function(){st.asd[x.dataset.asd]=x.value;EQ.save(st);render();toast('Dati A.S.D. salvati','Compaiono su tutte le ricevute');}});
+  var ab=document.getElementById('abollo');if(ab)ab.onchange=function(){st.asd.bollo=ab.checked;EQ.save(st);render();};
+  var mi=document.getElementById('mi');if(mi)mi.onchange=function(e){mInc=e.target.value;render()};
+  var ip=document.getElementById('iprint');if(ip)ip.onclick=function(){stampa('Registro ricevute · '+esc(st.asd.denominazione),cap1(EQ.MESI[+mInc.slice(5)-1])+' '+mInc.slice(0,4)+' · totale '+EQ.euro(tot),'<table><tr><th>N.</th><th>Data</th><th>Socio</th><th>Causale</th><th>Metodo</th><th>Importo</th></tr>'+l.map(function(p){return '<tr><td>'+p.ricevuta+'</td><td>'+EQ.fmtDataCorta(p.data)+'</td><td>'+esc(nome(p.clienteId))+'</td><td>'+(p.annullata?'ANNULLATA · ':'')+esc(p.causale)+'</td><td>'+p.metodo+'</td><td>'+(p.annullata?'—':EQ.euro(p.importo))+'</td></tr>'}).join('')+'</table>')};
+}
+
+/* ---------- CLASSI E ORARI ---------- */
+function vClassi(){
+  var h='<div class="topb"><div><h1>Classi e orari</h1><p>Settimana tipo: posti, insegnanti e livelli. Ogni modifica compare subito sul sito.</p></div><div class="acts"><button class="btn" id="cprint">Stampa orario</button></div></div>';
+  h+='<div class="tabs" id="gtabs">';for(var g=1;g<=6;g++)h+='<button data-g="'+g+'" class="'+(g===filtroGiorno?'on':'')+'">'+cap1(EQ.GIORNI[g])+'</button>';h+='</div>';
+  h+='<div class="card tw"><table class="tbl"><tr><th>Ora</th><th>Classe</th><th>Livello</th><th>Insegnante</th><th>Posti</th><th>Attiva</th></tr>';
+  st.template.filter(function(t){return t.giorno===filtroGiorno}).forEach(function(t){
+    h+='<tr><td><b style="font:500 20px Cormorant Garamond,serif">'+t.ora+'</b> <span class="muted">– '+EQ.oraFine(t.ora,50)+'</span></td><td>'+tagT(t.tipo)+' '+EQ.TIPI[t.tipo].nome+'<div class="muted">'+EQ.TIPI[t.tipo].sala+'</div></td>'+
+      '<td><input type="text" data-id="'+t.id+'" data-f="livello" value="'+esc(t.livello)+'"></td>'+
+      '<td><select data-id="'+t.id+'" data-f="istr">'+st.istruttori.map(function(i){return '<option'+(i.nome===t.istr?' selected':'')+'>'+esc(i.nome)+'</option>'}).join('')+'</select></td>'+
+      '<td><input type="number" min="1" max="'+(t.tipo==='reformer'?6:20)+'" data-id="'+t.id+'" data-f="cap" value="'+t.cap+'"></td>'+
+      '<td><label class="sw"><input type="checkbox" data-id="'+t.id+'" data-f="attiva"'+(t.attiva?' checked':'')+'><span></span></label></td></tr>';
+  });
+  h+='</table><p class="muted" style="margin:14px 4px 0">La Sala Reformer ha 6 macchine: le classi Reformer arrivano al massimo a 6 posti. Domenica chiuso, sabato solo mattina.</p></div>';
+  main.innerHTML=h;
+  document.querySelectorAll('#gtabs button').forEach(function(b){b.onclick=function(){filtroGiorno=+b.dataset.g;render()}});
+  main.querySelectorAll('[data-f]').forEach(function(x){x.onchange=function(){var t=EQ.trovaTemplate(st,x.dataset.id),f=x.dataset.f;
+    if(f==='attiva')t.attiva=x.checked;else if(f==='cap'){var v=Math.max(1,Math.min(+x.max,parseInt(x.value)||1));t.cap=v;x.value=v;}else t[f]=x.value;
+    EQ.save(st);toast('Salvato','Orario aggiornato anche sul sito.');}});
+  document.getElementById('cprint').onclick=function(){var t='<table><tr><th>Giorno</th><th>Ora</th><th>Classe</th><th>Livello</th><th>Insegnante</th><th>Posti</th></tr>';
+    st.template.forEach(function(x){if(x.attiva)t+='<tr><td>'+EQ.GIORNI[x.giorno]+'</td><td>'+x.ora+'</td><td>'+EQ.TIPI[x.tipo].nome+'</td><td>'+esc(x.livello)+'</td><td>'+esc(x.istr)+'</td><td>'+x.cap+'</td></tr>'});
+    stampa('Orario settimanale','Classi attive',t+'</table>');};
+}
+
+/* ---------- INSEGNANTI ---------- */
+function vIstr(){
+  var sett=[];for(var i=0;i<6;i++)sett.push(EQ.addDays(lunedi(oggi),i));
+  var h='<div class="topb"><div><h1>Insegnanti</h1><p>Classi e ore della settimana per ogni insegnante.</p></div></div><div class="g3">';
+  st.istruttori.forEach(function(ins){var cls=st.template.filter(function(t){return t.attiva&&t.istr===ins.nome}),iscr=0;sett.forEach(function(d){EQ.classi(st,d).forEach(function(c){if(c.istr===ins.nome)iscr+=c.prenotati})});
+    h+='<div class="card"><div style="display:flex;gap:12px;align-items:center;margin-bottom:14px"><div class="av big" style="width:54px;height:54px;font-size:22px">'+ins.nome.split(' ').map(function(x){return x[0]}).join('')+'</div><div><h3 style="margin:0;font-size:24px">'+esc(ins.nome)+'</h3><div class="t">'+esc(ins.discipline)+'</div></div></div>'+
+      '<dl class="dl"><dt>Classi a settimana</dt><dd>'+cls.length+' ('+cls.filter(function(t){return t.tipo==='reformer'}).length+' Reformer · '+cls.filter(function(t){return t.tipo==='pilates'}).length+' Pilates)</dd><dt>Iscritti questa settimana</dt><dd>'+iscr+'</dd><dt>Cellulare</dt><dd>'+esc(ins.tel)+'</dd></dl><div class="acts" style="margin-top:14px">'+waBtn(ins.tel,'Ciao '+ins.nome.split(' ')[0]+'! ','Scrivi')+'</div></div>'});
+  main.innerHTML=h+'</div>';
+}
+
+/* ---------- IMPOSTAZIONI ---------- */
+function vImp(){
+  var s=st.studio,nomi={conferma:'Conferma prenotazione',promemoria:'Promemoria del giorno prima',annullo:'Annullamento',attesa:'Posto libero (lista d\'attesa)',tessera:'Tessera in scadenza',certificato:'Certificato in scadenza'};
+  var h='<div class="topb"><div><h1>Impostazioni</h1><p>Dati dello studio, messaggi WhatsApp e opzioni della demo.</p></div></div><div class="g2"><div class="card"><h3>Messaggi WhatsApp <small>parole tra graffe: {nome} {classe} {giorno} {ora} {tessera} {scadenza}</small></h3>';
+  Object.keys(nomi).forEach(function(k){h+='<label class="fld">'+nomi[k]+'<textarea data-m="'+k+'">'+esc(st.msg[k])+'</textarea></label>'});
+  h+='<button class="btn" id="mrip">Ripristina i testi originali</button></div><div><div class="card"><h3>Lo studio</h3><dl class="dl"><dt>Nome</dt><dd>'+esc(s.nome)+' · '+esc(s.sottotitolo)+'</dd><dt>Indirizzo</dt><dd>'+esc(s.indirizzo)+', '+esc(s.citta)+'</dd><dt>WhatsApp</dt><dd>'+esc(s.telefono)+'</dd><dt>Sale</dt><dd>Ingresso accogliente · Sala Reformer (6) · Sala Pilates (10) · Spogliatoio relax · Bagno</dd><dt>Orari</dt><dd>Lun–Ven 9–12 e 15–19 · Sab 9–12</dd></dl></div>'+
+   '<div class="card"><h3>Dati della demo</h3><p class="muted" style="margin-top:0">Soci, prenotazioni e incassi di esempio sono generati in automatico. Puoi riportare la demo allo stato iniziale quando vuoi.</p><button class="btn" id="reset">Ripristina i dati della demo</button><div class="msg" id="rmsg"></div><p class="muted" style="margin-top:20px">Sito dello studio: <a href="../" target="_blank" rel="noopener">apri il sito</a> · Realizzato con <a href="/" target="_blank" rel="noopener">Central Court</a></p></div></div></div>';
+  main.innerHTML=h;
+  main.querySelectorAll('[data-m]').forEach(function(x){x.onchange=function(){st.msg[x.dataset.m]=x.value;EQ.save(st);toast('Messaggio salvato',nomi[x.dataset.m]);}});
+  document.getElementById('mrip').onclick=function(){st.msg=JSON.parse(JSON.stringify(EQ.MSG));EQ.save(st);render();toast('Testi ripristinati','');};
+  var b=document.getElementById('reset'),armed=false;b.onclick=function(){if(!armed){armed=true;b.textContent='Conferma: cancella tutto e ricomincia';b.classList.add('btn-p');return;}
+    st=EQ.reset();seedAll();armed=false;b.textContent='Ripristina i dati della demo';b.classList.remove('btn-p');var m=document.getElementById('rmsg');m.className='msg k';m.textContent='Demo ripristinata.';renderMenu();};
+}
+
+/* aggiornamento in tempo reale dal sito */
+addEventListener('storage',function(e){if(e.key!==EQ.K)return;var primaP=st.pren.map(function(p){return p.id}),primaA=st.attesa.map(function(a){return a.id}),primaC=st.clienti.length;st=EQ.load();
+  st.pren.filter(function(p){return primaP.indexOf(p.id)<0&&p.origine==='sito'}).forEach(function(p){var c=classeDi(p);toast('Nuova prenotazione dal sito',nome(p.clienteId)+' · '+(c?c.nomeTipo+' '+c.ora:'')+' · '+EQ.fmtData(p.data,1),true);if(view!=='prenotazioni')nuove++;});
+  st.attesa.filter(function(a){return primaA.indexOf(a.id)<0}).forEach(function(a){toast('Nuova richiesta in lista d\'attesa',nome(a.clienteId));});
+  if(st.clienti.length>primaC)toast('Nuovo socio dal sito','Scheda e tessera create in automatico');
+  if(document.getElementById('app').classList.contains('on')){render();if(aperta)apriClasse(aperta);}});
+try{if(sessionStorage.getItem('eq_g2')==='1')entra();}catch(e){}
+})();
+</script>
+</body>
+</html>

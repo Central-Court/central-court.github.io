@@ -1,0 +1,587 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Equilibrio · Reformer & Pilates Studio · Roma</title>
+<meta name="description" content="Studio boutique di Reformer e Pilates a Roma, Via Flaminia 128. Classi a numero chiuso, posti disponibili in tempo reale e prenotazione online.">
+<meta name="robots" content="noindex,follow">
+<meta name="theme-color" content="#1f1b1c">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="icona-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta property="og:title" content="Equilibrio · Reformer & Pilates Studio">
+<meta property="og:description" content="Classi di Reformer e Pilates a numero chiuso a Roma. Posti in tempo reale e prenotazione online.">
+<meta property="og:image" content="https://images.pexels.com/photos/8769163/pexels-photo-8769163.jpeg?auto=compress&cs=tinysrgb&w=1200&h=630&fit=crop">
+<link rel="preconnect" href="https://images.pexels.com">
+<link href="/fonts/fonts.css" rel="stylesheet">
+<style>
+:root{
+  --bd:#6b1a2b;--bd2:#8c2b40;--bd3:#4a0f1c;--bd-soft:#f3e9eb;
+  --g0:#4b4546;--g1:#3d3839;--g2:#332e2f;--g3:rgba(255,255,255,.16);--g4:#9a9192;--ink:#f3efed;--mut:#bdb5b3;--dk:#1f1b1c;--bdt:#c0566e;--w:#fff;--ok:#2f7a55;
+  --ease:cubic-bezier(.16,1,.3,1)
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--g1);color:var(--ink);font:400 16px/1.7 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}img{display:block;max-width:100%}
+.wrap{width:min(1240px,100% - 48px);margin:0 auto}
+h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:400;line-height:1;margin:0;letter-spacing:-.015em}
+h2{font-size:clamp(40px,4.8vw,68px)}
+h2 em,h1 em,h3 em{font-style:italic;color:var(--bdt)}
+.eyebrow{display:inline-flex;align-items:center;gap:14px;font:600 11px/1 Manrope,sans-serif;letter-spacing:.32em;text-transform:uppercase;color:var(--bdt);margin-bottom:18px}
+.eyebrow:before{content:"";width:40px;height:1px;background:currentColor}
+.lead{color:var(--mut);font-size:17px;max-width:520px;font-weight:300}
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:12px;border:0;cursor:pointer;text-decoration:none;font:600 12px/1 Manrope,sans-serif;letter-spacing:.2em;text-transform:uppercase;padding:21px 34px;border-radius:999px;transition:color .5s var(--ease),box-shadow .5s;overflow:hidden;isolation:isolate}
+.btn:before{content:"";position:absolute;inset:0;border-radius:inherit;transform:scaleX(0);transform-origin:right;transition:transform .6s var(--ease);z-index:-1}
+.btn:hover:before{transform:scaleX(1);transform-origin:left}
+.btn-p{background:var(--bd);color:#fff}.btn-p:before{background:var(--bd3)}
+.btn-w{background:#fff;color:#262122}.btn-w:before{background:var(--bd)}.btn-w:hover{color:#fff}
+.btn-g{background:transparent;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.55)}.btn-g:before{background:#fff}.btn-g:hover{color:var(--ink)}
+.btn-o{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}.btn-o:before{background:#fff}.btn-o:hover{color:#262122}
+.btn .ar{transition:transform .5s var(--ease)}.btn:hover .ar{transform:translateX(5px)}
+
+.demo-bar{position:relative;z-index:60;background:var(--dk);color:rgba(255,255,255,.72);font-size:12.5px}
+.demo-bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0;flex-wrap:wrap}
+.demo-bar b{color:#fff;font-weight:600}.demo-bar a{color:#fff;font-weight:700;text-decoration:none;white-space:nowrap;border-bottom:1px solid rgba(255,255,255,.4)}
+.demo-bar em{font-style:normal}.demo-bar .wrap{flex-wrap:nowrap}
+.demo-bar img{width:20px;height:20px;border-radius:50%;display:inline-block;vertical-align:-5px;margin-right:8px}
+
+header.top{position:fixed;left:0;right:0;top:0;z-index:50;transition:background .6s var(--ease),top .4s,box-shadow .6s;color:#fff}
+header.top.sc{top:0;background:rgba(31,27,28,.88);backdrop-filter:blur(18px) saturate(1.2);-webkit-backdrop-filter:blur(18px);color:var(--ink);box-shadow:0 1px 0 rgba(0,0,0,.06)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:92px;transition:height .5s var(--ease)}
+header.top.sc .wrap{height:74px}
+.brand{display:flex;align-items:center;gap:14px;text-decoration:none}
+.brand svg{width:46px;height:46px}
+.brand b{display:block;font:400 30px/1 'Cormorant Garamond',serif;letter-spacing:.04em}
+.brand small{display:block;font:600 9px/1.2 Manrope;letter-spacing:.34em;text-transform:uppercase;opacity:.75;margin-top:6px}
+nav.nav{display:flex;align-items:center;gap:26px}
+nav.nav .ris{display:inline-flex;align-items:center;gap:7px;opacity:.85}nav.nav .ris:before{content:"";width:7px;height:9px;border:1.4px solid currentColor;border-radius:2px;margin-top:3px;box-shadow:0 -4px 0 -1.4px transparent}
+nav.nav a{text-decoration:none;white-space:nowrap;font:600 11px Manrope;letter-spacing:.18em;text-transform:uppercase;position:relative;padding:6px 0}
+nav.nav a:not(.btn):after{content:"";position:absolute;left:0;bottom:0;height:1px;width:100%;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease)}
+nav.nav a:not(.btn):hover:after{transform:scaleX(1);transform-origin:left}
+nav.nav .btn{padding:15px 24px;font-size:11px}
+header.top:not(.sc) nav.nav .btn{background:#fff;color:#262122}
+header.top:not(.sc) nav.nav .btn:before{background:var(--bd)}header.top:not(.sc) nav.nav .btn:hover{color:#fff}
+.burger{display:none;background:none;border:0;width:46px;height:46px;cursor:pointer;color:inherit;position:relative;z-index:2}
+.burger span{display:block;width:26px;height:1.5px;background:currentColor;margin:6px auto;transition:.4s var(--ease)}
+.burger.on span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}.burger.on span:nth-child(2){opacity:0}.burger.on span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+
+.hero{position:relative;height:88vh;min-height:600px;overflow:hidden;color:#fff;display:flex;align-items:flex-end;background:#2b2627;padding:0}
+.hero .bg{position:absolute;inset:-6% -4%;background:url(https://images.pexels.com/photos/8769163/pexels-photo-8769163.jpeg?auto=compress&cs=tinysrgb&w=2000) center 40%/cover;animation:kb 26s ease-in-out infinite alternate;will-change:transform}
+@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.14) translate3d(-1.5%,-1%,0)}}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(38,33,34,.84) 0%,rgba(38,33,34,.48) 45%,rgba(38,33,34,.12) 100%),linear-gradient(0deg,rgba(38,33,34,.72),transparent 45%)}
+.hero .in{position:relative;z-index:2;padding-bottom:9vh;width:min(1240px,100% - 48px)}
+.hero h1{font-size:clamp(58px,9vw,140px);line-height:.9;font-weight:300;margin-bottom:26px}
+.hero h1 em{color:#fff;font-weight:300}
+.hero h1 .l{display:block;overflow:hidden;padding-bottom:.06em}
+.hero h1 .l span{display:block;transform:translateY(105%);animation:up 1.4s var(--ease) forwards}
+.hero h1 .l:nth-child(2) span{animation-delay:.15s}
+@keyframes up{to{transform:none}}
+.hero .eyebrow{color:#fff;opacity:0;animation:fade 1.2s .5s forwards}
+.hero .sub{display:flex;align-items:flex-end;justify-content:space-between;gap:40px;flex-wrap:wrap;opacity:0;animation:fade 1.2s .8s forwards}
+.hero .sub p{max-width:470px;margin:0;font-size:17.5px;font-weight:300;color:rgba(255,255,255,.86)}
+.hero .cta{display:flex;gap:14px;flex-wrap:wrap}
+@keyframes fade{to{opacity:1}}
+.live{position:absolute;right:max(24px,calc((100% - 1240px)/2));top:24vh;z-index:3;background:rgba(255,255,255,.12);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.25);padding:20px 24px;min-width:270px;opacity:0;animation:fade 1.2s 1.2s forwards}
+.live small{display:flex;align-items:center;gap:10px;font:600 10px/1 Manrope;letter-spacing:.26em;text-transform:uppercase;color:rgba(255,255,255,.8)}
+.live small i{width:7px;height:7px;border-radius:50%;background:#7fd1a5;box-shadow:0 0 0 0 rgba(127,209,165,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(127,209,165,0)}}
+.live b{display:block;font:400 28px/1.1 'Cormorant Garamond',serif;margin:12px 0 4px}
+.live span{font-size:13.5px;color:rgba(255,255,255,.82)}
+.live a{display:inline-block;margin-top:12px;font:600 10.5px Manrope;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.5);padding-bottom:3px}
+.scroll{position:absolute;left:50%;bottom:28px;z-index:3;width:1px;height:60px;background:rgba(255,255,255,.25);overflow:hidden}
+.scroll:after{content:"";position:absolute;left:0;top:-30px;width:1px;height:30px;background:#fff;animation:sc 2.2s var(--ease) infinite}
+@keyframes sc{to{top:60px}}
+
+.marq{background:var(--bd);color:#fff;overflow:hidden;padding:22px 0;white-space:nowrap}
+.marq div{display:inline-flex;animation:mq 38s linear infinite;font:italic 300 30px/1 'Cormorant Garamond',serif}
+.marq span{display:inline-flex;align-items:center;gap:46px;padding-right:46px}.marq span:after{content:"✦";font-style:normal;font-size:12px;opacity:.6}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+section{padding:72px 0;position:relative}
+
+.manif{text-align:center}
+.manif p{font:300 clamp(26px,3vw,42px)/1.25 'Cormorant Garamond',serif;max-width:1050px;margin:0 auto;letter-spacing:-.01em}
+.manif p .w{opacity:.2;transition:opacity .6s}
+.manif p .w.on{opacity:1}
+.manif p em{color:var(--bdt)}
+.manif .sig{margin-top:20px;font:600 11px Manrope;letter-spacing:.32em;text-transform:uppercase;color:var(--mut)}
+
+.disc{background:var(--g2)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.split+.split{margin-top:60px}
+.split.rev .duo{order:2}
+.duo{position:relative;padding:0 16% 10% 0}.split.rev .duo{padding:0 0 10% 16%}
+.inset{position:absolute;right:0;bottom:0;width:38%;aspect-ratio:4/5;overflow:hidden;border:10px solid var(--g2);z-index:2}
+.split.rev .inset{right:auto;left:0}
+.split.rev .media .num{left:auto;right:28px}
+.inset img{width:100%;height:100%;object-fit:cover;transition:transform 1.8s var(--ease)}.inset:hover img{transform:scale(1.06)}
+.media{position:relative;overflow:hidden;aspect-ratio:4/3;background:var(--g2)}
+.media img{position:absolute;left:0;top:-12%;width:100%;height:124%;object-fit:cover;will-change:transform}
+.media .num{position:absolute;left:28px;top:14px;font:italic 300 120px/1 'Cormorant Garamond',serif;color:#fff;opacity:.92;text-shadow:0 4px 30px rgba(0,0,0,.25)}
+.txt h3{font-size:clamp(44px,4.4vw,64px);margin-bottom:18px}
+.txt p{color:var(--mut);font-weight:300;font-size:16.5px;margin:0 0 22px}
+.specs{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--g3);margin-bottom:24px}
+.specs div{padding:12px 0;border-bottom:1px solid var(--g3)}
+.specs div:nth-child(odd){padding-right:20px;border-right:1px solid var(--g3)}.specs div:nth-child(even){padding-left:24px}
+.specs small{display:block;font:600 10px Manrope;letter-spacing:.26em;text-transform:uppercase;color:var(--g4)}
+.specs b{font:400 23px/1.3 'Cormorant Garamond',serif}
+
+.nums{background:var(--dk);color:#fff;padding:90px 0}
+.nums .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:30px}
+.nums .wrap>div{border-left:1px solid rgba(255,255,255,.18);padding-left:28px}
+.nums b{display:block;font:300 clamp(60px,7vw,100px)/1 'Cormorant Garamond',serif}
+.nums span{font:600 10.5px Manrope;letter-spacing:.24em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:34px;flex-wrap:wrap}
+.gal{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:185px;gap:12px}
+.sp{position:relative;overflow:hidden;color:#fff;background:var(--g2)}
+.sp:nth-child(1){grid-column:span 7;grid-row:span 2}
+.sp:nth-child(2),.sp:nth-child(3){grid-column:span 5}
+.sp:nth-child(4),.sp:nth-child(5){grid-column:span 6}
+.sp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.8s var(--ease)}
+.sp:hover img{transform:scale(1.07)}
+.sp:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(38,33,34,.8),rgba(38,33,34,0) 58%)}
+.sp .cap{position:absolute;left:24px;right:24px;bottom:20px;z-index:2}
+.sp .cap small{font:600 10px Manrope;letter-spacing:.3em;text-transform:uppercase;opacity:.8}
+.sp .cap h3{font-size:clamp(28px,2.6vw,38px);margin:8px 0 0}
+.sp .cap p{margin:0;max-height:0;opacity:0;overflow:hidden;font-size:14.5px;font-weight:300;color:rgba(255,255,255,.9);transition:max-height .8s var(--ease),opacity .6s,margin .6s;max-width:420px}
+.sp:hover .cap p{max-height:90px;opacity:1;margin-top:10px}
+
+.orari{background:var(--g2)}
+.tools{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:22px}
+.days{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 8px;scrollbar-width:none}
+.days::-webkit-scrollbar{display:none}
+.day{flex:0 0 auto;border:0;background:var(--g0);padding:9px 0 8px;width:68px;text-align:center;cursor:pointer;font-family:Manrope;transition:.4s var(--ease);color:var(--ink)}
+.day small{display:block;font:600 10px Manrope;letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
+.day b{display:block;font:400 27px/1.1 'Cormorant Garamond',serif}
+.day:hover{background:#5a5354;transform:translateY(-2px)}
+.day.on{background:var(--bd);color:#fff;box-shadow:inset 0 0 0 1px var(--bdt)}.day.on small{color:rgba(255,255,255,.7)}
+.day.off{opacity:.5}
+.filtri{display:flex;background:var(--g0);padding:5px;border-radius:999px}
+.filtri button{border:0;background:none;padding:12px 20px;border-radius:999px;font:600 11px Manrope;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;color:var(--mut);transition:.3s}
+.filtri button.on{background:#fff;color:#262122}
+.fasce{display:grid;grid-template-columns:1fr 1fr;gap:34px}
+.fascia h3{font-size:30px;display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--g3)}
+.fascia h3 small{font:600 11px Manrope;letter-spacing:.2em;color:var(--mut)}
+.slot{display:grid;grid-template-columns:70px 1fr auto;gap:16px;align-items:center;background:var(--g0);padding:11px 16px;margin-bottom:6px;transition:.5s var(--ease);border-left:2px solid transparent}
+.slot:hover{background:#565051;border-left-color:var(--bdt);transform:translateX(4px)}
+.slot .ora b{display:block;font:400 27px/1 'Cormorant Garamond',serif}.slot .ora span{font-size:10.5px;color:var(--mut);letter-spacing:.04em}
+.slot .tp{display:flex;align-items:center;gap:10px;font:600 15px Manrope}
+.tag{font:700 9.5px/1 Manrope;letter-spacing:.16em;text-transform:uppercase;padding:5px 8px;background:var(--bd);color:#fff}
+.tag.p{background:var(--g4)}
+.slot .meta{font-size:12px;color:var(--mut);margin-top:0}
+.posti{display:flex;align-items:center;gap:4px;margin-top:5px;flex-wrap:wrap}
+.posti i{width:8px;height:8px;border-radius:50%;background:var(--bdt)}
+.posti i.l{background:transparent;box-shadow:inset 0 0 0 1.2px var(--g4)}
+.posti em{font-style:normal;font:600 11px Manrope;letter-spacing:.1em;text-transform:uppercase;margin-left:8px;color:var(--bdt)}
+.posti em.ok{color:#7fcf9f}
+.slot .btn{padding:12px 18px;font-size:10px;white-space:nowrap}
+.slot.full{background:rgba(255,255,255,.04)}
+.slot.past{opacity:.45}.slot.past:hover{transform:none;border-left-color:transparent;background:var(--g0)}
+.slot button:disabled{background:var(--g2);color:var(--mut);cursor:not-allowed}.slot button:disabled:before{display:none}
+.btn-att{background:transparent;color:#e7a9b6;box-shadow:inset 0 0 0 1px var(--bdt)}.btn-att:before{background:var(--bd)}.btn-att:hover{color:#fff}
+.vuoto{padding:34px;text-align:center;color:var(--mut);background:rgba(255,255,255,.05);font-style:italic;font-family:'Cormorant Garamond',serif;font-size:22px}
+.nota{margin-top:16px;font-size:12.5px;color:var(--mut);display:flex;gap:26px;flex-wrap:wrap;letter-spacing:.04em}
+.nota span{display:inline-flex;align-items:center;gap:9px}
+
+.memb{background:var(--g1)}
+.mgrid{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px;align-items:center}
+.card3d{perspective:1200px}
+.tess{position:relative;aspect-ratio:1.586;border-radius:18px;background:linear-gradient(135deg,#7d2235 0%,#5a1424 48%,#3d0b16 100%);color:#fff;padding:34px 36px;box-shadow:0 50px 90px -40px rgba(74,15,28,.75),inset 0 1px 0 rgba(255,255,255,.18);transition:transform .8s var(--ease);overflow:hidden}
+.tess:before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.2) 48%,transparent 60%);transform:translateX(-100%);animation:sheen 6s 1.5s infinite}
+@keyframes sheen{40%,100%{transform:translateX(100%)}}
+.tess:after{content:"";position:absolute;right:-90px;top:-90px;width:300px;height:300px;border-radius:50%;border:1px solid rgba(255,255,255,.14);box-shadow:0 0 0 40px rgba(255,255,255,.03),0 0 0 80px rgba(255,255,255,.025)}
+.tess .t1{display:flex;justify-content:space-between;align-items:flex-start}
+.tess .t1 b{font:400 30px/1 'Cormorant Garamond',serif;letter-spacing:.06em}
+.tess .t1 small{display:block;font:600 8.5px Manrope;letter-spacing:.34em;text-transform:uppercase;opacity:.7;margin-top:7px}
+.tess .chip{width:46px;height:34px;border-radius:7px;background:linear-gradient(135deg,#e9e4df,#b9b2ac);opacity:.85}
+.tess .nm{position:absolute;left:36px;bottom:30px}
+.tess .nm small,.tess .no small{display:block;font:600 8.5px Manrope;letter-spacing:.3em;text-transform:uppercase;opacity:.65}
+.tess .nm b{display:block;font:400 26px/1.2 'Cormorant Garamond',serif;letter-spacing:.04em;margin-top:4px}
+.tess .no{position:absolute;right:36px;bottom:30px;text-align:right;font:500 13px Manrope;letter-spacing:.22em}
+.tess .no small{margin-bottom:5px}
+#listino{display:grid;grid-template-columns:1fr 1fr;column-gap:34px}
+.lrow{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:11px 0;border-bottom:1px solid var(--g3)}
+.lrow b{font:400 20px/1.2 'Cormorant Garamond',serif}.lrow small{display:block;font-size:12.5px;color:var(--mut);margin-top:3px}
+.lrow span{font:400 24px 'Cormorant Garamond',serif;color:var(--bdt);white-space:nowrap}
+
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:60px;margin-top:30px}
+.step{border-top:1px solid var(--g3);padding-top:30px}
+.step b{font:italic 300 64px/1 'Cormorant Garamond',serif;color:var(--bd)}
+.step h3{font-size:32px;margin:20px 0 10px}.step p{color:var(--mut);margin:0;font-weight:300}
+
+.cont{background:var(--g2)}
+.cgrid{display:grid;grid-template-columns:.85fr 1.15fr;gap:60px;align-items:stretch}
+.crow{display:grid;grid-template-columns:120px 1fr;gap:18px;padding:14px 0;border-bottom:1px solid var(--g3);font-size:16.5px}
+.crow small{font:600 10px Manrope;letter-spacing:.26em;text-transform:uppercase;color:var(--mut);padding-top:5px}
+.crow a{text-decoration:none;border-bottom:1px solid var(--g3)}
+.map{position:relative;min-height:440px;overflow:hidden;background:var(--g3);box-shadow:0 40px 80px -45px rgba(38,33,34,.5)}
+.map iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:grayscale(.55) sepia(.12) contrast(1.03)}
+.pin{position:absolute;left:22px;bottom:22px;z-index:2;background:#fff;color:#262122;padding:18px 20px;max-width:290px;box-shadow:0 24px 50px -24px rgba(38,33,34,.5)}
+.pin small{display:block;font:600 9.5px Manrope;letter-spacing:.28em;text-transform:uppercase;color:var(--bd)}
+.pin b{display:block;font:400 26px/1.1 'Cormorant Garamond',serif;margin:6px 0 2px}
+.pin span{display:block;font-size:13.5px;color:#6c6566;margin-bottom:12px}
+.pin a{font:600 10.5px Manrope;letter-spacing:.2em;text-transform:uppercase;color:var(--bd);text-decoration:none;border-bottom:1px solid var(--bd);padding-bottom:3px}
+
+footer{background:var(--dk);color:rgba(255,255,255,.62);padding:50px 0 30px;font-size:13.5px}
+footer .big{font:300 clamp(48px,7vw,100px)/.9 'Cormorant Garamond',serif;color:#fff;letter-spacing:-.02em;margin-bottom:30px}
+footer .big em{color:#d9a7b2}
+footer .row{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.14);padding-top:28px}
+footer a{color:#fff;text-decoration:none}
+
+.ov{position:fixed;inset:0;background:rgba(38,33,34,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;z-index:100;padding:18px}
+.ov.on{display:flex;animation:fi .4s}
+@keyframes fi{from{opacity:0}}
+.mod{background:var(--g0);width:min(880px,100%);max-height:calc(100vh - 36px);overflow:auto;display:grid;grid-template-columns:.85fr 1.15fr;animation:mup .7s var(--ease)}
+@keyframes mup{from{transform:translateY(30px);opacity:0}}
+.mod .ph{position:relative;background:var(--dk) center/cover;color:#fff;padding:34px;display:flex;flex-direction:column;justify-content:flex-end;min-height:420px}
+.mod .ph:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(38,33,34,.9),rgba(38,33,34,.15))}
+.mod .ph>*{position:relative}
+.mod .ph small{font:600 10px Manrope;letter-spacing:.3em;text-transform:uppercase;opacity:.8}
+.mod .ph h3{font-size:44px;margin:10px 0 16px}
+.mod .ph dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0;font-size:13.5px}
+.mod .ph dt{opacity:.6}.mod .ph dd{margin:0}
+.mod .fm{padding:40px 38px;position:relative}
+.mod .x{position:absolute;right:14px;top:14px;width:42px;height:42px;border-radius:50%;border:0;background:var(--g1);cursor:pointer;font-size:20px;color:var(--mut);transition:.4s var(--ease)}
+.mod .x:hover{background:var(--dk);color:#fff;transform:rotate(90deg)}
+.mod h4{font:400 32px/1.1 'Cormorant Garamond',serif;margin:0 0 6px;padding-right:40px}
+.mod .hint{color:var(--mut);font-size:14px;margin:0 0 24px}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+label.f{display:block;font:600 10px Manrope;letter-spacing:.22em;text-transform:uppercase;color:var(--mut);margin-bottom:18px}
+label.f input{display:block;width:100%;margin-top:8px;padding:12px 0;border:0;border-bottom:1px solid var(--g3);font:500 16px Manrope;letter-spacing:0;text-transform:none;color:var(--ink);background:transparent;outline:none;transition:.3s;border-radius:0}
+label.f input:focus{border-color:var(--bdt)}
+.chk{display:flex;gap:10px;font-size:12.5px;color:var(--mut);margin:4px 0 22px;align-items:flex-start}.chk input{margin-top:3px;accent-color:var(--bd)}
+.err{background:var(--bd-soft);color:var(--bd);font-size:13.5px;padding:12px 14px;margin-bottom:16px;display:none}
+.mod .btn{width:100%}
+.done{text-align:center;padding:16px 0}.done .ck{width:78px;height:78px;border-radius:50%;border:1px solid var(--bdt);color:var(--bdt);display:grid;place-items:center;margin:0 auto 20px}
+.done p{color:var(--mut)}
+.mini-tess{margin:18px auto 6px;max-width:300px;aspect-ratio:1.586;border-radius:12px;background:linear-gradient(135deg,#7d2235,#3d0b16);color:#fff;text-align:left;padding:18px 20px;position:relative;font-size:11px}
+.mini-tess b{font:400 20px 'Cormorant Garamond',serif;letter-spacing:.05em}.mini-tess .n{position:absolute;left:20px;bottom:16px}.mini-tess .n strong{display:block;font:400 17px 'Cormorant Garamond',serif}
+.mini-tess .c{position:absolute;right:20px;bottom:16px;letter-spacing:.14em}
+
+.rv{opacity:0;transform:translateY(50px);transition:opacity 1.3s var(--ease),transform 1.3s var(--ease)}.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.12s}.rv.d2{transition-delay:.24s}
+.clip{opacity:0;transform:scale(.96);transition:opacity 1.4s var(--ease),transform 1.6s var(--ease)}.clip.in{opacity:1;transform:none}
+.cursor{position:fixed;left:0;top:0;width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:50%;background:var(--bd);color:#fff;display:grid;place-items:center;font:600 10px Manrope;letter-spacing:.2em;text-transform:uppercase;pointer-events:none;z-index:90;transform:scale(0);transition:transform .5s var(--ease)}
+.cursor.on{transform:scale(1)}
+
+@media (max-width:1120px){
+  .burger{display:block}
+  header.top.sc{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(31,27,28,.97)}
+  nav.nav{position:fixed;left:0;top:0;width:100%;height:100vh;height:100dvh;background:var(--dk);color:#fff;flex-direction:column;justify-content:center;gap:22px;transform:translateY(-100%);visibility:hidden;transition:transform .7s var(--ease),visibility 0s .7s;z-index:1}
+  nav.nav.on{transform:none;visibility:visible;transition:transform .7s var(--ease)}
+  nav.nav a{font:400 36px 'Cormorant Garamond',serif;letter-spacing:0;text-transform:none}
+  nav.nav .ris{font:600 12px Manrope;letter-spacing:.2em;text-transform:uppercase;opacity:.75}
+  nav.nav .btn{font:600 12px Manrope;letter-spacing:.2em;text-transform:uppercase;margin-top:10px}
+  header.top.menu-on{color:#fff;background:transparent;box-shadow:none}
+  .brand{position:relative;z-index:2}
+}
+@media (max-width:1000px){
+  section{padding:56px 0}
+  .split,.mgrid,.cgrid,.fasce{grid-template-columns:1fr;gap:50px}
+  .split.rev .duo{order:0}.split+.split{margin-top:50px}
+  .split{gap:30px}
+  .gal{grid-auto-rows:170px}
+  .map{min-height:360px}
+  .gal{grid-template-columns:1fr 1fr;grid-auto-rows:240px}
+  .sp:nth-child(n){grid-column:span 1;grid-row:span 1}.sp:nth-child(1){grid-column:span 2;grid-row:span 2}
+  .sp .cap p{max-height:90px;opacity:1;margin-top:8px}
+  .nums .wrap{grid-template-columns:1fr 1fr;row-gap:50px}
+  .steps{grid-template-columns:1fr;gap:30px}
+  .live{display:none}
+  .mod{grid-template-columns:1fr}.mod .ph{min-height:230px}
+  .cursor{display:none}
+}
+@media (max-width:600px){
+  .wrap,.hero .in{width:calc(100% - 36px)}
+  .hero{min-height:640px}.hero h1{font-size:64px}
+  .gal{grid-template-columns:1fr 1fr;grid-auto-rows:150px;gap:8px}.sp:nth-child(1){grid-column:span 2;grid-row:span 1}.sp .cap{left:14px;right:14px;bottom:12px}.sp .cap p{display:none}.sp .cap h3{font-size:22px}
+  #listino{grid-template-columns:1fr}
+  .slot{grid-template-columns:58px 1fr auto;row-gap:8px;padding:10px 12px}.slot .btn{grid-column:auto;padding:10px 12px}
+  .slot .meta{display:none}
+  .specs{grid-template-columns:1fr}.specs div:nth-child(n){padding:16px 0;border-right:0}
+  .f2{grid-template-columns:1fr}.mod .fm{padding:32px 22px}
+  .crow{grid-template-columns:1fr;gap:4px}
+  .tess{padding:22px 24px}.tess .nm{left:24px;bottom:20px}.tess .no{right:24px;bottom:20px}.tess .t1 b{font-size:24px}.tess .nm b{font-size:21px}
+  .demo-bar .wrap{font-size:12px}.demo-bar .dsc{display:none}
+  header.top .wrap{height:76px}.brand b{font-size:26px}.brand svg{width:40px;height:40px}
+  .media .num{font-size:84px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,.clip{opacity:1;transform:none;clip-path:none}.hero h1 .l span{transform:none}.hero .eyebrow,.hero .sub,.live{opacity:1}}
+</style>
+</head>
+<body>
+
+<header class="top" id="top"><div class="wrap">
+  <a class="brand" href="#">
+    <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22.5" fill="none" stroke="currentColor" stroke-width=".9"/><circle cx="24" cy="24" r="18.5" fill="none" stroke="currentColor" stroke-width=".4" opacity=".55"/><path d="M11 29.5h26" stroke="currentColor" stroke-width=".9"/><circle cx="24" cy="21.5" r="6.5" fill="currentColor"/><path d="M15 33.5h18" stroke="currentColor" stroke-width=".5" opacity=".6"/></svg>
+    <span><b>Equilibrio</b><small>Reformer &amp; Pilates Studio</small></span>
+  </a>
+  <nav class="nav" id="nav">
+    <a href="#discipline">Discipline</a>
+    <a href="#studio">Lo studio</a>
+    <a href="#orari">Orari</a>
+    <a href="#socio">Diventa socio</a>
+    <a href="#contatti">Contatti</a>
+    <a href="gestionale/" target="_blank" rel="noopener" class="ris">Area riservata</a>
+    <a href="#orari" class="btn btn-p">Prenota</a>
+  </nav>
+  <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+</div></header>
+
+<section class="hero">
+  <div class="bg" id="heroBg"></div>
+  <div class="live" id="live"><small><i></i>Posti in tempo reale</small><b>—</b><span>—</span><br><a href="#orari">Prenota ora</a></div>
+  <div class="wrap in">
+    <div class="eyebrow">Reformer &amp; Pilates · Roma</div>
+    <h1><span class="l"><span>L'arte del</span></span><span class="l"><span><em>movimento.</em></span></span></h1>
+    <div class="sub">
+      <p>Un rifugio intimo dove il corpo ritrova forza, allineamento e calma. Classi a numero chiuso, insegnanti certificate e un'accoglienza da spa.</p>
+      <div class="cta"><a href="#orari" class="btn btn-w">Prenota la tua classe <span class="ar">→</span></a><a href="#studio" class="btn btn-g">Scopri lo studio</a></div>
+    </div>
+  </div>
+  <div class="scroll"></div>
+</section>
+
+<div class="marq" aria-hidden="true"><div>
+  <span>Reformer</span><span>Pilates Matwork</span><span>Classi a numero chiuso</span><span>Spogliatoio relax</span><span>Insegnanti certificate</span><span>Roma · Flaminio</span>
+  <span>Reformer</span><span>Pilates Matwork</span><span>Classi a numero chiuso</span><span>Spogliatoio relax</span><span>Insegnanti certificate</span><span>Roma · Flaminio</span>
+</div></div>
+
+<section class="manif"><div class="wrap">
+  <div class="eyebrow">La nostra filosofia</div>
+  <p id="manif">Crediamo in un movimento lento, preciso, consapevole. Pochi posti per classe, perché ogni corpo merita <em>attenzione</em>. Uno spazio silenzioso, curato in ogni dettaglio, dove allenarsi diventa un <em>momento per sé</em>.</p>
+  <div class="sig">— Il team di Equilibrio</div>
+</div></section>
+
+<section class="disc" id="discipline"><div class="wrap">
+  <div class="split">
+    <div class="duo"><div class="media clip" data-par><img loading="lazy" src="https://images.pexels.com/photos/5473896/pexels-photo-5473896.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="Esercizio al Reformer"><span class="num">01</span></div><div class="inset"><img loading="lazy" src="https://images.pexels.com/photos/8769176/pexels-photo-8769176.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Lezione al Reformer"></div></div>
+    <div class="txt">
+      <div class="eyebrow rv">Sala Reformer</div>
+      <h3 class="rv">Reformer</h3>
+      <p class="rv d1">La macchina a molle che scolpisce, allunga e riallinea. Ogni esercizio è calibrato su di te: resistenza regolabile, gesti fluidi, risultati che si vedono e si sentono.</p>
+      <div class="specs rv d2"><div><small>Posti per classe</small><b>6 Reformer</b></div><div><small>Durata</small><b>50 minuti</b></div><div><small>Livelli</small><b>Base · Avanzato</b></div><div><small>Ideale per</small><b>Tono e postura</b></div></div>
+      <a href="#orari" class="btn btn-p rv d2" data-f="reformer">Vedi i posti Reformer <span class="ar">→</span></a>
+    </div>
+  </div>
+  <div class="split rev">
+    <div class="duo"><div class="media clip" data-par><img loading="lazy" src="https://images.pexels.com/photos/3822534/pexels-photo-3822534.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="Classe di Pilates Matwork"><span class="num">02</span></div><div class="inset"><img loading="lazy" src="https://images.pexels.com/photos/3822454/pexels-photo-3822454.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Respiro e concentrazione nel Pilates"></div></div>
+    <div class="txt">
+      <div class="eyebrow rv">Sala Pilates</div>
+      <h3 class="rv">Pilates <em>Matwork</em></h3>
+      <p class="rv d1">Il metodo originale, a corpo libero sul tappetino. Respiro, controllo e forza del centro per un corpo più leggero e una mente più quieta, lezione dopo lezione.</p>
+      <div class="specs rv d2"><div><small>Posti per classe</small><b>10 tappetini</b></div><div><small>Durata</small><b>50 minuti</b></div><div><small>Livelli</small><b>Dolce · Intermedio</b></div><div><small>Ideale per</small><b>Core e benessere</b></div></div>
+      <a href="#orari" class="btn btn-p rv d2" data-f="pilates">Vedi i posti Pilates <span class="ar">→</span></a>
+    </div>
+  </div>
+</div></section>
+
+<section id="studio"><div class="wrap">
+  <div class="head">
+    <div><div class="eyebrow rv">Lo studio</div><h2 class="rv">Un'esperienza<br><em>da cinque stelle.</em></h2></div>
+    <p class="lead rv d1">Dall'accoglienza allo spogliatoio relax, ogni ambiente è pensato per accoglierti con cura e lasciarti tutto il tempo per dedicarti a te.</p>
+  </div>
+  <div class="gal">
+    <div class="sp rv"><img loading="lazy" src="https://images.pexels.com/photos/18499500/pexels-photo-18499500.png?auto=compress&cs=tinysrgb&w=1600" alt="Sala Reformer"><div class="cap"><small>Sala 01</small><h3>Sala Reformer</h3><p>Sei Reformer professionali in legno, luce naturale e spazio per seguire ogni persona da vicino.</p></div></div>
+    <div class="sp rv d1"><img loading="lazy" src="https://images.pexels.com/photos/5371683/pexels-photo-5371683.jpeg?auto=compress&cs=tinysrgb&w=1100" alt="Ingresso"><div class="cap"><small>Accoglienza</small><h3>Ingresso accogliente</h3><p>Un'accoglienza calda e raccolta: ti registri, lasci la borsa e ti prepari con calma.</p></div></div>
+    <div class="sp rv d2"><img loading="lazy" src="https://images.pexels.com/photos/8436610/pexels-photo-8436610.jpeg?auto=compress&cs=tinysrgb&w=1100" alt="Sala Pilates"><div class="cap"><small>Sala 02</small><h3>Sala Pilates</h3><p>Ampia e luminosa, per il lavoro a terra con tappetini e piccoli attrezzi.</p></div></div>
+    <div class="sp rv"><img loading="lazy" src="https://images.pexels.com/photos/18161061/pexels-photo-18161061.jpeg?auto=compress&cs=tinysrgb&w=1300" alt="Spogliatoio relax"><div class="cap"><small>Relax</small><h3>Spogliatoio relax</h3><p>Luci soffuse, tessuti morbidi e tutto il tempo per rilassarti dopo la lezione.</p></div></div>
+    <div class="sp rv d1"><img loading="lazy" src="https://images.pexels.com/photos/7045908/pexels-photo-7045908.jpeg?auto=compress&cs=tinysrgb&w=1300" alt="Bagno"><div class="cap"><small>Servizi</small><h3>Bagno</h3><p>Servizi eleganti e sempre impeccabili, con asciugamani e cortesie a disposizione.</p></div></div>
+  </div>
+</div></section>
+
+<section class="orari" id="orari"><div class="wrap">
+  <div class="head">
+    <div><div class="eyebrow rv">Orari e posti disponibili</div><h2 class="rv">Scegli la tua <em>classe.</em></h2></div>
+    <p class="lead rv d1">Mattina dalle 9 alle 12, pomeriggio dalle 15 alle 19. I posti si aggiornano in tempo reale. Se una classe è al completo, mettiti in lista d'attesa: ti avvisiamo noi su WhatsApp.</p>
+  </div>
+  <div class="tools">
+    <div class="days" id="days"></div>
+    <div class="filtri" id="filtri"><button data-f="tutte" class="on">Tutte</button><button data-f="reformer">Reformer</button><button data-f="pilates">Pilates</button></div>
+  </div>
+  <div class="fasce">
+    <div class="fascia"><h3>Mattina <small>09:00 — 12:00</small></h3><div id="mattina"></div></div>
+    <div class="fascia"><h3>Pomeriggio <small>15:00 — 19:00</small></h3><div id="pomeriggio"></div></div>
+  </div>
+  <div class="nota"><span><i style="width:8px;height:8px;border-radius:50%;background:var(--bd);display:inline-block"></i>Posto occupato</span><span><i style="width:8px;height:8px;border-radius:50%;box-shadow:inset 0 0 0 1.2px var(--g4);display:inline-block"></i>Posto libero</span><span>Domenica chiuso · Sabato solo mattina</span></div>
+</div></section>
+
+<section class="memb" id="socio"><div class="wrap mgrid">
+  <div class="card3d rv"><div class="tess" id="tess">
+    <div class="t1"><div><b>EQUILIBRIO</b><small>Tessera socio · Reformer &amp; Pilates</small></div><div class="chip"></div></div>
+    <div class="nm"><small>Socio</small><b>Il tuo nome</b></div>
+    <div class="no"><small>Tessera n.</small>EQ-2026-0001</div>
+  </div></div>
+  <div>
+    <div class="eyebrow rv">Diventa socio</div>
+    <h2 class="rv">La tua tessera,<br><em>i tuoi privilegi.</em></h2>
+    <p class="lead rv d1" style="margin:14px 0 8px">Con la tessera socio annuale accedi alle classi e ai carnet. Alla prima prenotazione online la creiamo noi per te.</p>
+    <div class="rv d2" id="listino"></div>
+  </div>
+</div></section>
+
+<section class="cont" id="contatti"><div class="wrap cgrid">
+  <div>
+    <div class="eyebrow rv">Contatti</div><h2 class="rv">Vieni a <em>trovarci.</em></h2>
+    <div style="margin-top:26px" class="rv d1">
+      <div class="crow"><small>Indirizzo</small><div>Via Flaminia 128<br>00196 Roma (RM)</div></div>
+      <div class="crow"><small>WhatsApp</small><div><a href="https://wa.me/393793202704" target="_blank" rel="noopener">379 320 2704</a> · Segreteria</div></div>
+      <div class="crow"><small>Classi</small><div>Lun – Ven · 9:00–12:00 e 15:00–19:00<br>Sabato · 9:00–12:00<br>Domenica · chiuso</div></div>
+    </div>
+    <div style="margin-top:26px" class="rv d2"><a href="#orari" class="btn btn-p">Prenota una classe <span class="ar">→</span></a></div>
+  </div>
+  <div class="map rv"><div class="pin"><small>Lo studio</small><b>Equilibrio</b><span>Via Flaminia 128 · 00196 Roma (RM)</span><a href="https://www.google.com/maps/dir/?api=1&destination=Via+Flaminia+128,+00196+Roma+RM" target="_blank" rel="noopener">Indicazioni stradali →</a></div><iframe title="Mappa Via Flaminia 128, Roma" loading="lazy" src="https://maps.google.com/maps?q=Via%20Flaminia%20128%2C%2000196%20Roma%20RM&z=16&output=embed"></iframe></div>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="big">Equilibrio<em>.</em></div>
+  <div class="row">
+    <span>© <span id="anno"></span> Equilibrio · Reformer &amp; Pilates Studio · Via Flaminia 128, 00196 Roma (RM)</span>
+    
+  </div>
+</div></footer>
+
+<div class="ov" id="ov"><div class="mod" role="dialog" aria-modal="true"><div class="ph" id="modPh"></div><div class="fm"><button class="x" id="x" aria-label="Chiudi">×</button><div id="modBody"></div></div></div></div>
+<div class="cursor" id="cursor">Prenota</div>
+
+<script src="dati.js?v=1"></script>
+<script>
+(function(){
+var st=EQ.load(),oggi=EQ.oggi(),sel=null,filtro='tutte',scelta=null,modo='prenota';
+var FOTO={reformer:'https://images.pexels.com/photos/8769176/pexels-photo-8769176.jpeg?auto=compress&cs=tinysrgb&w=900',pilates:'https://images.pexels.com/photos/3822454/pexels-photo-3822454.jpeg?auto=compress&cs=tinysrgb&w=900'};
+document.getElementById('anno').textContent=new Date().getFullYear();
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function giorniVisibili(){var a=[];for(var i=0;a.length<7&&i<14;i++){var d=EQ.addDays(oggi,i);if(EQ.dow(d)!==0)a.push(d);}return a;}
+function seedAll(){var ch=false;for(var i=-7;i<=13;i++){if(EQ.ensureSeed(st,EQ.addDays(oggi,i)))ch=true;}if(ch)EQ.save(st);}
+seedAll();
+function primoGiornoUtile(){var g=giorniVisibili();for(var i=0;i<g.length;i++){if(EQ.classi(st,g[i]).some(function(c){return !c.passata&&!c.chiusa}))return g[i];}return g[0];}
+sel=primoGiornoUtile();
+
+function renderDays(){
+  var h='';giorniVisibili().forEach(function(d){var p=d.split('-'),ok=EQ.classi(st,d).some(function(c){return !c.passata&&!c.chiusa&&c.liberi>0});
+    h+='<button class="day'+(d===sel?' on':'')+(ok?'':' off')+'" data-d="'+d+'"><small>'+(d===oggi?'Oggi':EQ.GIORNI_BREVI[EQ.dow(d)])+'</small><b>'+(+p[2])+'</b></button>';});
+  var el=document.getElementById('days');el.innerHTML=h;
+  el.querySelectorAll('.day').forEach(function(b){b.onclick=function(){sel=b.dataset.d;renderDays();renderSlots();}});
+}
+function dots(c){var h='<div class="posti">';for(var i=0;i<c.cap;i++)h+='<i'+(i<c.prenotati?'':' class="l"')+'></i>';
+  var t=c.chiusa?'Annullata':c.liberi===0?'Completo'+(c.attesa?' · '+c.attesa+' in attesa':''):c.liberi===1?'Ultimo posto':c.liberi+' posti liberi';
+  return h+'<em class="'+(c.liberi>2&&!c.chiusa?'ok':'')+'">'+t+'</em></div>';}
+function slotHtml(c){
+  var full=c.liberi===0,cls='slot'+(full||c.chiusa?' full':'')+(c.passata?' past':''),btn;
+  if(c.passata)btn='<button class="btn" disabled>Conclusa</button>';
+  else if(c.chiusa)btn='<button class="btn" disabled>Annullata</button>';
+  else if(full)btn='<button class="btn btn-att" data-a="'+c.key+'">Lista d\'attesa</button>';
+  else btn='<button class="btn btn-p" data-k="'+c.key+'">Prenota</button>';
+  return '<div class="'+cls+'"><div class="ora"><b>'+c.ora+'</b><span>– '+c.fine+'</span></div>'+
+    '<div><div class="tp"><span class="tag'+(c.tipo==='pilates'?' p':'')+'">'+(c.tipo==='reformer'?'Reformer':'Matwork')+'</span>'+esc(c.livello)+'</div>'+
+    '<div class="meta">'+esc(c.istr)+' · '+c.sala+'</div>'+dots(c)+'</div>'+btn+'</div>';
+}
+function renderSlots(){
+  var cl=EQ.classi(st,sel).filter(function(c){return filtro==='tutte'||c.tipo===filtro});
+  var m=cl.filter(function(c){return c.ora<'13:00'}),p=cl.filter(function(c){return c.ora>='13:00'});
+  document.getElementById('mattina').innerHTML=m.length?m.map(slotHtml).join(''):'<div class="vuoto">Nessuna classe in questa fascia.</div>';
+  document.getElementById('pomeriggio').innerHTML=p.length?p.map(slotHtml).join(''):'<div class="vuoto">'+(EQ.dow(sel)===6?'Il sabato pomeriggio lo studio riposa.':'Nessuna classe in questa fascia.')+'</div>';
+  document.querySelectorAll('.slot [data-k]').forEach(function(b){b.onclick=function(){apri(b.dataset.k,'prenota')}});
+  document.querySelectorAll('.slot [data-a]').forEach(function(b){b.onclick=function(){apri(b.dataset.a,'attesa')}});
+}
+function renderLive(){
+  var t=null;for(var i=0;i<14&&!t;i++){var d=EQ.addDays(oggi,i);EQ.classi(st,d).forEach(function(c){if(!t&&!c.passata&&!c.chiusa&&c.liberi>0)t=c;});}
+  var el=document.getElementById('live');if(!t){el.style.display='none';return;}
+  el.querySelector('b').textContent=t.nomeTipo+' · '+t.ora;
+  el.querySelector('span').textContent=(t.data===oggi?'Oggi':EQ.fmtData(t.data))+' · '+t.liberi+(t.liberi===1?' posto libero':' posti liberi');
+}
+function renderListino(){
+  var h='<div class="lrow"><div><b>Tessera socio annuale</b><small>Valida 12 mesi dalla data di emissione</small></div><span>'+EQ.euro(st.quotaTessera)+'</span></div>';
+  st.listino.forEach(function(l){h+='<div class="lrow"><div><b>'+esc(l.nome)+'</b><small>'+(l.ingressi>=99?'Ingressi illimitati':l.ingressi+(l.ingressi===1?' ingresso':' ingressi'))+' · validità '+l.giorni+' giorni</small></div><span>'+EQ.euro(l.prezzo)+'</span></div>'});
+  document.getElementById('listino').innerHTML=h;
+}
+function render(){renderDays();renderSlots();renderLive();}
+
+var ov=document.getElementById('ov'),mb=document.getElementById('modBody'),ph=document.getElementById('modPh');
+function chiudi(){ov.classList.remove('on');document.body.style.overflow='';}
+document.getElementById('x').onclick=chiudi;ov.onclick=function(e){if(e.target===ov)chiudi()};
+document.addEventListener('keydown',function(e){if(e.key==='Escape')chiudi()});
+function trova(key){var c=null;EQ.classi(st,key.split('|')[0]).forEach(function(x){if(x.key===key)c=x});return c;}
+function apri(key,m){
+  var c=trova(key);if(!c)return;scelta=c;modo=m;
+  ph.style.backgroundImage='url('+FOTO[c.tipo]+')';
+  ph.innerHTML='<small>'+(m==='attesa'?'Lista d\'attesa':'La tua classe')+'</small><h3>'+c.nomeTipo+'</h3><dl><dt>Giorno</dt><dd>'+EQ.fmtData(c.data)+'</dd><dt>Orario</dt><dd>'+c.ora+' – '+c.fine+'</dd><dt>Sala</dt><dd>'+c.sala+'</dd><dt>Insegnante</dt><dd>'+esc(c.istr)+'</dd><dt>Livello</dt><dd>'+esc(c.livello)+'</dd><dt>Posti</dt><dd>'+(c.liberi?c.liberi+' liberi su '+c.cap:'Al completo')+'</dd></dl>';
+  mb.innerHTML='<h4>'+(m==='attesa'?'Avvisami se si libera un posto':'Prenota il tuo posto')+'</h4><p class="hint">'+(m==='attesa'?'La classe è al completo. Se qualcuno disdice, lo studio ti scrive su WhatsApp seguendo l\'ordine della lista.':'Se sei già socio ti riconosciamo dal cellulare o dall\'email.')+'</p>'+
+   '<div class="err" id="err"></div><div class="f2"><label class="f">Nome<input id="fn" autocomplete="given-name"></label><label class="f">Cognome<input id="fc" autocomplete="family-name"></label></div>'+
+   '<label class="f">Email<input id="fe" type="email" autocomplete="email" inputmode="email"></label>'+
+   '<label class="f">Cellulare (WhatsApp)<input id="ft" type="tel" autocomplete="tel" inputmode="tel"></label>'+
+   '<label class="chk"><input type="checkbox" id="fp"> Acconsento al trattamento dei miei dati per gestire prenotazioni e tessera socio.</label>'+
+   '<button class="btn btn-p" id="conf">'+(m==='attesa'?'Mettimi in lista d\'attesa':'Conferma la prenotazione')+' <span class="ar">→</span></button>';
+  ov.classList.add('on');document.body.style.overflow='hidden';setTimeout(function(){document.getElementById('fn').focus()},80);
+  document.getElementById('conf').onclick=conferma;
+  mb.querySelectorAll('input').forEach(function(i){i.addEventListener('keydown',function(e){if(e.key==='Enter')conferma()})});
+}
+function conferma(){
+  var e=document.getElementById('err');function errore(t){e.textContent=t;e.style.display='block';}
+  if(!document.getElementById('fp').checked)return errore('Per continuare serve il consenso al trattamento dei dati.');
+  st=EQ.load();var nClienti=st.clienti.length;
+  var dati={data:scelta.data,cid:scelta.id,nome:document.getElementById('fn').value,cognome:document.getElementById('fc').value,email:document.getElementById('fe').value,tel:document.getElementById('ft').value,origine:'sito',richiediEmail:true};
+  var r=modo==='attesa'?EQ.mettiInAttesa(st,dati):EQ.prenota(st,dati);
+  if(!r.ok){if(r.completo){EQ.save(st);render();return apri(scelta.key,'attesa');}return errore(r.err);}
+  var nuova=st.clienti.length>nClienti,c=r.cliente;
+  if(nuova)EQ.save(st);
+  if(modo==='attesa'){
+    mb.innerHTML='<div class="done"><div class="ck"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></div><h4>Sei in lista, '+esc(c.nome)+'.</h4><p>Posizione n. <b style="color:var(--bdt)">'+r.posizione+'</b> per '+scelta.nomeTipo+' di '+EQ.fmtData(scelta.data)+' alle '+scelta.ora+'.<br>Se si libera un posto ti scriviamo su WhatsApp.</p><button class="btn btn-o" id="ok" style="margin-top:14px">Chiudi</button></div>';
+  }else{
+    var c2=trova(scelta.key);
+    mb.innerHTML='<div class="done"><div class="ck"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>'+
+     '<h4>Ti aspettiamo, '+esc(c.nome)+'.</h4><p>'+scelta.nomeTipo+' · '+EQ.fmtData(scelta.data)+' alle '+scelta.ora+'<br>Lo studio ti invierà la conferma su WhatsApp al '+esc(c.tel)+'.</p>'+
+     (nuova?'<p style="font-size:13.5px;margin-bottom:0">Benvenuto in Equilibrio! Abbiamo creato la tua tessera socio:</p><div class="mini-tess"><b>EQUILIBRIO</b><div class="n"><span style="opacity:.6;letter-spacing:.2em">SOCIO</span><strong>'+esc(EQ.nomeCompleto(c))+'</strong></div><div class="c">'+c.tessera.numero+'</div></div>':
+      (r.pacchetto?'<p style="font-size:13.5px">Lezione scalata dal tuo <b>'+esc(r.pacchetto.nome)+'</b> · ingressi rimasti: <b style="color:var(--bdt)">'+EQ.residuo(r.pacchetto)+'</b></p>':''))+
+     '<p style="font-size:13px">Posti rimasti in questa classe: <b style="color:var(--bdt)">'+c2.liberi+'</b></p><button class="btn btn-o" id="ok" style="margin-top:8px">Chiudi</button></div>';
+  }
+  document.getElementById('ok').onclick=chiudi;render();
+}
+
+document.querySelectorAll('#filtri button').forEach(function(b){b.onclick=function(){setFiltro(b.dataset.f)}});
+function setFiltro(f){filtro=f;document.querySelectorAll('#filtri button').forEach(function(x){x.classList.toggle('on',x.dataset.f===f)});renderSlots();}
+document.querySelectorAll('a[data-f]').forEach(function(a){a.addEventListener('click',function(){setFiltro(a.dataset.f)})});
+var nav=document.getElementById('nav'),bur=document.getElementById('burger'),top=document.getElementById('top');
+bur.onclick=function(){var on=nav.classList.toggle('on');bur.classList.toggle('on',on);top.classList.toggle('menu-on',on);document.body.style.overflow=on?'hidden':''};
+nav.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('on');bur.classList.remove('on');top.classList.remove('menu-on');document.body.style.overflow=''})});
+
+var mp=document.getElementById('manif');
+(function split(el){[].slice.call(el.childNodes).forEach(function(n){if(n.nodeType===3){var f=document.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(function(w){if(!w)return;if(/^\s+$/.test(w))f.appendChild(document.createTextNode(w));else{var s=document.createElement('span');s.className='w';s.textContent=w;f.appendChild(s);}});el.replaceChild(f,n);}else split(n);});})(mp);
+var parole=mp.querySelectorAll('.w');
+
+var heroBg=document.getElementById('heroBg'),par=[].slice.call(document.querySelectorAll('[data-par] img'));
+function onScroll(){
+  var y=scrollY,h=innerHeight;top.classList.toggle('sc',y>60);
+  if(y<h)heroBg.style.translate='0 '+(y*.28)+'px';
+  par.forEach(function(img){var r=img.parentNode.getBoundingClientRect();if(r.bottom<0||r.top>h)return;var p=(r.top+r.height/2-h/2)/h;img.style.transform='translate3d(0,'+(p*-9)+'%,0)';});
+  var r=mp.getBoundingClientRect(),prog=Math.min(1,Math.max(0,(h*.85-r.top)/(r.height+h*.3)));
+  var n=Math.round(prog*parole.length);parole.forEach(function(w,i){w.classList.toggle('on',i<n)});
+}
+addEventListener('scroll',function(){requestAnimationFrame(onScroll)},{passive:true});onScroll();
+
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;e.target.classList.add('in');io.unobserve(e.target);
+  var b=null;if(b){var fin=+b.dataset.c,t0=performance.now();(function step(t){var k=Math.min(1,(t-t0)/1600);b.textContent=Math.round(fin*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(step)})(t0);}
+})},{threshold:0,rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.rv,.clip').forEach(function(el){io.observe(el)});
+if(!('IntersectionObserver' in window)){document.querySelectorAll('.rv,.clip').forEach(function(el){el.classList.add('in')})}
+addEventListener('scroll',function(){var h=innerHeight;document.querySelectorAll('.rv:not(.in),.clip:not(.in)').forEach(function(el){var r=el.getBoundingClientRect();if(r.top<h*.95&&r.bottom>0)el.classList.add('in')})},{passive:true});
+
+var tess=document.getElementById('tess');
+tess.parentNode.addEventListener('mousemove',function(e){var r=tess.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;tess.style.transform='rotateY('+(x*16)+'deg) rotateX('+(-y*16)+'deg)'});
+tess.parentNode.addEventListener('mouseleave',function(){tess.style.transform=''});
+
+var cur=document.getElementById('cursor');
+document.querySelectorAll('.media').forEach(function(el){el.style.cursor='none';el.addEventListener('mouseenter',function(){cur.classList.add('on')});el.addEventListener('mouseleave',function(){cur.classList.remove('on')});el.addEventListener('click',function(){setFiltro(el.querySelector('img').alt.indexOf('Reformer')>=0?'reformer':'pilates');document.getElementById('orari').scrollIntoView()})});
+addEventListener('mousemove',function(e){cur.style.left=e.clientX+'px';cur.style.top=e.clientY+'px'},{passive:true});
+
+addEventListener('storage',function(e){if(e.key===EQ.K){st=EQ.load();seedAll();render();renderListino();}});
+setInterval(render,60000);
+render();renderListino();
+})();
+</script>
+<script src="/cc.js" defer></script>
+</body>
+</html>
