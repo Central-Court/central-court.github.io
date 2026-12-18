@@ -335,7 +335,7 @@ main{padding:26px 32px 70px;min-width:0}
 <div class="toast" id="toast"></div>
 <div id="stampa"></div>
 
-<script src="../dati.js?v=2"></script>
+<script src="../dati.js?v=3"></script>
 <script>
 (function(){
 var st=EQ.load(),oggi=EQ.oggi(),view='panoramica',param=null,wkStart=lunedi(oggi),filtroGiorno=1,nuove=0,storia=[];
@@ -399,7 +399,7 @@ function updCnt(){renderMenu();}
 /* login */
 document.getElementById('entra').onclick=function(){try{sessionStorage.setItem('eq_g2','1')}catch(e){}entra();};
 function ripara(){var ok=false;try{if(!Array.isArray(st.clienti)||!Array.isArray(st.pren)||!Array.isArray(st.template))throw 0;var ids={};st.clienti.forEach(function(c){ids[c.id]=1;if(!c.tessera)c.tessera={numero:EQ.nuovoNumeroTessera(st),emessa:oggi,scadenza:EQ.addDays(oggi,365)};c.email=c.email||'';c.tel=c.tel||'';c.nome=c.nome||'';c.cognome=c.cognome||'';});
-  st.pren=st.pren.filter(function(p){return ids[p.clienteId]&&EQ.trovaTemplate(st,p.cid)});st.attesa=(st.attesa||[]).filter(function(a){return ids[a.clienteId]&&EQ.trovaTemplate(st,a.cid)});st.pacchetti=st.pacchetti||[];st.pagamenti=(st.pagamenti||[]).filter(function(p){return ids[p.clienteId]});st.msg=st.msg||JSON.parse(JSON.stringify(EQ.MSG));if(!st.msg.pagamento){st.msg.pagamento=EQ.MSG.pagamento;st.msg.scaduto=EQ.MSG.scaduto;}st.scadenze=st.scadenze||[];st.abbonamenti=st.abbonamenti||[];st.preavviso=st.preavviso||7;st.seqRicevuta=st.seqRicevuta||{};st.pagamenti.forEach(function(p){if(!p.ricevuta){var an=p.data.slice(0,4);st.seqRicevuta[an]=(st.seqRicevuta[an]||0)+1;p.ricevuta=st.seqRicevuta[an]+'/'+an;}});st.istruttori=st.istruttori||[];st.listino=st.listino||[];ok=true;}catch(e){}
+  st.pren=st.pren.filter(function(p){return ids[p.clienteId]&&EQ.trovaTemplate(st,p.cid)});st.attesa=(st.attesa||[]).filter(function(a){return ids[a.clienteId]&&EQ.trovaTemplate(st,a.cid)});st.pacchetti=st.pacchetti||[];st.pagamenti=(st.pagamenti||[]).filter(function(p){return ids[p.clienteId]});st.msg=st.msg||JSON.parse(JSON.stringify(EQ.MSG));if(!st.msg.pagamento){st.msg.pagamento=EQ.MSG.pagamento;st.msg.scaduto=EQ.MSG.scaduto;}st.scadenze=st.scadenze||[];st.abbonamenti=st.abbonamenti||[];st.preavviso=st.preavviso||7;EQ.LISTINO.forEach(function(L){var x=st.listino.filter(function(y){return y.id===L.id})[0];if(!x)st.listino.push(JSON.parse(JSON.stringify(L)));else if(L.mensile)x.mensile=true;});if(!st.scadenze.length&&!st.abbonamenti.length){try{EQ.seedPagamenti(st);}catch(e){}}st.seqRicevuta=st.seqRicevuta||{};st.pagamenti.forEach(function(p){if(!p.ricevuta){var an=p.data.slice(0,4);st.seqRicevuta[an]=(st.seqRicevuta[an]||0)+1;p.ricevuta=st.seqRicevuta[an]+'/'+an;}});st.istruttori=st.istruttori||[];st.listino=st.listino||[];ok=true;}catch(e){}
   if(!ok)st=EQ.reset();EQ.save(st);}
 function entra(){ripara();try{EQ.generaAutomatiche(st);EQ.save(st);}catch(e){}document.getElementById('login').style.display='none';document.getElementById('app').classList.add('on');seedAll();go('panoramica');}
 

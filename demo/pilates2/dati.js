@@ -393,6 +393,6 @@
     load: load, save: save, reset: reset, oggi: oggi, addDays: addDays, diffGiorni: diffGiorni, dow: dow, fmtData: fmtData, fmtDataCorta: fmtDataCorta, euro: euro, passata: passata,
     ensureSeed: ensureSeed, classi: classi, prenotati: prenotati, inAttesa: inAttesa, prenota: prenota, mettiInAttesa: mettiInAttesa, annulla: annulla, trovaTemplate: trovaTemplate,
     normTel: normTel, oraFine: oraFine, cliente: cliente, nomeCompleto: nomeCompleto, trovaCliente: trovaCliente, creaCliente: creaCliente, clientePer: clientePer,
-    listino: listino, vendiPacchetto: vendiPacchetto, creaScadenza: creaScadenza, statoScadenzaPag: statoScadenzaPag, vendi: vendi, creaAbbonamento: creaAbbonamento, generaAutomatiche: generaAutomatiche, incassaScadenza: incassaScadenza, addMese: addMese, meseNome: meseNome, registraPagamento: registraPagamento, inLettere: inLettere, pacchettoAttivo: pacchettoAttivo, pacchetti: pacchetti, residuo: residuo, statoScadenza: statoScadenza,
+    listino: listino, vendiPacchetto: vendiPacchetto, creaScadenza: creaScadenza, statoScadenzaPag: statoScadenzaPag, vendi: vendi, creaAbbonamento: creaAbbonamento, seedPagamenti: seedPagamenti, LISTINO: LISTINO, generaAutomatiche: generaAutomatiche, incassaScadenza: incassaScadenza, addMese: addMese, meseNome: meseNome, registraPagamento: registraPagamento, inLettere: inLettere, pacchettoAttivo: pacchettoAttivo, pacchetti: pacchetti, residuo: residuo, statoScadenza: statoScadenza,
     nuovoNumeroTessera: nuovoNumeroTessera, testo: testo, varsPren: varsPren, waUrl: waUrl };
 })();
