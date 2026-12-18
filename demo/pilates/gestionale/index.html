@@ -616,7 +616,7 @@ function vAttesa(){
 /* ---------- CLIENTI ---------- */
 var qC='',fC='';
 function vClienti(){
-  var h='<div class="topb"><div><h1>Clienti</h1><p>Le schede deli soci: si creano da sole quando prenotano dal sito.</p></div><div class="acts"><button class="btn" id="clprint">Stampa elenco</button><button class="btn btn-p" id="nuovoC">+ Nuovo socio</button></div></div>';
+  var h='<div class="topb"><div><h1>Clienti</h1><p>Le schede dei soci: si creano da sole quando prenotano dal sito.</p></div><div class="acts"><button class="btn" id="clprint">Stampa elenco</button><button class="btn btn-p" id="nuovoC">+ Nuovo socio</button></div></div>';
   h+='<div class="card"><div class="filters"><label class="fld grow">Cerca<input id="cq" placeholder="Nome, cellulare, email o n. tessera" value="'+esc(qC)+'"></label><label class="fld">Mostra<select id="cf"><option value="">Tutte</option><option value="pk">Con pacchetto attivo</option><option value="nopk">Senza pacchetto attivo</option><option value="tess">Tessera da rinnovare</option><option value="cert">Certificato da sistemare</option></select></label></div><div class="tw" id="ctab"></div></div>';
   main.innerHTML=h;document.getElementById('cf').value=fC;
   function lista(){var q=qC.toLowerCase().trim(),qd=q.replace(/\D/g,'');return st.clienti.filter(function(c){

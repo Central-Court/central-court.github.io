@@ -1,13 +1,18 @@
 /* Equilibrio · Reformer & Pilates Studio — dati condivisi tra sito e gestionale (demo Central Court).
    Tutto resta nel browser di chi prova la demo (localStorage). */
 (function () {
-  var K = 'eq_pilates2_demo_v1';
+  var K = 'eq_pilates2_demo_v3';
   var ORE_MATTINA = ['09:00', '10:00', '11:00'];
   var ORE_POMERIGGIO = ['15:00', '16:00', '17:00', '18:00'];
   var TIPI = {
     reformer: { nome: 'Reformer', sala: 'Sala Reformer', cap: 6, durata: 50, sigla: 'R' },
     pilates: { nome: 'Pilates Matwork', sala: 'Sala Pilates', cap: 10, durata: 50, sigla: 'P' }
   };
+  var DISCIPLINE = [
+    { id: 'reformer', nome: 'Reformer', sala: 'Sala Reformer', cap: 6, durata: 50, sigla: 'R', colore: '#6b1a2b' },
+    { id: 'pilates', nome: 'Pilates Matwork', sala: 'Sala Pilates', cap: 10, durata: 50, sigla: 'P', colore: '#8d8687' }
+  ];
+  function syncTipi(st) { (st.discipline || DISCIPLINE).forEach(function (x) { TIPI[x.id] = { nome: x.nome, sala: x.sala, cap: x.cap, durata: x.durata || 50, sigla: x.sigla, colore: x.colore }; }); }
   var ISTRUTTORI = ['Chiara Esposito', 'Martina Russo', 'Sara De Luca'];
   var LIVELLI = {
     reformer: { '09:00': 'Base', '10:00': 'Intermedio', '11:00': 'Avanzato', '15:00': 'Base', '16:00': 'Intermedio', '17:00': 'Avanzato', '18:00': 'Tutti i livelli' },
@@ -35,6 +40,7 @@
     attesa: 'Ciao {nome}! Si è liberato un posto nella classe di {classe} di {giorno} alle {ora}. Ti va di prenderlo? Rispondi a questo messaggio e te lo confermiamo.',
     tessera: 'Ciao {nome}, la tua tessera socio Equilibrio n. {tessera} scade il {scadenza}. Puoi rinnovarla in studio alla prossima lezione. Grazie!',
     certificato: 'Ciao {nome}, il tuo certificato medico scade il {scadenza}. Ricordati di portarci quello nuovo alla prossima lezione. Grazie!',
+    abbonamento: 'Ciao {nome}, ti ricordiamo che il tuo {descrizione} scade il {scadenza}. Puoi rinnovarlo in studio alla prossima lezione. Grazie!',
     pagamento: 'Ciao {nome}, ti ricordiamo il pagamento di {importo} per {descrizione}, con scadenza {scadenza}. Puoi saldare in studio in contanti, con carta o Satispay. Grazie!',
     scaduto: 'Ciao {nome}, risulta ancora da saldare il pagamento di {importo} per {descrizione}, scaduto il {scadenza}. Puoi passare in studio quando vuoi. Grazie!'
   };
@@ -70,7 +76,7 @@
       var ore = g === 6 ? ORE_MATTINA : ORE_MATTINA.concat(ORE_POMERIGGIO);
       ore.forEach(function (ora) {
         ['reformer', 'pilates'].forEach(function (tipo) {
-          t.push({ id: g + '-' + ora + '-' + tipo, giorno: g, ora: ora, tipo: tipo, cap: TIPI[tipo].cap, istr: ISTRUTTORI[(i++) % 3], livello: LIVELLI[tipo][ora], attiva: true });
+          t.push({ id: g + '-' + ora + '-' + tipo, ripeti: 'settimanale', giorno: g, ora: ora, durata: 50, fissi: [], fissiDal: {}, dal: addDays(oggi(), -150), tipo: tipo, cap: TIPI[tipo].cap, istr: ISTRUTTORI[(i++) % 3], livello: LIVELLI[tipo][ora], attiva: true });
         });
       });
     }
@@ -110,7 +116,7 @@
   }
 
   function statoBase() {
-    var st = { v: 2, template: templateBase(), pren: [], clienti: [], pacchetti: [], pagamenti: [], attesa: [], seeded: {}, chiuse: {}, seq: 1, seqTessera: 0,
+    var st = { v: 3, discipline: JSON.parse(JSON.stringify(DISCIPLINE)), scadExtra: [], template: templateBase(), pren: [], clienti: [], pacchetti: [], pagamenti: [], attesa: [], seeded: {}, chiuse: {}, seq: 1, seqTessera: 0,
       listino: JSON.parse(JSON.stringify(LISTINO)), msg: JSON.parse(JSON.stringify(MSG)), quotaTessera: QUOTA_TESSERA, scadenze: [], abbonamenti: [], preavviso: 7,
       istruttori: ISTRUTTORI.map(function (n, i) { return { nome: n, tel: ['347 210 4455', '338 902 1177', '329 554 8820'][i], discipline: i === 1 ? 'Pilates Matwork · Reformer' : 'Reformer · Pilates Matwork' }; }),
       asd: { denominazione: 'A.S.D. Equilibrio Movimento', sede: 'Via Flaminia 128 – 00196 Roma (RM)', cf: '99999990580', rasd: 'RASD n. 000000 (dato di esempio)', affiliazione: 'Affiliata a ente di promozione sportiva (dato di esempio)', presidente: 'Laura Bianchi', email: 'segreteria@equilibrio-demo.it', telefono: '379 320 2704',
@@ -120,13 +126,15 @@
       seqRicevuta: {},
       studio: { nome: 'Equilibrio', sottotitolo: 'Reformer & Pilates Studio', indirizzo: 'Via Flaminia 128', citta: '00196 Roma (RM)', telefono: '379 320 2704', whatsapp: '393793202704', email: 'info@equilibrio-demo.it' } };
     seedClienti(st);
+    seedFissi(st);
     seedPagamenti(st);
     return st;
   }
   function load() {
     var st = null;
     try { st = JSON.parse(localStorage.getItem(K)); } catch (e) {}
-    if (!st || st.v !== 2) { st = statoBase(); save(st); }
+    if (!st || st.v !== 3) { st = statoBase(); save(st); }
+    syncTipi(st);
     return st;
   }
   function save(st) { try { localStorage.setItem(K, JSON.stringify(st)); } catch (e) {} }
@@ -263,6 +271,9 @@
     }
     // alcune tessere in scadenza o appena scadute, per mostrare le quote da rinnovare
     [[2, 3], [9, -4], [16, 6], [23, -12]].forEach(function (x) { var c = cl[x[0]]; if (c) { c.tessera.scadenza = addDays(oo, x[1]); c.tessera.emessa = addDays(c.tessera.scadenza, -365); } });
+    // abbonamenti trimestrali/semestrali di esempio
+    st.scadExtra = st.scadExtra || [];
+    ['trimestrale', 'semestrale', 'trimestrale', 'annuale', 'semestrale', 'trimestrale'].forEach(function (tp, k) { var c3 = cl[5 + k * 9]; if (!c3) return; var dal3 = addDays(oo, -Math.floor(r() * 170) - 10); var sc3 = piuMesi(dal3, DURATE[tp][0]); if (sc3 < addDays(oo, -20)) sc3 = addDays(oo, 4 + k * 6); aggiungiScadenzaExtra(st, { clienteId: c3.id, tipo: tp, dal: dal3, scadenza: sc3, importo: { trimestrale: 390, semestrale: 720, annuale: 1290 }[tp] }); });
     // pacchetti a rate e da pagare più avanti
     for (var j = 0; j < 8; j++) {
       var c2 = cl[1 + j * 7]; if (!c2) break;
@@ -300,8 +311,9 @@
     var r = rng('eq2' + data), g = dow(data);
     var vicino = diff <= 2 ? 1 : diff <= 6 ? 0.75 : 0.45;
     st.template.forEach(function (t) {
-      if (t.giorno !== g || !t.attiva) return;
-      var n = Math.min(t.cap, Math.floor(t.cap * vicino * (0.3 + r() * 0.85))), presi = {};
+      if (!occorre(t, data)) return;
+      var liberi = t.cap - (t.fissi || []).length, n = Math.max(0, Math.min(liberi, Math.floor(liberi * vicino * (0.3 + r() * 0.85)))), presi = {};
+      (t.fissi || []).forEach(function (id) { presi[id] = 1; });
       for (var k = 0; k < n; k++) {
         var c, tent = 0; do { c = pick(r, st.clienti); tent++; } while (presi[c.id] && tent < 30);
         if (presi[c.id]) continue; presi[c.id] = 1;
@@ -309,32 +321,102 @@
         var pg = null;
         if (!pk && (diff < 0 || (diff === 0 && r() < 0.6))) { var lz = LISTINO.filter(function (x) { return x.ingressi === 1 && x.tipo === t.tipo; })[0];
           pg = registraPagamento(st, { clienteId: c.id, data: data, importo: lz.prezzo, metodo: pick(r, ['Contanti', 'Carta', 'Satispay']), tipo: 'corrispettivo', causale: 'Lezione di ' + TIPI[t.tipo].nome + ' del ' + fmtDataCorta(data) + ' ore ' + t.ora, demo: true }); }
-        st.pren.push({ id: st.seq++, data: data, cid: t.id, clienteId: c.id, stato: 'confermata', presente: diff < 0 ? r() > 0.1 : false, origine: r() > 0.4 ? 'sito' : 'gestionale',
+        st.pren.push({ id: st.seq++, data: data, cid: t.id, clienteId: c.id, stato: 'confermata', presente: diff < 0 ? r() > 0.1 : false, origine: r() > 0.7 ? 'sito' : 'gestionale', tipo: r() > 0.85 ? 'prova' : 'saltuario',
           ts: Math.min(Date.now() - Math.floor(r() * 36e6), parse(data).getTime() - Math.floor(r() * 7 * 864e5)), pacchettoId: pk ? pk.id : null, pagamentoId: pg ? pg.id : null, waConferma: true, waPromemoria: r() > 0.2, demo: true });
-      }
-      if (n === t.cap && diff >= 0 && r() > 0.5) {
-        var w = pick(r, st.clienti);
-        if (!presi[w.id]) st.attesa.push({ id: st.seq++, data: data, cid: t.id, clienteId: w.id, ts: Date.now() - Math.floor(r() * 2e8), stato: 'in attesa' });
       }
     });
     st.pren.forEach(function (p) { if (p.pagamentoId) st.pagamenti.forEach(function (g) { if (g.id === p.pagamentoId) g.prenId = p.id; }); });
     rinumeraDemo(st);
-    generaAutomatiche(st);
     st.seeded[data] = 1;
+    ensureFissi(st, data, true);
+    generaAutomatiche(st);
     return true;
   }
 
   function prenotati(st, data, cid) { var n = 0; st.pren.forEach(function (p) { if (p.data === data && p.cid === cid && p.stato !== 'annullata') n++; }); return n; }
   function inAttesa(st, data, cid) { return st.attesa.filter(function (a) { return a.data === data && a.cid === cid && a.stato === 'in attesa'; }).sort(function (a, b) { return a.ts - b.ts; }); }
   function classi(st, data) {
-    var g = dow(data);
-    return st.template.filter(function (t) { return t.giorno === g && t.attiva; }).map(function (t) {
-      var n = prenotati(st, data, t.id);
-      return { key: data + '|' + t.id, data: data, id: t.id, ora: t.ora, fine: oraFine(t.ora, TIPI[t.tipo].durata), tipo: t.tipo, nomeTipo: TIPI[t.tipo].nome, sala: TIPI[t.tipo].sala, cap: t.cap,
+    if (ensureFissi(st, data)) save(st);
+    return st.template.filter(function (t) { return occorre(t, data); }).map(function (t) {
+      var n = prenotati(st, data, t.id), T = TIPI[t.tipo] || { nome: t.tipo, sala: '', durata: 50 };
+      return { key: data + '|' + t.id, data: data, id: t.id, ora: t.ora, fine: oraFine(t.ora, t.durata || T.durata), tipo: t.tipo, fissi: (t.fissi || []).length, ripeti: t.ripeti, nomeTipo: T.nome, sala: T.sala, cap: t.cap,
         istr: t.istr, livello: t.livello, prenotati: n, liberi: Math.max(0, t.cap - n), chiusa: !!st.chiuse[data + '|' + t.id], passata: passata(data, t.ora), attesa: inAttesa(st, data, t.id).length };
     }).sort(function (a, b) { return a.ora < b.ora ? -1 : a.ora > b.ora ? 1 : a.tipo < b.tipo ? 1 : -1; });
   }
 
+
+  /* ---------- CLASSI CREATE DALL'INSEGNANTE ---------- */
+  var TIPI_PART = { fisso: 'Fisso', saltuario: 'Saltuario', prova: 'Lezione di prova', recupero: 'Recupero' };
+  function occorre(t, data) {
+    if (!t.attiva) return false;
+    if (t.ripeti === 'singola') return t.data === data;
+    return t.giorno === dow(data) && (!t.dal || data >= t.dal) && (!t.al || data <= t.al);
+  }
+  function prossimaData(t, dalGiorno) { if (t.ripeti === 'singola') return t.data; var d = dalGiorno || oggi(); for (var i = 0; i < 8; i++) { var x = addDays(d, i); if (occorre(t, x)) return x; } return d; }
+  // Per i clienti fissi la prenotazione si crea da sola per ogni lezione della classe
+  function ensureFissi(st, data, forza) {
+    var diff = diffGiorni(oggi(), data); if (!forza && (diff < -7 || diff > 42)) return false; var ch = false;
+    st.template.forEach(function (t) {
+      if (!t.fissi || !t.fissi.length || !occorre(t, data)) return;
+      t.fissi.forEach(function (cid) {
+        if (t.fissiDal && t.fissiDal[cid] && data < t.fissiDal[cid]) return;
+        if (st.pren.some(function (p) { return p.data === data && p.cid === t.id && p.clienteId == cid; })) return;
+        if (prenotati(st, data, t.id) >= t.cap) return;
+        var pk = pacchettoAttivo(st, cid, t.tipo, data); if (pk) pk.usati++;
+        st.pren.push({ id: st.seq++, data: data, cid: t.id, clienteId: cid, stato: 'confermata', presente: diff < 0, origine: 'gestionale', tipo: 'fisso', ts: Date.now(), pacchettoId: pk ? pk.id : null, waConferma: true, waPromemoria: true, auto: true });
+        ch = true;
+      });
+    });
+    return ch;
+  }
+  function seedFissi(st) {
+    var r = rng('fissi-equilibrio');
+    st.template.forEach(function (t) { var n = t.tipo === 'reformer' ? 2 : 3; for (var i = 0; i < n; i++) { var c = pick(r, st.clienti); if (t.fissi.indexOf(c.id) < 0) { t.fissi.push(c.id); t.fissiDal[c.id] = addDays(oggi(), -150); } } });
+  }
+  function togliFisso(st, t, cid) {
+    t.fissi = (t.fissi || []).filter(function (x) { return x != cid; });
+    st.pren.forEach(function (p) { if (p.cid === t.id && p.clienteId == cid && p.tipo === 'fisso' && p.data >= oggi() && p.stato !== 'annullata') { p.stato = 'annullata'; if (p.pacchettoId) st.pacchetti.forEach(function (k) { if (k.id === p.pacchettoId && k.usati > 0) k.usati--; }); } });
+  }
+  function salvaClasse(st, o) {
+    var t = o.id ? trovaTemplate(st, o.id) : null, nuova = !t;
+    if (!t) { t = { id: 'c' + (st.seq++), fissi: [], fissiDal: {}, attiva: true }; st.template.push(t); }
+    t.tipo = o.tipo; t.ripeti = o.ripeti; t.ora = o.ora; t.durata = Number(o.durata) || 50; t.cap = Math.max(1, Number(o.cap) || 1); t.istr = o.istr; t.livello = o.livello || 'Tutti i livelli';
+    if (o.ripeti === 'singola') { t.data = o.data; t.giorno = dow(o.data); } else { t.giorno = Number(o.giorno); t.data = null; if (nuova) t.dal = o.dal || oggi(); }
+    var vecchi = (t.fissi || []).slice(), nuoviFissi = [];
+    (o.partecipanti || []).forEach(function (p) {
+      if (p.tipo === 'fisso' && t.ripeti !== 'singola') { nuoviFissi.push(p.clienteId); if (vecchi.indexOf(p.clienteId) < 0) t.fissiDal[p.clienteId] = oggi(); }
+      else if (p.nuovo) { var dt = p.data || prossimaData(t); prenota(st, { data: dt, cid: t.id, clienteId: p.clienteId, origine: 'gestionale', tipoPart: t.ripeti === 'singola' && p.tipo === 'fisso' ? 'saltuario' : p.tipo }); }
+    });
+    vecchi.forEach(function (cid) { if (nuoviFissi.indexOf(cid) < 0) togliFisso(st, t, cid); });
+    t.fissi = nuoviFissi;
+    for (var i = 0; i < 43; i++) ensureFissi(st, addDays(oggi(), i));
+    save(st); return t;
+  }
+  function eliminaClasse(st, id) {
+    var t = trovaTemplate(st, id); if (!t) return;
+    t.attiva = false;
+    st.pren.forEach(function (p) { if (p.cid === t.id && p.data >= oggi() && p.stato !== 'annullata') { p.stato = 'annullata'; if (p.pacchettoId) st.pacchetti.forEach(function (k) { if (k.id === p.pacchettoId && k.usati > 0) k.usati--; }); } });
+    save(st);
+  }
+  function creaDisciplina(st, o) {
+    var id = String(o.nome).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || ('d' + st.seq++);
+    while (st.discipline.some(function (x) { return x.id === id; })) id += '2';
+    var parole = String(o.nome).trim().split(/\s+/), sigla = (parole[0][0] + (parole[1] ? parole[1][0] : '')).toUpperCase();
+    var dsc = { id: id, nome: String(o.nome).trim(), sala: o.sala || 'Sala ' + String(o.nome).trim(), cap: Number(o.cap) || 8, durata: Number(o.durata) || 50, sigla: sigla, colore: o.colore || '#5d6b5e' };
+    st.discipline.push(dsc); syncTipi(st);
+    st.listino.push({ id: 'L' + (st.seq++), nome: 'Lezione singola ' + dsc.nome, tipo: id, ingressi: 1, giorni: 30, prezzo: Number(o.prezzo) || 20 });
+    if (Number(o.prezzo10)) st.listino.push({ id: 'L' + (st.seq++), nome: 'Carnet 10 ' + dsc.nome, tipo: id, ingressi: 10, giorni: 90, prezzo: Number(o.prezzo10) });
+    (o.orari || []).forEach(function (x) { salvaClasse(st, { tipo: id, ripeti: x.ripeti, giorno: x.giorno, data: x.data, ora: x.ora, durata: dsc.durata, cap: dsc.cap, istr: x.istr, livello: 'Tutti i livelli' }); });
+    save(st); return dsc;
+  }
+  /* ---------- SCADENZE PERSONALIZZATE (abbonamenti trimestrali, semestrali...) ---------- */
+  var DURATE = { mensile: [1, 'Abbonamento mensile'], trimestrale: [3, 'Abbonamento trimestrale'], semestrale: [6, 'Abbonamento semestrale'], annuale: [12, 'Abbonamento annuale'] };
+  function piuMesi(s, n) { var d = parse(s); d.setMonth(d.getMonth() + n); return ds(d); }
+  function aggiungiScadenzaExtra(st, o) {
+    st.scadExtra = st.scadExtra || [];
+    var x = { id: st.seq++, clienteId: o.clienteId, tipo: o.tipo, descrizione: o.descrizione || (DURATE[o.tipo] ? DURATE[o.tipo][1] : 'Scadenza'), dal: o.dal || oggi(), scadenza: o.scadenza, importo: Number(o.importo) || 0, ts: Date.now(), chiusa: false };
+    st.scadExtra.push(x); return x;
+  }
   // Trova o crea la scheda cliente (dal sito o dalla segreteria).
   function clientePer(st, o) {
     if (o.clienteId) return cliente(st, o.clienteId);
@@ -358,7 +440,7 @@
     var doppia = st.pren.some(function (p) { return p.data === o.data && p.cid === o.cid && p.stato !== 'annullata' && p.clienteId == c.id; });
     if (doppia) return { ok: false, err: 'Risulta già una prenotazione per questa classe.' };
     var pk = pacchettoAttivo(st, c.id, t.tipo, o.data); if (pk) pk.usati++;
-    var p = { id: st.seq++, data: o.data, cid: o.cid, clienteId: c.id, stato: 'confermata', presente: false, origine: o.origine || 'sito', ts: Date.now(), pacchettoId: pk ? pk.id : null, waConferma: false };
+    var p = { id: st.seq++, data: o.data, cid: o.cid, clienteId: c.id, stato: 'confermata', presente: false, origine: o.origine || 'sito', tipo: o.tipoPart || (o.origine === 'sito' ? 'sito' : 'saltuario'), ts: Date.now(), pacchettoId: pk ? pk.id : null, waConferma: false };
     st.pren.push(p);
     st.attesa.forEach(function (a) { if (a.data === o.data && a.cid === o.cid && a.clienteId == c.id && a.stato === 'in attesa') a.stato = 'prenotata'; });
     save(st);
@@ -389,7 +471,7 @@
   }
   function waUrl(tel, txt) { var n = normTel(tel); return 'https://wa.me/39' + n + (txt ? '?text=' + encodeURIComponent(txt) : ''); }
 
-  window.EQ = { K: K, TIPI: TIPI, ISTRUTTORI: ISTRUTTORI, ORE_MATTINA: ORE_MATTINA, ORE_POMERIGGIO: ORE_POMERIGGIO, GIORNI: GIORNI, GIORNI_BREVI: GIORNI_BREVI, MESI: MESI, MSG: MSG,
+  window.EQ = { K: K, TIPI: TIPI, TIPI_PART: TIPI_PART, DURATE: DURATE, occorre: occorre, prossimaData: prossimaData, ensureFissi: ensureFissi, salvaClasse: salvaClasse, eliminaClasse: eliminaClasse, togliFisso: togliFisso, creaDisciplina: creaDisciplina, syncTipi: syncTipi, aggiungiScadenzaExtra: aggiungiScadenzaExtra, piuMesi: piuMesi, ISTRUTTORI: ISTRUTTORI, ORE_MATTINA: ORE_MATTINA, ORE_POMERIGGIO: ORE_POMERIGGIO, GIORNI: GIORNI, GIORNI_BREVI: GIORNI_BREVI, MESI: MESI, MSG: MSG,
     load: load, save: save, reset: reset, oggi: oggi, addDays: addDays, diffGiorni: diffGiorni, dow: dow, fmtData: fmtData, fmtDataCorta: fmtDataCorta, euro: euro, passata: passata,
     ensureSeed: ensureSeed, classi: classi, prenotati: prenotati, inAttesa: inAttesa, prenota: prenota, mettiInAttesa: mettiInAttesa, annulla: annulla, trovaTemplate: trovaTemplate,
     normTel: normTel, oraFine: oraFine, cliente: cliente, nomeCompleto: nomeCompleto, trovaCliente: trovaCliente, creaCliente: creaCliente, clientePer: clientePer,

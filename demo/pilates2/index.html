@@ -396,7 +396,7 @@ label.f input:focus{border-color:var(--bdt)}
 <section class="orari" id="orari"><div class="wrap">
   <div class="head">
     <div><div class="eyebrow rv">Orari e posti disponibili</div><h2 class="rv">Scegli la tua <em>classe.</em></h2></div>
-    <p class="lead rv d1">Mattina dalle 9 alle 12, pomeriggio dalle 15 alle 19. I posti si aggiornano in tempo reale. Se una classe è al completo, mettiti in lista d'attesa: ti avvisiamo noi su WhatsApp.</p>
+    <p class="lead rv d1">Mattina dalle 9 alle 12, pomeriggio dalle 15 alle 19. I posti si aggiornano in tempo reale.</p>
   </div>
   <div class="tools">
     <div class="days" id="days"></div>
@@ -447,7 +447,7 @@ label.f input:focus{border-color:var(--bdt)}
 <div class="ov" id="ov"><div class="mod" role="dialog" aria-modal="true"><div class="ph" id="modPh"></div><div class="fm"><button class="x" id="x" aria-label="Chiudi">×</button><div id="modBody"></div></div></div></div>
 <div class="cursor" id="cursor">Prenota</div>
 
-<script src="dati.js?v=3"></script>
+<script src="dati.js?v=4"></script>
 <script>
 (function(){
 var st=EQ.load(),oggi=EQ.oggi(),sel=null,filtro='tutte',scelta=null,modo='prenota';
@@ -473,10 +473,10 @@ function slotHtml(c){
   var full=c.liberi===0,cls='slot'+(full||c.chiusa?' full':'')+(c.passata?' past':''),btn;
   if(c.passata)btn='<button class="btn" disabled>Conclusa</button>';
   else if(c.chiusa)btn='<button class="btn" disabled>Annullata</button>';
-  else if(full)btn='<button class="btn btn-att" data-a="'+c.key+'">Lista d\'attesa</button>';
+  else if(full)btn='<button class="btn" disabled>Completo</button>';
   else btn='<button class="btn btn-p" data-k="'+c.key+'">Prenota</button>';
   return '<div class="'+cls+'"><div class="ora"><b>'+c.ora+'</b><span>– '+c.fine+'</span></div>'+
-    '<div><div class="tp"><span class="tag'+(c.tipo==='pilates'?' p':'')+'">'+(c.tipo==='reformer'?'Reformer':'Matwork')+'</span>'+esc(c.livello)+'</div>'+
+    '<div><div class="tp"><span class="tag'+(c.tipo==='pilates'?' p':'')+'">'+esc(c.nomeTipo)+'</span>'+esc(c.livello)+'</div>'+
     '<div class="meta">'+esc(c.istr)+' · '+c.sala+'</div>'+dots(c)+'</div>'+btn+'</div>';
 }
 function renderSlots(){
