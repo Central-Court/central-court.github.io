@@ -353,6 +353,7 @@ details.grp .grpb{background:#fff;border-radius:0 0 16px 16px;padding:4px 16px}
 #pbday{cursor:pointer}
 .btn.off{opacity:.5}
 .card.promo{display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap;background:linear-gradient(135deg,#fff 0%,#fbf3f4 100%)}.card.promo .pr-l{flex:1;min-width:240px}.card.promo .pr-k{font:700 11px Manrope;letter-spacing:.16em;text-transform:uppercase;color:var(--bd);margin-bottom:6px}.card.promo p{margin:6px 0;color:var(--mut);font-size:13.5px;max-width:720px}.card.promo .pr-a{display:flex;gap:8px;flex-wrap:wrap}
+.pill.bon{background:#eef3fb;color:#2f5592}.bonbox .pills button{text-align:left}.bonbox .hint{margin-top:8px}
 </style>
 </head>
 <body>
@@ -388,7 +389,7 @@ details.grp .grpb{background:#fff;border-radius:0 0 16px 16px;padding:4px 16px}
 <div class="toast" id="toast"></div>
 <div id="stampa"></div>
 
-<script src="../dati.js?v=4"></script>
+<script src="../dati.js?v=5"></script>
 <script>
 (function(){
 var st=EQ.load(),oggi=EQ.oggi(),view='panoramica',param=null,wkStart=lunedi(oggi),filtroGiorno=1,nuove=0,storia=[];
@@ -454,7 +455,9 @@ document.getElementById('entra').onclick=function(){try{sessionStorage.setItem('
 function ripara(){var ok=false;try{if(!Array.isArray(st.clienti)||!Array.isArray(st.pren)||!Array.isArray(st.template))throw 0;var ids={};st.clienti.forEach(function(c){ids[c.id]=1;if(!c.tessera)c.tessera={numero:EQ.nuovoNumeroTessera(st),emessa:oggi,scadenza:EQ.addDays(oggi,365)};c.email=c.email||'';c.tel=c.tel||'';c.nome=c.nome||'';c.cognome=c.cognome||'';});
   st.pren=st.pren.filter(function(p){return ids[p.clienteId]&&EQ.trovaTemplate(st,p.cid)});st.attesa=(st.attesa||[]).filter(function(a){return ids[a.clienteId]&&EQ.trovaTemplate(st,a.cid)});st.pacchetti=st.pacchetti||[];st.pagamenti=(st.pagamenti||[]).filter(function(p){return ids[p.clienteId]});st.msg=st.msg||JSON.parse(JSON.stringify(EQ.MSG));if(!st.msg.pagamento){st.msg.pagamento=EQ.MSG.pagamento;st.msg.scaduto=EQ.MSG.scaduto;}st.scadenze=st.scadenze||[];st.abbonamenti=st.abbonamenti||[];st.preavviso=st.preavviso||7;EQ.LISTINO.forEach(function(L){var x=st.listino.filter(function(y){return y.id===L.id})[0];if(!x)st.listino.push(JSON.parse(JSON.stringify(L)));else if(L.mensile)x.mensile=true;});if(!st.scadenze.length&&!st.abbonamenti.length){try{EQ.seedPagamenti(st);}catch(e){}}st.seqRicevuta=st.seqRicevuta||{};st.pagamenti.forEach(function(p){if(!p.ricevuta){var an=p.data.slice(0,4);st.seqRicevuta[an]=(st.seqRicevuta[an]||0)+1;p.ricevuta=st.seqRicevuta[an]+'/'+an;}});st.istruttori=st.istruttori||[];st.listino=st.listino||[];ok=true;}catch(e){}
   if(!ok)st=EQ.reset();EQ.save(st);}
-function demoExtra(){if(!st.promo){st.promo={titolo:'Promo di Natale',testo:'Ciao {nome}! 🎁 Per le feste regala o regalati il benessere: Carnet 10 Reformer a € 199 invece di € 220, e una lezione di prova gratuita per chi porti con te. Offerta valida fino al {scadenza}. Prenota in studio o rispondi a questo messaggio!',scadenza:EQ.addDays(oggi,19),attiva:true};}
+function demoExtra(){var a=st.asd||(st.asd={});if(!a.iban){a.iban='IT60 X054 2811 1010 0000 0123 456';a.banca='Banca di esempio · filiale Roma Flaminio';}
+  var mm={'Carta':'Carta POS','Satispay':'Carta POS'};(st.pagamenti||[]).forEach(function(p){if(mm[p.metodo])p.metodo=mm[p.metodo]});
+  if(st.msg&&st.msg.pagamento)st.msg.pagamento=st.msg.pagamento.replace('in contanti, con carta o Satispay','in contanti, con carta (POS) o con bonifico');if(!st.promo){st.promo={titolo:'Promo di Natale',testo:'Ciao {nome}! 🎁 Per le feste regala o regalati il benessere: Carnet 10 Reformer a € 199 invece di € 220, e una lezione di prova gratuita per chi porti con te. Offerta valida fino al {scadenza}. Prenota in studio o rispondi a questo messaggio!',scadenza:EQ.addDays(oggi,19),attiva:true};}
   if(!st.bdayDemo){var md=oggi.slice(5),md3=EQ.addDays(oggi,3).slice(5),cs=st.clienti.filter(function(c){return c.nascita});if(cs[4])cs[4].nascita=cs[4].nascita.slice(0,4)+'-'+md;if(cs[11])cs[11].nascita=cs[11].nascita.slice(0,4)+'-'+md3;st.bdayDemo=1;}EQ.save(st);}
 function entra(){ripara();demoExtra();try{EQ.generaAutomatiche(st);EQ.save(st);}catch(e){}document.getElementById('login').style.display='none';document.getElementById('app').classList.add('on');seedAll();go('panoramica');}
 
@@ -856,7 +859,7 @@ function formCliente(c){c=c||{};return '<div class="f2"><label class="fld">Nome<
 function leggiForm(){return {nome:val('kn').trim(),cognome:val('kc').trim(),tel:val('kt').trim(),email:val('ke').trim().toLowerCase(),nascita:val('kb'),indirizzo:val('ki').trim(),cf:val('kf').trim().toUpperCase(),certificato:val('kd'),note:val('ko').trim()};}
 function nuovoCliente(){
   modale('<h2>Nuovo socio</h2><div class="info">La tessera socio viene creata in automatico con il numero successivo.</div>'+formCliente()+
-    '<label class="fld" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="kq" checked style="width:auto;margin:0"> Quota tessera pagata ('+EQ.euro(st.quotaTessera)+')</label><label class="fld">Metodo<select id="km"><option>Contanti</option><option>Carta</option><option>Satispay</option><option>Bonifico</option></select></label><div class="msg" id="kmsg"></div><div class="mfoot"><span></span><button class="btn btn-p" id="ksalva">Crea socio</button></div>',640);
+    '<label class="fld" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="kq" checked style="width:auto;margin:0"> Quota tessera pagata ('+EQ.euro(st.quotaTessera)+')</label><label class="fld">Metodo<select id="km"><option>Contanti</option><option>Carta POS</option><option>Bonifico</option></select></label><div class="msg" id="kmsg"></div><div class="mfoot"><span></span><button class="btn btn-p" id="ksalva">Crea socio</button></div>',640);
   document.getElementById('ksalva').onclick=function(){var d=leggiForm(),m=document.getElementById('kmsg');
     if(d.nome.length<2||d.cognome.length<2){m.className='msg e';m.textContent='Scrivi nome e cognome.';return;}
     if(EQ.normTel(d.tel).length<9){m.className='msg e';m.textContent='Scrivi un cellulare valido.';return;}
@@ -908,7 +911,7 @@ function vCliente(){
     document.getElementById('ksalva').onclick=function(){var d=leggiForm(),m=document.getElementById('kmsg');if(d.nome.length<2||d.cognome.length<2||EQ.normTel(d.tel).length<9){m.className='msg e';m.textContent='Controlla nome, cognome e cellulare.';return;}
       var dup=st.clienti.find(function(x){return x.id!==c.id&&(EQ.normTel(x.tel)===EQ.normTel(d.tel)||(d.email&&x.email===d.email))});if(dup){m.className='msg e';m.textContent='Cellulare o email già usati da '+EQ.nomeCompleto(dup)+'.';return;}
       Object.keys(d).forEach(function(k){c[k]=d[k]});EQ.save(st);chiudi();render();toast('Scheda aggiornata',EQ.nomeCompleto(c));};};
-  document.getElementById('krin').onclick=function(){modale('<h2>Rinnova tessera</h2><div class="info">'+esc(EQ.nomeCompleto(c))+' · '+c.tessera.numero+'</div><div class="stat ok">Nuova scadenza: <b>'+EQ.fmtDataCorta(EQ.addDays(c.tessera.scadenza>oggi?c.tessera.scadenza:oggi,365))+'</b></div><label class="fld">Metodo di pagamento ('+EQ.euro(st.quotaTessera)+')<select id="rm"><option>Contanti</option><option>Carta</option><option>Satispay</option><option>Bonifico</option></select></label><div class="mfoot"><span></span><button class="btn btn-p" id="rok">Rinnova ed emetti ricevuta</button></div>',480);
+  document.getElementById('krin').onclick=function(){modale('<h2>Rinnova tessera</h2><div class="info">'+esc(EQ.nomeCompleto(c))+' · '+c.tessera.numero+'</div><div class="stat ok">Nuova scadenza: <b>'+EQ.fmtDataCorta(EQ.addDays(c.tessera.scadenza>oggi?c.tessera.scadenza:oggi,365))+'</b></div><label class="fld">Metodo di pagamento ('+EQ.euro(st.quotaTessera)+')<select id="rm"><option>Contanti</option><option>Carta POS</option><option>Bonifico</option></select></label><div class="mfoot"><span></span><button class="btn btn-p" id="rok">Rinnova ed emetti ricevuta</button></div>',480);
     document.getElementById('rok').onclick=function(){var base=c.tessera.scadenza>oggi?c.tessera.scadenza:oggi;c.tessera.scadenza=EQ.addDays(base,365);c.tessera.pagata=true;var pq=EQ.registraPagamento(st,{clienteId:c.id,data:oggi,importo:st.quotaTessera,metodo:val('rm'),tipo:'quota',causale:'Quota associativa annuale · rinnovo tessera '+c.tessera.numero});EQ.save(st);render();toast('Tessera rinnovata','Valida fino al '+EQ.fmtDataCorta(c.tessera.scadenza));mostraRicevuta(pq);};};
   document.getElementById('ktp').onclick=function(){stampa('Tessera socio',esc(EQ.nomeCompleto(c)),tesseraHtml(c))};
   document.getElementById('kcs').onclick=function(){c.certificato=val('kcert');EQ.save(st);render();toast('Certificato aggiornato',c.certificato?'Valido fino al '+EQ.fmtDataCorta(c.certificato):'Rimosso');};
@@ -1075,7 +1078,10 @@ function vPacchetti(){
 
 /* ---------- PAGAMENTI E RICEVUTE ---------- */
 var mInc=oggi.slice(0,7),tabInc='daincassare';
-var METODI=['Contanti','Carta','Satispay','Bonifico'];
+var METODI=['Contanti','Bonifico','Carta POS'];
+function metodiPills(nome,val){return pills(nome,[['Contanti','💶 Contanti'],['Bonifico','🏦 Bonifico'],['Carta POS','💳 Carta (POS in sede)']],val);}
+function testoBonifico(c,importo,causale){var a=st.asd||{};return 'Ciao '+(c.nome||'')+', ecco i dati per il bonifico:\n\nIntestatario: '+a.denominazione+'\nIBAN: '+(a.iban||'')+'\nBanca: '+(a.banca||'')+'\nImporto: € '+euroIt(importo)+'\nCausale: '+causale+' - '+EQ.nomeCompleto(c)+'\n\nAppena il bonifico arriva ti mandiamo la ricevuta. Grazie!';}
+function inviaDatiBonifico(c,importo,causale){var u=EQ.waUrl(c.tel,testoBonifico(c,importo,causale));var w=window.open(u,'_blank');if(!w)location.href=u;}
 function pagamento(id){for(var i=0;i<st.pagamenti.length;i++)if(st.pagamenti[i].id==id)return st.pagamenti[i];return null;}
 function scadenza(id){return (st.scadenze||[]).find(function(x){return x.id==id})||null;}
 function daIncassare(){return st.pren.filter(function(p){return p.stato==='confermata'&&!p.pacchettoId&&!p.pagamentoId&&!p.scadenzaId&&p.data<=oggi}).sort(function(a,b){return a.data<b.data?-1:1});}
@@ -1093,12 +1099,16 @@ function pills(nome,opz,val){return '<div class="pills" data-pills="'+nome+'">'+
 /* ---------- VENDI O INCASSA: una sola finestra, a pulsanti ---------- */
 function registraUI(o){
   o=o||{};
-  var f={cosa:o.tipo||(o.prenId?'lezione':'pacchetto'),listinoId:o.listinoId||null,classe:'',modoClasse:'fisso',disc:'reformer',importo:null,modo:'subito',metodo:'Contanti',entro:EQ.addDays(oggi,7),nRate:2,rate:null,giorno:Math.min(28,+oggi.slice(8)),causale:''};
+  var f={cosa:o.tipo||(o.prenId?'lezione':'pacchetto'),listinoId:o.listinoId||null,classe:'',modoClasse:'fisso',disc:'reformer',importo:null,modo:'subito',metodo:'Contanti',bon:'invia',entro:EQ.addDays(oggi,7),nRate:2,rate:null,giorno:Math.min(28,+oggi.slice(8)),causale:''};
   var pr=o.prenId?st.pren.find(function(p){return p.id==o.prenId}):null,cp=pr?classeDi(pr):null;if(cp)f.disc=cp.tipo;
   function lista(){return st.listino.filter(function(l){return f.cosa==='mensile'?l.mensile:(l.ingressi>1&&!l.mensile)})}
   function prezzoBase(){if(f.cosa==='quota')return st.quotaTessera;if(f.cosa==='lezione')return prezzoLezione(f.disc);if(f.cosa==='altro')return '';var l=EQ.listino(st,f.listinoId);return l?l.prezzo:'';}
   function rifaiRate(){var tot=Number(f.importo)||0,n=f.nRate,base=Math.floor(tot/n);f.rate=[];for(var i=0;i<n;i++)f.rate.push({importo:i===n-1?Math.round((tot-base*(n-1))*100)/100:base,data:EQ.addDays(oggi,30*i),pagaOra:i===0});}
+  function pagaOra(){return f.modo==='subito'||(f.modo==='rate'&&f.rate&&f.rate[0].pagaOra);}
+  function bonInvia(){return f.metodo==='Bonifico'&&f.bon==='invia'&&pagaOra();}
+  function bonBox(){if(f.metodo!=='Bonifico')return '';return '<div class="bonbox"><div class="muted" style="margin:12px 0 6px">Il bonifico</div>'+pills('bon',[['invia','Non è ancora arrivato: invio i dati su WhatsApp'],['ric','È già arrivato sul conto']],f.bon)+(f.bon==='invia'?'<div class="hint">Al salvataggio si apre WhatsApp con IBAN, importo e causale già scritti. Il pagamento resta in "Da incassare": quando il bonifico arriva tocchi Incassa e si emette la ricevuta.</div>':'')+'</div>';}
   function riassunto(){
+    if(bonInvia()){var c0=o.clienteId?cl(o.clienteId):null,imp0=f.modo==='rate'?f.rate[0].importo:f.importo;return (c0?c0.nome:'Il socio')+' riceve su WhatsApp i dati per il bonifico di € '+euroIt(imp0||0)+(f.modo==='rate'?' (prima rata)':'')+'. Il pagamento resta da incassare: quando il bonifico arriva lo segni in Pagamenti e si emette la ricevuta.';}
     var c=o.clienteId?cl(o.clienteId):null,chi=c?c.nome:'Il socio',imp='€ '+euroIt(f.importo||0),nric=((st.seqRicevuta||{})[oggi.slice(0,4)]||0)+1;
     if(f.cosa==='mensile'){return chi+' paga '+imp+' ogni mese, il giorno '+f.giorno+'. '+(f.modo==='subito'?'Oggi incassi il primo mese ('+f.metodo.toLowerCase()+') e si emette la ricevuta n. '+nric+'/'+oggi.slice(0,4)+'.':'Il primo pagamento scade il '+EQ.fmtDataCorta(f.entro)+'.')+' Ogni mese la scadenza si crea da sola e ti avvisiamo '+(st.preavviso||7)+' giorni prima.';}
     if(f.modo==='subito')return chi+' paga oggi '+imp+' ('+f.metodo.toLowerCase()+'). Si emette subito la ricevuta n. '+nric+'/'+oggi.slice(0,4)+'.';
@@ -1122,21 +1132,21 @@ function registraUI(o){
     var modi=f.cosa==='pacchetto'?[['subito','Paga adesso'],['dopo','Paga più avanti'],['rate','A rate']]:f.cosa==='mensile'?[['subito','Primo mese adesso'],['dopo','Primo mese più avanti']]:[['subito','Paga adesso'],['dopo','Paga più avanti']];
     h+='<div class="step"><span>4</span>Come paga</div>'+pills('modo',modi,f.modo);
     if(f.cosa==='mensile')h+='<label class="fld riga">Ogni mese il giorno <select id="rg">'+Array.from({length:28},function(_,i){return '<option'+(i+1===f.giorno?' selected':'')+'>'+(i+1)+'</option>'}).join('')+'</select></label>';
-    if(f.modo==='subito')h+='<div class="muted" style="margin:10px 0 6px">Paga con</div>'+pills('metodo',METODI.map(function(m){return [m,m]}),f.metodo);
+    if(f.modo==='subito')h+='<div class="muted" style="margin:10px 0 6px">Paga con</div>'+metodiPills('metodo',f.metodo)+bonBox();
     if(f.modo==='dopo')h+='<label class="fld riga">Entro il <input type="date" id="re" value="'+f.entro+'"></label><div class="pills piccoli" id="rapidi"><button type="button" data-d="7">tra 7 giorni</button><button type="button" data-d="15">tra 15 giorni</button><button type="button" data-d="fm">fine mese</button><button type="button" data-d="30">tra 30 giorni</button></div>';
     if(f.modo==='rate'){h+='<div class="muted" style="margin:12px 0 6px">In quante rate</div>'+pills('nrate',[['2','2 rate'],['3','3 rate']],String(f.nRate))+'<div class="rate">'+f.rate.map(function(r,i){return '<div class="rata"><b>Rata '+(i+1)+'</b><span class="eu">€ <input type="number" data-ri="'+i+'" value="'+r.importo+'"></span>'+(i===0?'<label class="po"><input type="checkbox" id="pora"'+(r.pagaOra?' checked':'')+'> la paga oggi</label>':'')+(r.pagaOra&&i===0?'':'<input type="date" data-rd="'+i+'" value="'+r.data+'">')+'</div>'}).join('')+'</div>';
       var somma=f.rate.reduce(function(a,r){return a+Number(r.importo||0)},0);if(Math.abs(somma-Number(f.importo||0))>0.009)h+='<div class="msg e">La somma delle rate (€ '+euroIt(somma)+') è diversa dal totale (€ '+euroIt(f.importo)+').</div>';
-      if(f.rate[0].pagaOra)h+='<div class="muted" style="margin:12px 0 6px">La prima rata la paga con</div>'+pills('metodo',METODI.map(function(m){return [m,m]}),f.metodo);}
+      if(f.rate[0].pagaOra)h+='<div class="muted" style="margin:12px 0 6px">La prima rata la paga con</div>'+metodiPills('metodo',f.metodo)+bonBox();}
     if(!pr&&(f.cosa==='pacchetto'||f.cosa==='mensile'||f.cosa==='lezione')){var lt=f.cosa==='lezione'?f.disc:((EQ.listino(st,f.listinoId)||{}).tipo);var cls=st.template.filter(function(t){return t.attiva&&(lt==='open'?true:t.tipo===lt)&&(t.ripeti!=='singola'||t.data>=oggi)}).sort(function(a,b){return (a.ripeti==='singola'?9:a.giorno||7)-(b.ripeti==='singola'?9:b.giorno||7)||(a.ora<b.ora?-1:1)});
       h+='<div class="step"><span>5</span>Inserisci in una classe <small class="muted" style="font-weight:500">&nbsp;facoltativo</small></div><select id="rcl" class="selg"><option value="">Nessuna classe per ora</option>'+cls.map(function(t){var n=EQ.prenotati(st,EQ.prossimaData(t),t.id);return '<option value="'+t.id+'"'+(t.id===f.classe?' selected':'')+'>'+(t.ripeti==='singola'?EQ.fmtData(t.data,1):'Ogni '+EQ.GIORNI[t.giorno])+' · '+t.ora+' · '+esc(nomeDisc(t.tipo))+' · '+esc(t.istr)+' ('+n+'/'+t.cap+')</option>'}).join('')+'</select>';
       if(f.classe){var tc=EQ.trovaTemplate(st,f.classe);h+='<div style="margin-top:8px">'+pills('mcl',(tc&&tc.ripeti!=='singola'&&f.cosa!=='lezione'?[['fisso','Fisso: ogni settimana']]:[]).concat([['saltuario','Solo la prossima lezione ('+EQ.fmtData(EQ.prossimaData(tc),1)+')']]),f.modoClasse)+'</div>';}}
-    var etich=f.modo==='subito'||(f.modo==='rate'&&f.rate&&f.rate[0].pagaOra)?'Incassa ed emetti ricevuta':'Salva';
+    var etich=bonInvia()?'Salva e invia i dati del bonifico':pagaOra()?'Incassa ed emetti ricevuta':'Salva';
     h+='<div class="riass" id="riass">'+esc(riassunto())+'</div><div class="msg" id="rmsg"></div><div class="mfoot"><button class="btn" id="rann2">Annulla</button><button class="btn btn-p grande" id="rok">'+etich+'</button></div>';
     modale(h,640);
     var get=o.clienteId?null:legaCampo('rc',function(x){if(x.v){o.clienteId=x.v;draw();}});
     var cb=document.getElementById('cambia');if(cb)cb.onclick=function(){o.clienteId=null;draw()};
     mb.querySelectorAll('[data-pills] button').forEach(function(b){b.onclick=function(){var k=b.parentNode.dataset.pills,v=b.dataset.v;
-      if(k==='cosa'){f.cosa=v;f.importo=null;f.rate=null;f.modo='subito';f.classe='';}else if(k==='mcl'){f.modoClasse=v;}else if(k==='disc'){f.disc=v;f.importo=prezzoLezione(v);}else if(k==='modo'){f.modo=v;if(v==='rate')rifaiRate();}else if(k==='metodo')f.metodo=v;else if(k==='nrate'){f.nRate=+v;rifaiRate();}
+      if(k==='cosa'){f.cosa=v;f.importo=null;f.rate=null;f.modo='subito';f.classe='';}else if(k==='mcl'){f.modoClasse=v;}else if(k==='disc'){f.disc=v;f.importo=prezzoLezione(v);}else if(k==='modo'){f.modo=v;if(v==='rate')rifaiRate();}else if(k==='metodo')f.metodo=v;else if(k==='bon')f.bon=v;else if(k==='nrate'){f.nRate=+v;rifaiRate();}
       draw();}});
     mb.querySelectorAll('.scelte [data-l]').forEach(function(b){b.onclick=function(){f.listinoId=b.dataset.l;f.importo=EQ.listino(st,f.listinoId).prezzo;f.rate=null;if(f.modo==='rate')rifaiRate();draw();}});
     var ri=document.getElementById('ri');ri.oninput=function(){f.importo=ri.value;if(f.modo==='rate'){rifaiRate();draw();document.getElementById('ri').focus();}else document.getElementById('riass').textContent=riassunto();};
@@ -1153,12 +1163,13 @@ function registraUI(o){
       var m=document.getElementById('rmsg');function err(t){m.className='msg e';m.textContent=t;}
       var c;if(o.clienteId)c=cl(o.clienteId);else{var d=get&&get();if(!d)return err('Scegli il socio (scrivi il nome e tocca il risultato).');c=EQ.clientePer(st,d);if(!c||c.err)return err(c?c.err:'Socio non trovato.');}
       var imp=parseFloat(f.importo);if(!(imp>0))return err('Scrivi l\'importo.');
-      var p=null,msgOk='';
+      var p=null,msgOk='',BI=bonInvia(),nSc=(st.scadenze||[]).length,modoOrig=f.modo;
+      if(BI){if(f.modo==='rate'){f.rate[0].pagaOra=false;f.rate[0].data=oggi;}else{f.modo='dopo';f.entro=oggi;}}
       if(f.cosa==='pacchetto'){
         if(f.modo==='rate'){var somma=f.rate.reduce(function(a,r){return a+Number(r.importo||0)},0);if(Math.abs(somma-imp)>0.009)return err('La somma delle rate deve essere uguale al totale.');}
         var out=EQ.vendi(st,{clienteId:c.id,listinoId:f.listinoId,prezzo:imp,modo:f.modo,metodo:f.metodo,entro:f.entro,rate:f.rate});collegaPren(out.pacchetto);p=out.pagamento;
         msgOk=out.scadenze.length?(out.scadenze.length===1?'Scadenza salvata: ':'Rate salvate: ')+out.scadenze.map(function(s){return EQ.fmtDataCorta(s.scadenza)}).join(', '):'';}
-      else if(f.cosa==='mensile'){var inizio=f.modo==='subito'?oggi:f.entro;var a=EQ.creaAbbonamento(st,{clienteId:c.id,listinoId:f.listinoId,importo:imp,giorno:f.giorno,inizio:inizio});
+      else if(f.cosa==='mensile'){var inizio=(f.modo==='subito'||BI)?oggi:f.entro;var a=EQ.creaAbbonamento(st,{clienteId:c.id,listinoId:f.listinoId,importo:imp,giorno:f.giorno,inizio:inizio});
         a.prossima=EQ.addMese(inizio,f.giorno);
         var s1=st.scadenze.filter(function(s){return s.abbonamentoId===a.id&&s.stato==='da pagare'})[0];
         if(!s1)s1=EQ.creaScadenza(st,{clienteId:c.id,descrizione:a.nome+' · '+EQ.meseNome(inizio),importo:imp,scadenza:inizio,abbonamentoId:a.id,listinoId:a.listinoId});
@@ -1172,6 +1183,7 @@ function registraUI(o){
         else{var sc=EQ.creaScadenza(st,{clienteId:c.id,descrizione:cz,importo:imp,scadenza:f.entro});if(pr){pr.scadenzaId=sc.id;sc.prenId=pr.id;}msgOk='Da pagare entro il '+EQ.fmtDataCorta(f.entro);}}
       if(f.classe){var tc=EQ.trovaTemplate(st,f.classe);if(tc){if(f.modoClasse==='fisso'&&tc.ripeti!=='singola'){if((tc.fissi||[]).indexOf(c.id)<0){var part=(tc.fissi||[]).map(function(id){return {clienteId:id,tipo:'fisso'}});part.push({clienteId:c.id,tipo:'fisso'});EQ.salvaClasse(st,{id:tc.id,tipo:tc.tipo,ripeti:tc.ripeti,giorno:tc.giorno,data:tc.data,ora:tc.ora,durata:tc.durata,cap:tc.cap,istr:tc.istr,livello:tc.livello,partecipanti:part});}}
         else{var rp=EQ.prenota(st,{data:EQ.prossimaData(tc),cid:tc.id,clienteId:c.id,origine:'gestionale',tipoPart:'saltuario'});if(!rp.ok)toast('Classe non aggiornata',rp.err);else if(f.cosa==='lezione'&&!rp.pren.pacchettoId){if(p){rp.pren.pagamentoId=p.id;p.prenId=rp.pren.id;}else{var sc2=st.scadenze[st.scadenze.length-1];if(sc2){rp.pren.scadenzaId=sc2.id;sc2.prenId=rp.pren.id;}}}}}}
+      if(BI){var nuove=st.scadenze.slice(nSc);nuove.forEach(function(x){x.metodoAtteso='Bonifico'});var s0=nuove[0];if(s0){s0.datiBonifico=oggi;EQ.save(st);render();chiudi();inviaDatiBonifico(c,s0.importo,s0.descrizione);toast('Dati del bonifico inviati su WhatsApp',EQ.nomeCompleto(c)+' · '+EQ.euro(s0.importo)+' da incassare');if(o.dopo)o.dopo();return;}}
       EQ.save(st);render();
       if(p){toast('Pagamento registrato','Ricevuta n. '+p.ricevuta+' · '+EQ.euro(p.importo));mostraRicevuta(p,o.dopo);}
       else{chiudi();toast('Salvato',msgOk+' · ti avvisiamo '+(st.preavviso||7)+' giorni prima');if(o.dopo)o.dopo();}
@@ -1182,14 +1194,15 @@ function registraUI(o){
 
 /* ---------- INCASSA UNA SCADENZA: un solo tocco ---------- */
 function incassaUI(id,dopo){
-  var s=scadenza(id);if(!s)return;var c=cl(s.clienteId)||{},metodo='Contanti';
+  var s=scadenza(id);if(!s)return;var c=cl(s.clienteId)||{},metodo=s.metodoAtteso||'Contanti';
   function draw(){
     modale('<h2>Incassa</h2><div class="chi" style="margin-top:8px"><div class="av">'+ini(c)+'</div><div><b>'+esc(EQ.nomeCompleto(c))+'</b><div class="t">'+esc(s.descrizione)+'</div></div></div><div style="margin:6px 0 14px">'+etichettaScad(s)+'</div>'+
       '<div class="step"><span>1</span>Quanto</div><div class="impw">€ <input id="ii" type="number" step="0.5" inputmode="decimal" value="'+s.importo+'"></div>'+
-      '<div class="step"><span>2</span>Come paga</div>'+pills('metodo',METODI.map(function(m){return [m,m]}),metodo)+
+      '<div class="step"><span>2</span>Come paga</div>'+metodiPills('metodo',metodo)+(metodo==='Bonifico'?'<div class="info" style="margin-top:10px">Segna l\'incasso solo quando il bonifico è arrivato sul conto. Non è ancora arrivato? <button class="lnk" id="ibon">Invia i dati per il bonifico su WhatsApp</button></div>':'')+
       '<div class="riass">Si emette subito la ricevuta n. '+(((st.seqRicevuta||{})[oggi.slice(0,4)]||0)+1)+'/'+oggi.slice(0,4)+(s.tipo==='quota'?' e la tessera si rinnova di un anno.':s.abbonamentoId?' e si attiva il mese di abbonamento.':'.')+'</div>'+
       '<div class="mfoot"><button class="lnk" id="idel">Elimina questa scadenza</button><button class="btn btn-p grande" id="iok">Incassa ed emetti ricevuta</button></div>',560);
     mb.querySelectorAll('[data-pills] button').forEach(function(b){b.onclick=function(){metodo=b.dataset.v;var v=document.getElementById('ii').value;draw();document.getElementById('ii').value=v;}});
+    var ib=document.getElementById('ibon');if(ib)ib.onclick=function(){inviaDatiBonifico(c,parseFloat(document.getElementById('ii').value)||s.importo,s.descrizione);s.metodoAtteso='Bonifico';s.datiBonifico=oggi;EQ.save(st);toast('Dati del bonifico inviati',EQ.nomeCompleto(c));};
     document.getElementById('iok').onclick=function(){var imp=parseFloat(document.getElementById('ii').value);if(!(imp>0))return;var p=EQ.incassaScadenza(st,s.id,{metodo:metodo,importo:imp});
       if(s.prenId){var pr=st.pren.find(function(x){return x.id===s.prenId});if(pr)pr.pagamentoId=p.id;}
       EQ.save(st);render();toast('Incassato','Ricevuta n. '+p.ricevuta+' · '+EQ.euro(imp));mostraRicevuta(p,dopo);};
@@ -1198,9 +1211,9 @@ function incassaUI(id,dopo){
   draw();
 }
 function vocePagamento(s){var c=cl(s.clienteId)||{};
-  return '<div class="voce"><div class="vi"><a href="#" data-go="cliente" data-p="'+c.id+'" class="vn">'+esc(EQ.nomeCompleto(c))+'</a><div class="t">'+esc(s.descrizione)+'</div><div style="margin-top:5px">'+etichettaScad(s)+'</div></div><div class="vimp">'+EQ.euro(s.importo)+'</div><div class="vb">'+(c.tel?waBtn(c.tel,testoScad(s),'Ricorda'):'')+'<button class="btn btn-p" data-incs="'+s.id+'">Incassa</button></div></div>';}
+  return '<div class="voce"><div class="vi"><a href="#" data-go="cliente" data-p="'+c.id+'" class="vn">'+esc(EQ.nomeCompleto(c))+'</a><div class="t">'+esc(s.descrizione)+'</div><div style="margin-top:5px">'+etichettaScad(s)+(s.metodoAtteso==='Bonifico'?' <span class="pill bon">🏦 Bonifico in arrivo'+(s.datiBonifico?' · dati inviati il '+EQ.fmtDataCorta(s.datiBonifico):'')+'</span>':'')+'</div></div><div class="vimp">'+EQ.euro(s.importo)+'</div><div class="vb">'+(c.tel?(s.metodoAtteso==='Bonifico'?'<a class="btn btn-s btn-wa" target="_blank" rel="noopener" href="'+EQ.waUrl(c.tel,testoBonifico(c,s.importo,s.descrizione))+'">'+WA+'Dati bonifico</a>':waBtn(c.tel,testoScad(s),'Ricorda')):'')+'<button class="btn btn-p" data-incs="'+s.id+'">Incassa</button></div></div>';}
 function voceLezione(p){var k=classeDi(p),c=cl(p.clienteId)||{},imp=prezzoLezione(k.tipo);
-  return '<div class="voce"><div class="vi"><a href="#" data-go="cliente" data-p="'+c.id+'" class="vn">'+esc(EQ.nomeCompleto(c))+'</a><div class="t">Lezione di '+k.nomeTipo+' · '+EQ.fmtData(p.data,1)+' alle '+k.ora+'</div><div style="margin-top:5px"><span class="pill w">Lezione senza pacchetto</span></div></div><div class="vimp">'+EQ.euro(imp)+'</div><div class="vb">'+(c.tel?waBtn(c.tel,'Ciao '+c.nome+', ti ricordiamo il pagamento della lezione di '+k.nomeTipo+' del '+EQ.fmtDataCorta(p.data)+' (€ '+euroIt(imp)+'). Puoi saldare in studio, anche con carta o Satispay. Grazie!','Ricorda'):'')+'<button class="btn btn-p" data-inc="'+p.id+'">Incassa</button></div></div>';}
+  return '<div class="voce"><div class="vi"><a href="#" data-go="cliente" data-p="'+c.id+'" class="vn">'+esc(EQ.nomeCompleto(c))+'</a><div class="t">Lezione di '+k.nomeTipo+' · '+EQ.fmtData(p.data,1)+' alle '+k.ora+'</div><div style="margin-top:5px"><span class="pill w">Lezione senza pacchetto</span></div></div><div class="vimp">'+EQ.euro(imp)+'</div><div class="vb">'+(c.tel?waBtn(c.tel,'Ciao '+c.nome+', ti ricordiamo il pagamento della lezione di '+k.nomeTipo+' del '+EQ.fmtDataCorta(p.data)+' (€ '+euroIt(imp)+'). Puoi saldare in studio in contanti o con carta (POS), oppure con bonifico. Grazie!','Ricorda'):'')+'<button class="btn btn-p" data-inc="'+p.id+'">Incassa</button></div></div>';}
 
 function ricevutaHtml(p){
   var a=st.asd,c=cl(p.clienteId)||{},quota=p.tipo==='quota';
@@ -1255,7 +1268,7 @@ function vIncassi(){
       '<tfoot><tr><td colspan="5">Totale del mese</td><td class="r">'+EQ.euro(tot)+'</td><td></td></tr></tfoot></table></div></div>';
     window.__reg={l:l,tot:tot};
   }else{
-    var a=st.asd,fl=[['denominazione','Denominazione'],['sede','Sede legale'],['cf','Codice fiscale'],['rasd','Iscrizione al Registro (RASD)'],['affiliazione','Affiliazione'],['presidente','Presidente / legale rappresentante'],['email','Email'],['telefono','Telefono']];
+    var a=st.asd,fl=[['denominazione','Denominazione'],['sede','Sede legale'],['cf','Codice fiscale'],['rasd','Iscrizione al Registro (RASD)'],['affiliazione','Affiliazione'],['presidente','Presidente / legale rappresentante'],['email','Email'],['telefono','Telefono'],['iban','IBAN per i bonifici'],['banca','Banca']];
     h+='<div class="card"><h3>Promemoria delle scadenze</h3><label class="fld riga">Avvisami <select id="prv">'+[3,5,7,10,15].map(function(n){return '<option'+(n===(st.preavviso||7)?' selected':'')+'>'+n+'</option>'}).join('')+'</select> giorni prima della scadenza</label><p class="muted" style="margin:6px 0 0">Le scadenze entrano in "Da incassare" e nel conteggio del menu da questo numero di giorni prima. Le quote associative vengono create da sole quando la tessera di un socio attivo sta per scadere.</p></div>';
     h+='<div class="g2" style="margin-top:18px"><div class="card"><h3>Intestazione delle ricevute</h3><div class="hint">Dati inventati per la demo: nella versione reale si inseriscono quelli dell\'associazione.</div>'+fl.map(function(x){return '<label class="fld">'+x[1]+'<input data-asd="'+x[0]+'" value="'+esc(a[x[0]])+'"></label>'}).join('')+'</div>'+
       '<div class="card"><h3>Diciture fiscali</h3><label class="fld">Ricevuta per quota associativa<textarea data-asd="dicituraQuota">'+esc(a.dicituraQuota)+'</textarea></label><label class="fld">Ricevuta per corrispettivi (pacchetti, lezioni)<textarea data-asd="dicituraCorrispettivo">'+esc(a.dicituraCorrispettivo)+'</textarea></label>'+

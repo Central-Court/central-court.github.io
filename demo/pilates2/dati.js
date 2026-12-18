@@ -41,7 +41,7 @@
     tessera: 'Ciao {nome}, la tua tessera socio Equilibrio n. {tessera} scade il {scadenza}. Puoi rinnovarla in studio alla prossima lezione. Grazie!',
     certificato: 'Ciao {nome}, il tuo certificato medico scade il {scadenza}. Ricordati di portarci quello nuovo alla prossima lezione. Grazie!',
     abbonamento: 'Ciao {nome}, ti ricordiamo che il tuo {descrizione} scade il {scadenza}. Puoi rinnovarlo in studio alla prossima lezione. Grazie!',
-    pagamento: 'Ciao {nome}, ti ricordiamo il pagamento di {importo} per {descrizione}, con scadenza {scadenza}. Puoi saldare in studio in contanti, con carta o Satispay. Grazie!',
+    pagamento: 'Ciao {nome}, ti ricordiamo il pagamento di {importo} per {descrizione}, con scadenza {scadenza}. Puoi saldare in studio in contanti, con carta (POS) o con bonifico. Grazie!',
     scaduto: 'Ciao {nome}, risulta ancora da saldare il pagamento di {importo} per {descrizione}, scaduto il {scadenza}. Puoi passare in studio quando vuoi. Grazie!'
   };
 
@@ -105,10 +105,10 @@
         nascita: (1962 + Math.floor(r() * 40)) + '-' + pad(1 + Math.floor(r() * 12)) + '-' + pad(1 + Math.floor(r() * 28)),
         indirizzo: pick(r, ['Roma · Flaminio', 'Roma · Parioli', 'Roma · Prati', 'Roma · Trieste', 'Roma · Ponte Milvio', 'Roma · Salario', 'Roma · Monteverde']),
         emessa: emessa, tesseraPagata: true, certificato: cert, creato: emessa, origine: r() > 0.5 ? 'sito' : 'gestionale' });
-      registraPagamento(st, { clienteId: cl.id, data: emessa, importo: QUOTA_TESSERA, metodo: pick(r, ['Contanti', 'Carta', 'Satispay']), tipo: 'quota', causale: 'Quota associativa annuale · tessera ' + cl.tessera.numero, demo: true });
+      registraPagamento(st, { clienteId: cl.id, data: emessa, importo: QUOTA_TESSERA, metodo: pick(r, ['Contanti', 'Carta POS', 'Contanti']), tipo: 'quota', causale: 'Quota associativa annuale · tessera ' + cl.tessera.numero, demo: true });
       var l = pick(r, LISTINO.filter(function (x) { return x.ingressi > 1; }));
       var dal = addDays(oggiS, -Math.floor(r() * 50));
-      vendiPacchetto(st, cl.id, l.id, dal, pick(r, ['Contanti', 'Carta', 'Satispay', 'Bonifico']), true);
+      vendiPacchetto(st, cl.id, l.id, dal, pick(r, ['Contanti', 'Carta POS', 'Bonifico']), true);
     }
     // numerazione ricevute in ordine di data
     st.seqRicevuta = {};
@@ -258,7 +258,7 @@
     return p;
   }
   function seedPagamenti(st) {
-    var r = rng('pagamenti-equilibrio'), oo = oggi(), metodi = ['Contanti', 'Carta', 'Satispay'], cl = st.clienti.slice();
+    var r = rng('pagamenti-equilibrio'), oo = oggi(), metodi = ['Contanti', 'Carta POS', 'Contanti'], cl = st.clienti.slice();
     // abbonamenti mensili
     for (var i = 0; i < 9; i++) {
       var c = cl[3 + i * 5]; if (!c) break;
@@ -320,7 +320,7 @@
         var pk = pacchettoAttivo(st, c.id, t.tipo, data); if (pk) pk.usati++;
         var pg = null;
         if (!pk && (diff < 0 || (diff === 0 && r() < 0.6))) { var lz = LISTINO.filter(function (x) { return x.ingressi === 1 && x.tipo === t.tipo; })[0];
-          pg = registraPagamento(st, { clienteId: c.id, data: data, importo: lz.prezzo, metodo: pick(r, ['Contanti', 'Carta', 'Satispay']), tipo: 'corrispettivo', causale: 'Lezione di ' + TIPI[t.tipo].nome + ' del ' + fmtDataCorta(data) + ' ore ' + t.ora, demo: true }); }
+          pg = registraPagamento(st, { clienteId: c.id, data: data, importo: lz.prezzo, metodo: pick(r, ['Contanti', 'Carta POS', 'Contanti']), tipo: 'corrispettivo', causale: 'Lezione di ' + TIPI[t.tipo].nome + ' del ' + fmtDataCorta(data) + ' ore ' + t.ora, demo: true }); }
         st.pren.push({ id: st.seq++, data: data, cid: t.id, clienteId: c.id, stato: 'confermata', presente: diff < 0 ? r() > 0.1 : false, origine: r() > 0.7 ? 'sito' : 'gestionale', tipo: r() > 0.85 ? 'prova' : 'saltuario',
           ts: Math.min(Date.now() - Math.floor(r() * 36e6), parse(data).getTime() - Math.floor(r() * 7 * 864e5)), pacchettoId: pk ? pk.id : null, pagamentoId: pg ? pg.id : null, waConferma: true, waPromemoria: r() > 0.2, demo: true });
       }
