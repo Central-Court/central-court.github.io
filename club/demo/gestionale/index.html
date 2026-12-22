@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Demo gestionale · Central Court Club</title>
+<title>Demo gestionale · Central Club</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="/club/assets/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/club/assets/fonts.css">
@@ -13,9 +13,9 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:14.5px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
 button,input,select,textarea{font:inherit;color:inherit}
 a{color:inherit}
-.demo-bar{position:sticky;top:0;z-index:40;background:#101615;color:#eef2ea;display:flex;align-items:center;gap:14px;padding:8px 16px;font-size:13px;flex-wrap:wrap}
-.demo-bar b{color:#cdf24b;font-weight:700}.demo-bar select{background:#1d2523;border:1px solid #334;border-radius:8px;padding:5px 8px;color:#eef2ea}
-.demo-bar a{color:#cdf24b;text-decoration:none;font-weight:600}.demo-bar .sp{flex:1}
+.demo-bar{position:sticky;top:0;z-index:40;background:#0b1f3a;color:#f5efe3;display:flex;align-items:center;gap:14px;padding:8px 16px;font-size:13px;flex-wrap:wrap}
+.demo-bar b{color:#d8bf8c;font-weight:700}.demo-bar select{background:#0f2747;border:1px solid #334;border-radius:8px;padding:5px 8px;color:#f5efe3}
+.demo-bar a{color:#d8bf8c;text-decoration:none;font-weight:600}.demo-bar .sp{flex:1}
 .app{display:grid;grid-template-columns:244px 1fr;min-height:calc(100vh - 44px)}
 .side{background:#fff;border-right:1px solid var(--line);padding:18px 14px;position:sticky;top:44px;height:calc(100vh - 44px);overflow:auto}
 .club{display:flex;gap:10px;align-items:center;padding:4px 6px 16px;border-bottom:1px solid var(--line);margin-bottom:12px}
@@ -73,7 +73,7 @@ tbody tr{cursor:pointer}tbody tr:hover{background:#fbfaf7}
 .mbox h2{font:700 22px var(--head);margin:0 0 4px}.mbox .sub{color:var(--soft);margin:0 0 16px}
 .mbox .end{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
 .kv{display:grid;grid-template-columns:160px 1fr;gap:6px 14px;font-size:13.5px;margin:10px 0}.kv span{color:var(--soft)}
-.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(20px);background:#101615;color:#fff;padding:12px 18px;border-radius:12px;font-weight:600;opacity:0;transition:.3s;z-index:99;pointer-events:none}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(20px);background:#0b1f3a;color:#fff;padding:12px 18px;border-radius:12px;font-weight:600;opacity:0;transition:.3s;z-index:99;pointer-events:none}
 .toast.on{opacity:1;transform:translateX(-50%)}
 .wa-prev{background:#e7f6ec;border-radius:12px;padding:14px;white-space:pre-wrap;font-size:13.5px;border:1px solid #cde9d6}
 .perm td{text-align:center}.perm td:first-child{text-align:left}
@@ -86,9 +86,9 @@ tbody tr{cursor:pointer}tbody tr:hover{background:#fbfaf7}
 </style>
 </head>
 <body>
-<div class="demo-bar"><button class="btn sm burger" id="burger" style="background:#1d2523;border-color:#334;color:#fff">☰ Menu</button><span><b>DEMO</b> · gestionale Central Court Club · i dati sono inventati e non si salvano</span><span class="sp"></span>
+<div class="demo-bar"><button class="btn sm burger" id="burger" style="background:#0f2747;border-color:#334;color:#fff">☰ Menu</button><span><b>DEMO</b> · gestionale Central Club · i dati sono inventati e non si salvano</span><span class="sp"></span>
 <label>Associazione <select id="clubSel"><option value="forma">Forma Club · palestra e pilates</option><option value="acqua">Acquaviva Nuoto · piscina</option><option value="aurora">Aurora Sport · pallavolo e basket</option></select></label>
-<a id="siteLink" href="#" target="_blank" rel="noopener">Apri il sito ↗</a><a href="/club/">← Torna a Central Court Club</a></div>
+<a id="siteLink" href="#" target="_blank" rel="noopener">Apri il sito ↗</a><a href="/club/">← Torna a Central Club</a></div>
 <div class="app">
 <aside class="side"><div class="club"><i id="cIni">F</i><span><b id="cNome">Forma Club</b><small id="cTipo"></small></span></div>
 <nav id="nav"></nav></aside>

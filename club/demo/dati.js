@@ -1,4 +1,4 @@
-/* Dati di esempio delle tre associazioni demo di Central Court Club.
+/* Dati di esempio delle tre associazioni demo di Central Club.
    Tutto è inventato: nomi, numeri e indirizzi non corrispondono a persone o luoghi reali. */
 (function () {
   const NOMI_M = ['Marco','Luca','Andrea','Francesco','Alessandro','Matteo','Lorenzo','Davide','Simone','Gabriele','Riccardo','Tommaso','Pietro','Giovanni','Federico','Antonio','Stefano','Paolo','Nicola','Emanuele'];
