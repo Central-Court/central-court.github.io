@@ -9,7 +9,7 @@
 <meta property="og:type" content="video.other"><meta property="og:locale" content="it_IT"><meta property="og:site_name" content="Clubbino">
 <meta property="og:title" content="Clubbino in un minuto"><meta property="og:description" content="Il gestionale e il sito per palestre e società sportive. Prova gratis per 3 mesi.">
 <meta property="og:url" content="https://www.centralcourt.it/clubbino/video/"><meta property="og:image" content="https://www.centralcourt.it/clubbino/video/poster.jpg">
-<meta property="og:video" content="https://www.centralcourt.it/clubbino/video/clubbino.mp4"><meta property="og:video:type" content="video/mp4"><meta property="og:video:width" content="1280"><meta property="og:video:height" content="720">
+<meta property="og:video" content="https://www.centralcourt.it/clubbino/video/mascotte.mp4"><meta property="og:video:type" content="video/mp4"><meta property="og:video:width" content="720"><meta property="og:video:height" content="1280">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://www.centralcourt.it/clubbino/video/poster.jpg">
 <link rel="icon" type="image/png" href="/clubbino/assets/favicon-clubbino.png">
 <link href="/clubbino/assets/fonts.css" rel="stylesheet">
@@ -22,7 +22,8 @@
 .top a.s{color:#ff9b42;text-decoration:none;font-weight:600;font-size:14px}
 h1{font:800 clamp(34px,5vw,60px)/1.05 'Bricolage Grotesque',sans-serif;letter-spacing:-2px;margin:34px 0 10px;text-align:center}h1 em{font-style:normal;color:#ff7a00}
 p.l{text-align:center;color:rgba(244,241,234,.78);font-size:17px;margin:0 auto 26px;max-width:640px}
-video{width:100%;border-radius:16px;box-shadow:0 30px 80px -30px rgba(0,0,0,.8);border:1px solid rgba(255,155,66,.3);background:#000;display:block}
+.vids{display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:760px;margin:0 auto}.vids figure{margin:0}.vids figcaption{text-align:center;margin-top:10px;font-weight:700;color:#ff9b42}@media(max-width:640px){.vids{grid-template-columns:1fr;max-width:380px}}
+video{width:100%;aspect-ratio:9/16;border-radius:16px;box-shadow:0 30px 80px -30px rgba(0,0,0,.8);border:1px solid rgba(255,155,66,.3);background:#000;display:block}
 .cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:28px}
 .btn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:999px;font:600 15px Inter,sans-serif;text-decoration:none}
 .g{background:#ff7a00;color:#fff}.o{border:1px solid rgba(255,155,66,.6);color:#f4f1ea}
@@ -31,9 +32,9 @@ video{width:100%;border-radius:16px;box-shadow:0 30px 80px -30px rgba(0,0,0,.8);
 </head>
 <body><div class="wrap">
 <div class="top"><a class="logo" href="/clubbino/"><img src="/clubbino/assets/logo-clubbino.png" alt="Logo Clubbino"><b>Clubbino</b></a><a class="s" href="/clubbino/">Vai al sito →</a></div>
-<h1>La tua società, <em>in un minuto.</em></h1>
+<h1>La tua società, <em>in meno di un minuto.</em></h1>
 <p class="l">Iscritti, ingressi, abbonamenti, scadenze, pagamenti e WhatsApp, con un sito su misura per il tuo sport. Alza il volume.</p>
-<video controls playsinline preload="metadata" poster="/clubbino/video/poster.jpg"><source src="/clubbino/video/clubbino.mp4" type="video/mp4">Il tuo browser non riproduce il video: <a href="/clubbino/video/clubbino.mp4">scaricalo qui</a>.</video>
+<div class="vids"><figure><video controls playsinline preload="metadata" poster="/clubbino/video/poster-signorina.jpg"><source src="/clubbino/video/signorina.mp4" type="video/mp4"></video><figcaption>Ti presentiamo Clubbino</figcaption></figure><figure><video controls playsinline preload="metadata" poster="/clubbino/video/poster-mascotte.jpg"><source src="/clubbino/video/mascotte.mp4" type="video/mp4"></video><figcaption>Il mister della tua società</figcaption></figure></div>
 <div class="cta"><a class="btn g" href="/clubbino/ordina.html">Prova gratis 3 mesi</a><a class="btn o" href="/clubbino/demo.html">Prova le demo dal vivo</a><a class="btn o" href="https://wa.me/393793202704?text=Ciao%2C%20ho%20visto%20il%20video%20di%20Clubbino%20e%20vorrei%20saperne%20di%20pi%C3%B9" target="_blank" rel="noopener">Scrivici su WhatsApp</a></div>
 <p class="foot">Clubbino · gestionale e sito per palestre e società sportive · <a href="/clubbino/privacy.html">Privacy</a></p>
 </div><script src="/clubbino/assets/cc.js" defer></script></body></html>
