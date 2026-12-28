@@ -158,13 +158,13 @@ $('#of').addEventListener('submit',e=>{e.preventDefault();if(!aperto)return;
  const pv=true;
  if(!['k1','k2'].every(i=>$('#'+i).checked)){$('#err').textContent='Per procedere devi spuntare le due caselle obbligatorie.';return}
  $('#err').textContent='';
+ const PAY={g:{a:'https://buy.stripe.com/dRm14ngko8dH5XC9is83C02',m:'https://buy.stripe.com/8x214nfgk79D99O9is83C04'},s:{a:'https://buy.stripe.com/4gM8wP2ty65z2LqeCM83C03',m:'https://buy.stripe.com/8x214n2ty1Pj3PubqA83C05'}};
  const s=val('sol'),d=val('dur'),ora=new Date().toLocaleString('it-IT');
- const t=['*Richiesta prova gratuita Clubbino (3 mesi)*','','Soluzione: '+NOMI[s],'Dopo la prova preferisce: '+(d==='c'?'annuale con carta, '+P[s]+' €':d==='u'?'annuale con bonifico, '+P[s]+' €':'mensile, '+R[s]+' € al mese'),'Attività: '+$('#sport').value+(s==='s'?' · Stile: '+$('#stile').value:''),'',
+ const t=['*Richiesta prova gratuita Clubbino (3 mesi)*','','Soluzione: '+NOMI[s],'Dopo la prova preferisce: '+(d==='c'?'annuale con carta, '+P[s]+' €':d==='u'?'annuale con bonifico, '+P[s]+' €':'mensile, '+R[s]+' € al mese'),(d==='u'?'':'Link Stripe da mandare a fine prova: '+PAY[s][d==='r'?'m':'a']),'Attività: '+$('#sport').value+(s==='s'?' · Stile: '+$('#stile').value:''),'',
   'Referente: '+$('#ref').value,'Associazione: '+$('#circ').value,'CF/P.IVA: '+$('#cf').value,'Sede: '+$('#ind').value,'Telefono: '+$('#tel').value,'Email: '+$('#mail').value,($('#nota').value.trim()?'Note: '+$('#nota').value.trim():''),'',
   '✅ Accetto le Condizioni di vendita e la Licenza d\'uso Clubbino (versione del 28/12/2026)','✅ Ho letto l\'informativa privacy','','Ordine compilato il '+ora].filter((x,i,a)=>x!==''||a[i-1]!=='').join('\n');
  const fd=new URLSearchParams({sol:s,dur:'prova3m-'+d,sport:'Clubbino · '+$('#sport').value,stile:s!=='g'?$('#stile').value:'-',ref:$('#ref').value,circ:$('#circ').value,cf:$('#cf').value,ind:$('#ind').value,tel:$('#tel').value,mail:$('#mail').value.trim(),nota:$('#nota').value,k1:'1',k2:'1',k3:pv?'0':'1',sito_web:$('#sito_web').value});
  const btn=$('#go'),testo=btn.textContent;btn.disabled=true;btn.textContent='Invio in corso…';
- const PAY={s:'https://buy.stripe.com/3cI9ATc48gKdbhW8eo83C00',g:'https://buy.stripe.com/7sY9ATecgdy13Pu3Y883C01'};
  const mail=$('#mail').value.trim(),cosa=s==='s'?'gestionale e sito':'il gestionale';
  const fine=id=>{window.ccConta&&ccConta('prova');
   if(id){$('#dId').textContent=id;$('#dNum').hidden=false;$('#waLine').hidden=true}else{$('#dNum').hidden=true;$('#waLine').hidden=false}
